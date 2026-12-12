@@ -154,3 +154,18 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   .focus-ring.fire{opacity:1;border-color:var(--ok)}
   .toast,.toast.show{transform:translate(-50%,0)}
 }
+/* QA 2026-12-12 feedback: hover/press/focus + touch targets */
+.sources button,.samples button,.chip,.round,.histo-toggle,.preset-row select,.preset-list button,.btn,#sceneList button,.about summary{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease}
+.sources button:hover:not(.on){color:var(--fg);background:rgba(255,255,255,.07)}
+.samples button:hover{border-color:rgba(255,255,255,.55)}
+.chip:hover:not(:disabled),.round:hover:not(:disabled),.preset-row select:hover:not(:disabled),.preset-list button:hover:not(:disabled),.btn:hover:not(:disabled),#sceneList button:hover:not(:disabled){border-color:#5a5a62;background-color:#26262a}
+.chip.accent:hover{border-color:var(--accent);background-color:rgba(255,204,51,.12)}
+.btn.primary:hover{background-color:var(--accent);filter:brightness(1.08)}
+.sources button:active:not(:disabled),.samples button:active:not(:disabled),.chip:active:not(:disabled),.round:active:not(:disabled),.histo-toggle:active:not(:disabled),.mini:active:not(:disabled),.preset-list button:active:not(:disabled),.btn:active:not(:disabled),#sceneList button:active:not(:disabled){transform:scale(.97)}
+.sources button:focus-visible,.samples button:focus-visible,.chip:focus-visible,.round:focus-visible,.histo-toggle:focus-visible,.mini:focus-visible,.preset-row select:focus-visible,.preset-list button:focus-visible,.btn:focus-visible,#sceneList button:focus-visible,.shutter:focus-visible,.about summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.histo-toggle{min-height:44px;padding:0 10px;margin:-9px 0 -9px -10px;border-radius:8px}
+.histo-toggle:hover{color:var(--fg);background:rgba(255,255,255,.07)}
+.about summary:hover{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){.sources button:active:not(:disabled),.samples button:active:not(:disabled),.chip:active:not(:disabled),.round:active:not(:disabled),.histo-toggle:active:not(:disabled),.mini:active:not(:disabled),.preset-list button:active:not(:disabled),.btn:active:not(:disabled),#sceneList button:active:not(:disabled){transform:none}}
+.mini{min-height:28px}
+.mini:hover{border-color:rgba(255,255,255,.5)}
