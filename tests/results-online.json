@@ -1,0 +1,1907 @@
+{
+ "mobile_390x844": {
+  "base": "https://macshi716.github.io/seen-camera-prototype/",
+  "http": 200,
+  "scene_groups": [
+   "真实参考基准卡（程序生成，1600×1200）",
+   "色卡与照片样图"
+  ],
+  "scene_buttons": [
+   "warm",
+   "backlit",
+   "neon",
+   "white",
+   "chart",
+   "kitchen",
+   "night",
+   "sunset"
+  ],
+  "hist": {
+   "lumaMean": [
+    122.97,
+    160.54
+   ],
+   "RminusB": [
+    93.14,
+    78.05
+   ],
+   "clip": [
+    0.07617798353909465,
+    0.4240715020576132
+   ],
+   "stats": [
+    "高光溢出 7.62% · 死黑 0.00%",
+    "高光溢出 42.41% · 死黑 0.00%"
+   ]
+  },
+  "restore": {
+   "sel": "测试预设",
+   "t": 25,
+   "e": 0.3,
+   "c": 12
+  },
+  "cards": {
+   "warm": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 3050432,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 46995,
+      "flatMean": 0,
+      "flatN": 1223033
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.0782083333333334,
+     "psnr": 43.67252020212543,
+     "dE": 0.9497363321568719,
+     "p99": 5.95,
+     "deMax": 21.630648265606098,
+     "dL": -0.0077178237366837266,
+     "diffPixels": 1831061,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 317826,
+     "edge": {
+      "edgeMean": 4.040477919186007,
+      "edgeN": 46995,
+      "flatMean": 0.8074659214232354,
+      "flatN": 1223033
+     },
+     "heatDistinct": 130,
+     "ampNonZeroCells": 479739,
+     "ampMax": 33
+    }
+   },
+   "backlit": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2697878,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 44871,
+      "flatMean": 0,
+      "flatN": 1353454
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.8430857638888889,
+     "psnr": 46.51311424549054,
+     "dE": 0.6422208226272822,
+     "p99": 2.2,
+     "deMax": 11.54133230995864,
+     "dL": -0.006187512344176582,
+     "diffPixels": 1520393,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 278726,
+     "edge": {
+      "edgeMean": 1.277449733652368,
+      "edgeN": 44871,
+      "flatMean": 0.5466745173382247,
+      "flatN": 1353454
+     },
+     "heatDistinct": 118,
+     "ampNonZeroCells": 460807,
+     "ampMax": 17
+    }
+   },
+   "neon": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2714221,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 55049,
+      "flatMean": 0,
+      "flatN": 1040983
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.4019699652777777,
+     "psnr": 39.442718421841995,
+     "dE": 1.0986738949902315,
+     "p99": 10.100000000000001,
+     "deMax": 36.447087635431856,
+     "dL": -0.01949003665005833,
+     "diffPixels": 1766831,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 419517,
+     "edge": {
+      "edgeMean": 4.987100126800938,
+      "edgeN": 56433,
+      "flatMean": 0.8700151843658968,
+      "flatN": 1036439
+     },
+     "heatDistinct": 133,
+     "ampNonZeroCells": 478938,
+     "ampMax": 66
+    }
+   },
+   "white": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 204643,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 57471,
+      "flatMean": 0,
+      "flatN": 1802349
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.1907689236111111,
+     "psnr": 48.33639248420756,
+     "dE": 0.13750678533350638,
+     "p99": 1.55,
+     "deMax": 29.510392745014077,
+     "dL": 0.0020031307532235587,
+     "diffPixels": 273472,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 151922,
+     "edge": {
+      "edgeMean": 1.2581497214617747,
+      "edgeN": 57471,
+      "flatMean": 0.10418522484628931,
+      "flatN": 1802349
+     },
+     "heatDistinct": 127,
+     "ampNonZeroCells": 117570,
+     "ampMax": 71
+    }
+   }
+  },
+  "fx_normal": {
+   "flashAnims": 1,
+   "ringAnims": 1,
+   "n": 1,
+   "overlayPointerEvents": [
+    "none",
+    "none"
+   ],
+   "flashParent": "viewfinder",
+   "notCanvasChild": true
+  },
+  "timer3_s": 3.92,
+  "calib_bars": [
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "28.5714%",
+    "step": 2
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "42.8571%",
+    "step": 3
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "57.1429%",
+    "step": 4
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "71.4286%",
+    "step": 5
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "85.7143%",
+    "step": 6
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "100%",
+    "step": 7
+   }
+  ],
+  "camera_png": {
+   "mae": 0,
+   "dE": 0,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "flip_disabled_single_camera": true,
+  "pwa_state": {
+   "state": "ready",
+   "version": "seen-cam-v2.0",
+   "cached": 14,
+   "total": 14,
+   "controlled": true
+  },
+  "pwa_chip": "离线可用 ✓",
+  "offline_sw_hits": {
+   "index": true,
+   "style.css": true,
+   "pipeline.js": true,
+   "cards.js": true,
+   "app.js": true
+  },
+  "offline": {
+   "warm/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "warm/jpeg": {
+    "mae": 1.0782083333333334,
+    "psnr": 43.67252020212543,
+    "dE": 0.9497363321568719,
+    "badge": "PASS"
+   },
+   "backlit/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "backlit/jpeg": {
+    "mae": 0.8430857638888889,
+    "psnr": 46.51311424549054,
+    "dE": 0.6422208226272822,
+    "badge": "PASS"
+   }
+  },
+  "pwa": {
+   "manifest.webmanifest": 200,
+   "sw.js": 200,
+   "icons/icon-192.png": 200,
+   "icons/icon-512.png": 200,
+   "icons/icon-maskable-512.png": 200,
+   "icons/apple-touch-icon.png": 200,
+   "sw": {
+    "active": "activated",
+    "scope": "https://macshi716.github.io/seen-camera-prototype/",
+    "controller": true
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "reduced_motion": {
+   "mq": true,
+   "flashAnims": 0,
+   "ringAnims": 0,
+   "flashDisplay": "none",
+   "ringOpacity": "1",
+   "ringClass": "focus-ring fire"
+  },
+  "reduced_motion_calib": {
+   "anims": 0,
+   "bar": "28.5714%",
+   "step": 2
+  },
+  "reduced_console": [],
+  "reduced_pageerrors": []
+ },
+ "desktop_1280x800": {
+  "base": "https://macshi716.github.io/seen-camera-prototype/",
+  "http": 200,
+  "scene_groups": [
+   "真实参考基准卡（程序生成，1600×1200）",
+   "色卡与照片样图"
+  ],
+  "scene_buttons": [
+   "warm",
+   "backlit",
+   "neon",
+   "white",
+   "chart",
+   "kitchen",
+   "night",
+   "sunset"
+  ],
+  "hist": {
+   "lumaMean": [
+    123.02,
+    160.56
+   ],
+   "RminusB": [
+    93.13,
+    78.05
+   ],
+   "clip": [
+    0.07677211934156379,
+    0.42448559670781894
+   ],
+   "stats": [
+    "高光溢出 7.68% · 死黑 0.00%",
+    "高光溢出 42.45% · 死黑 0.00%"
+   ]
+  },
+  "restore": {
+   "sel": "测试预设",
+   "t": 25,
+   "e": 0.3,
+   "c": 12
+  },
+  "cards": {
+   "warm": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 3047981,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 45955,
+      "flatMean": 0,
+      "flatN": 1224206
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.0811048611111111,
+     "psnr": 43.62368788298225,
+     "dE": 0.9530453241324975,
+     "p99": 6.050000000000001,
+     "deMax": 21.630648265606098,
+     "dL": -0.008204655022886698,
+     "diffPixels": 1831130,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 320552,
+     "edge": {
+      "edgeMean": 4.1467213049830915,
+      "edgeN": 45955,
+      "flatMean": 0.8110009552175805,
+      "flatN": 1224206
+     },
+     "heatDistinct": 130,
+     "ampNonZeroCells": 479739,
+     "ampMax": 33
+    }
+   },
+   "backlit": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2694860,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 43927,
+      "flatMean": 0,
+      "flatN": 1354445
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.8432069444444444,
+     "psnr": 46.50939511652346,
+     "dE": 0.6424254533376345,
+     "p99": 2.2,
+     "deMax": 11.54133230995864,
+     "dL": -0.006409392701357319,
+     "diffPixels": 1520454,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 279619,
+     "edge": {
+      "edgeMean": 1.2919734900343505,
+      "edgeN": 43927,
+      "flatMean": 0.5469351906416788,
+      "flatN": 1354445
+     },
+     "heatDistinct": 118,
+     "ampNonZeroCells": 460813,
+     "ampMax": 17
+    }
+   },
+   "neon": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2712649,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 54160,
+      "flatMean": 0,
+      "flatN": 1042026
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.4019690972222223,
+     "psnr": 39.4423827890314,
+     "dE": 1.098599374578273,
+     "p99": 10.100000000000001,
+     "deMax": 36.447087635431856,
+     "dL": -0.019539226377228047,
+     "diffPixels": 1766546,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 421456,
+     "edge": {
+      "edgeMean": 5.05080059205535,
+      "edgeN": 55539,
+      "flatMean": 0.8698006268766562,
+      "flatN": 1037480
+     },
+     "heatDistinct": 133,
+     "ampNonZeroCells": 478925,
+     "ampMax": 66
+    }
+   },
+   "white": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 204817,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 56392,
+      "flatMean": 0,
+      "flatN": 1803587
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.19097586805555555,
+     "psnr": 48.331550789909556,
+     "dE": 0.1376361455541433,
+     "p99": 1.55,
+     "deMax": 29.510392745014077,
+     "dL": 0.0018263034021757107,
+     "diffPixels": 273587,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 153773,
+     "edge": {
+      "edgeMean": 1.2731909705285003,
+      "edgeN": 56392,
+      "flatMean": 0.10460501111914182,
+      "flatN": 1803587
+     },
+     "heatDistinct": 127,
+     "ampNonZeroCells": 117739,
+     "ampMax": 71
+    }
+   }
+  },
+  "fx_normal": {
+   "flashAnims": 1,
+   "ringAnims": 1,
+   "n": 1,
+   "overlayPointerEvents": [
+    "none",
+    "none"
+   ],
+   "flashParent": "viewfinder",
+   "notCanvasChild": true
+  },
+  "timer3_s": 3.58,
+  "calib_bars": [
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "28.5714%",
+    "step": 2
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "42.8571%",
+    "step": 3
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "57.1429%",
+    "step": 4
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "71.4286%",
+    "step": 5
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "85.7143%",
+    "step": 6
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "100%",
+    "step": 7
+   }
+  ],
+  "camera_png": {
+   "mae": 0,
+   "dE": 0,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "flip_disabled_single_camera": true,
+  "pwa_state": {
+   "state": "ready",
+   "version": "seen-cam-v2.0",
+   "cached": 14,
+   "total": 14,
+   "controlled": true
+  },
+  "pwa_chip": "离线可用 ✓",
+  "offline_sw_hits": {
+   "index": true,
+   "style.css": true,
+   "pipeline.js": true,
+   "cards.js": true,
+   "app.js": true
+  },
+  "offline": {
+   "warm/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "warm/jpeg": {
+    "mae": 1.0811048611111111,
+    "psnr": 43.62368788298225,
+    "dE": 0.9530453241324975,
+    "badge": "PASS"
+   },
+   "backlit/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "backlit/jpeg": {
+    "mae": 0.8432069444444444,
+    "psnr": 46.50939511652346,
+    "dE": 0.6424254533376345,
+    "badge": "PASS"
+   }
+  },
+  "pwa": {
+   "manifest.webmanifest": 200,
+   "sw.js": 200,
+   "icons/icon-192.png": 200,
+   "icons/icon-512.png": 200,
+   "icons/icon-maskable-512.png": 200,
+   "icons/apple-touch-icon.png": 200,
+   "sw": {
+    "active": "activated",
+    "scope": "https://macshi716.github.io/seen-camera-prototype/",
+    "controller": true
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "reduced_motion": {
+   "mq": true,
+   "flashAnims": 0,
+   "ringAnims": 0,
+   "flashDisplay": "none",
+   "ringOpacity": "1",
+   "ringClass": "focus-ring fire"
+  },
+  "reduced_motion_calib": {
+   "anims": 0,
+   "bar": "28.5714%",
+   "step": 2
+  },
+  "reduced_console": [],
+  "reduced_pageerrors": []
+ },
+ "checks": [
+  {
+   "name": "http 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "scene selector lists 4 cards + 4 originals",
+   "ok": true,
+   "detail": "['warm', 'backlit', 'neon', 'white', 'chart', 'kitchen', 'night', 'sunset']"
+  },
+  {
+   "name": "histogram drawn + sums == pixels",
+   "ok": true,
+   "detail": "{'draws': 2, 'px': 388800}"
+  },
+  {
+   "name": "histogram canvas has content",
+   "ok": true,
+   "detail": "16726"
+  },
+  {
+   "name": "histogram follows exposure +1EV (luma mean up >8)",
+   "ok": true,
+   "detail": "[123.0, 160.5]"
+  },
+  {
+   "name": "histogram highlight clip % changes",
+   "ok": true,
+   "detail": "[0.07617798353909465, 0.4240715020576132]"
+  },
+  {
+   "name": "histogram follows color temp (R-B mean shifts >10)",
+   "ok": true,
+   "detail": "[93.1, 78.0]"
+  },
+  {
+   "name": "histogram collapses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slider bubble shows +25 while dragging",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True, 'left': '138.75px'}"
+  },
+  {
+   "name": "exposure bubble +0.30 EV",
+   "ok": true,
+   "detail": "{'t': '+0.30 EV', 'show': True}"
+  },
+  {
+   "name": "bubble fades out after release",
+   "ok": true,
+   "detail": "{'show': False, 'op': '0'}"
+  },
+  {
+   "name": "bubble visible during real pointer drag",
+   "ok": true,
+   "detail": "{'t': '+26', 'show': True}"
+  },
+  {
+   "name": "toast:preset create",
+   "ok": true,
+   "detail": "已保存预设「测试预设」"
+  },
+  {
+   "name": "preset restored after reload",
+   "ok": true,
+   "detail": "{'sel': '测试预设', 't': 25, 'e': 0.3, 'c': 12}"
+  },
+  {
+   "name": "toast:preset overwrite",
+   "ok": true,
+   "detail": "已用当前参数覆盖「测试预设」"
+  },
+  {
+   "name": "toast:json export",
+   "ok": true,
+   "detail": "已导出 JSON（1 个自定义预设）"
+  },
+  {
+   "name": "toast:json import",
+   "ok": true,
+   "detail": "已导入 1 个预设"
+  },
+  {
+   "name": "toast:preset delete",
+   "ok": true,
+   "detail": "已删除"
+  },
+  {
+   "name": "toast:reset default",
+   "ok": true,
+   "detail": "已还原为「肉眼标准」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "warm/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "warm/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "warm/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "backlit/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "backlit/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "backlit/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "neon/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "neon/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "neon/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "white/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "white/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "white/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "warm/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.0782083333333334"
+  },
+  {
+   "name": "warm/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.9497363321568719"
+  },
+  {
+   "name": "warm/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [21, 46, 133], 'nonBasePixels': 477618, 'distinctColors': 130, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "warm/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [20, 10, 10], 'nonBasePixels': 451749, 'distinctColors': 1809, 'maxR': 255, 'maxG': 120, 'maxB': 255}"
+  },
+  {
+   "name": "warm/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.040477919186007, 'edgeN': 46995, 'flatMean': 0.8074659214232354, 'flatN': 1223033, 'ratio': 5.0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "backlit/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.8430857638888889"
+  },
+  {
+   "name": "backlit/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.6422208226272822"
+  },
+  {
+   "name": "backlit/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [19, 39, 113], 'nonBasePixels': 477789, 'distinctColors': 118, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "backlit/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 10, 10], 'nonBasePixels': 337436, 'distinctColors': 634, 'maxR': 150, 'maxG': 100, 'maxB': 170}"
+  },
+  {
+   "name": "backlit/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.277449733652368, 'edgeN': 44871, 'flatMean': 0.5466745173382247, 'flatN': 1353454, 'ratio': 2.34}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "neon/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.4019699652777777"
+  },
+  {
+   "name": "neon/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "1.0986738949902315"
+  },
+  {
+   "name": "neon/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [23, 49, 142], 'nonBasePixels': 477340, 'distinctColors': 133, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "neon/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 20, 10], 'nonBasePixels': 460347, 'distinctColors': 5000, 'maxR': 255, 'maxG': 255, 'maxB': 255}"
+  },
+  {
+   "name": "neon/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.987100126800938, 'edgeN': 56433, 'flatMean': 0.8700151843658968, 'flatN': 1036439, 'ratio': 5.73}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "white/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.1907689236111111"
+  },
+  {
+   "name": "white/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.13750678533350638"
+  },
+  {
+   "name": "white/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 117570, 'distinctColors': 127, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "white/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 117570, 'distinctColors': 486, 'maxR': 255, 'maxG': 170, 'maxB': 255}"
+  },
+  {
+   "name": "white/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2581497214617747, 'edgeN': 57471, 'flatMean': 0.10418522484628931, 'flatN': 1802349, 'ratio': 12.08}"
+  },
+  {
+   "name": "kitchen JPEG PASS",
+   "ok": true,
+   "detail": "0.2788949540836264"
+  },
+  {
+   "name": "shutter flash+ring animate (normal motion)",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "fx overlays are pointer-events:none DOM, outside canvas",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "capture with fx still PNG MAE=0 / dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0, 3.92]"
+  },
+  {
+   "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
+   "ok": true,
+   "detail": "[10, 11]"
+  },
+  {
+   "name": "calib progress bar advances monotonically to 100%",
+   "ok": true,
+   "detail": "['28.5714%', '42.8571%', '57.1429%', '71.4286%', '85.7143%', '100%']"
+  },
+  {
+   "name": "calib step transition animates (in-next)",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-next', 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "calib back step uses in-prev + bar retreats",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-prev', 'bar': '85.7143%'}"
+  },
+  {
+   "name": "toast:calibration saved",
+   "ok": true,
+   "detail": "已保存校准档「我的眼睛」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "camera PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "toast:flip lens",
+   "ok": true,
+   "detail": "已切换到前置镜头"
+  },
+  {
+   "name": "GET manifest.webmanifest 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET sw.js 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-192.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-maskable-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/apple-touch-icon.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "manifest fields",
+   "ok": true,
+   "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
+  },
+  {
+   "name": "PWA offline cache ready",
+   "ok": true,
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v2.0', 'cached': 14, 'total': 14, 'controlled': True}"
+  },
+  {
+   "name": "service worker activated + controlling page",
+   "ok": true,
+   "detail": "{'active': 'activated', 'scope': 'https://macshi716.github.io/seen-camera-prototype/', 'controller': True}"
+  },
+  {
+   "name": "offline reload served by service worker",
+   "ok": true,
+   "detail": "{'index': True, 'style.css': True, 'pipeline.js': True, 'cards.js': True, 'app.js': True}"
+  },
+  {
+   "name": "offline: navigator.onLine false",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline warm PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline warm JPEG PASS",
+   "ok": true,
+   "detail": "[1.0782083333333334, 0.9497363321568719]"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline backlit PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline backlit JPEG PASS",
+   "ok": true,
+   "detail": "[0.8430857638888889, 0.6422208226272822]"
+  },
+  {
+   "name": "0 console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "0 page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "reduced-motion: media query active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: flash/ring animations off, ring still visible as static state",
+   "ok": true,
+   "detail": "{'mq': True, 'flashAnims': 0, 'ringAnims': 0, 'flashDisplay': 'none', 'ringOpacity': '1', 'ringClass': 'focus-ring fire'}"
+  },
+  {
+   "name": "reduced-motion: capture PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "reduced-motion: bubble still shows value, no transition",
+   "ok": true,
+   "detail": "{'t': '+40', 'show': True, 'tr': '0s'}"
+  },
+  {
+   "name": "reduced-motion: calibration steps switch instantly (0 animations), progress still updates",
+   "ok": true,
+   "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "http 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "scene selector lists 4 cards + 4 originals",
+   "ok": true,
+   "detail": "['warm', 'backlit', 'neon', 'white', 'chart', 'kitchen', 'night', 'sunset']"
+  },
+  {
+   "name": "histogram drawn + sums == pixels",
+   "ok": true,
+   "detail": "{'draws': 2, 'px': 388800}"
+  },
+  {
+   "name": "histogram canvas has content",
+   "ok": true,
+   "detail": "16662"
+  },
+  {
+   "name": "histogram follows exposure +1EV (luma mean up >8)",
+   "ok": true,
+   "detail": "[123.0, 160.6]"
+  },
+  {
+   "name": "histogram highlight clip % changes",
+   "ok": true,
+   "detail": "[0.07677211934156379, 0.42448559670781894]"
+  },
+  {
+   "name": "histogram follows color temp (R-B mean shifts >10)",
+   "ok": true,
+   "detail": "[93.1, 78.0]"
+  },
+  {
+   "name": "histogram collapses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slider bubble shows +25 while dragging",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True, 'left': '345px'}"
+  },
+  {
+   "name": "exposure bubble +0.30 EV",
+   "ok": true,
+   "detail": "{'t': '+0.30 EV', 'show': True}"
+  },
+  {
+   "name": "bubble fades out after release",
+   "ok": true,
+   "detail": "{'show': False, 'op': '0'}"
+  },
+  {
+   "name": "bubble visible during real pointer drag",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True}"
+  },
+  {
+   "name": "toast:preset create",
+   "ok": true,
+   "detail": "已保存预设「测试预设」"
+  },
+  {
+   "name": "preset restored after reload",
+   "ok": true,
+   "detail": "{'sel': '测试预设', 't': 25, 'e': 0.3, 'c': 12}"
+  },
+  {
+   "name": "toast:preset overwrite",
+   "ok": true,
+   "detail": "已用当前参数覆盖「测试预设」"
+  },
+  {
+   "name": "toast:json export",
+   "ok": true,
+   "detail": "已导出 JSON（1 个自定义预设）"
+  },
+  {
+   "name": "toast:json import",
+   "ok": true,
+   "detail": "已导入 1 个预设"
+  },
+  {
+   "name": "toast:preset delete",
+   "ok": true,
+   "detail": "已删除"
+  },
+  {
+   "name": "toast:reset default",
+   "ok": true,
+   "detail": "已还原为「肉眼标准」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "warm/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "warm/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "warm/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "backlit/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "backlit/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "backlit/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "neon/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "neon/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "neon/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "white/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "white/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "white/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "warm/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.0811048611111111"
+  },
+  {
+   "name": "warm/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.9530453241324975"
+  },
+  {
+   "name": "warm/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [21, 46, 133], 'nonBasePixels': 477623, 'distinctColors': 130, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "warm/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [20, 10, 10], 'nonBasePixels': 451777, 'distinctColors': 1857, 'maxR': 255, 'maxG': 120, 'maxB': 255}"
+  },
+  {
+   "name": "warm/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.1467213049830915, 'edgeN': 45955, 'flatMean': 0.8110009552175805, 'flatN': 1224206, 'ratio': 5.11}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "backlit/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.8432069444444444"
+  },
+  {
+   "name": "backlit/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.6424254533376345"
+  },
+  {
+   "name": "backlit/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [19, 39, 113], 'nonBasePixels': 477793, 'distinctColors': 118, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "backlit/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 10, 10], 'nonBasePixels': 337440, 'distinctColors': 633, 'maxR': 150, 'maxG': 90, 'maxB': 170}"
+  },
+  {
+   "name": "backlit/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2919734900343505, 'edgeN': 43927, 'flatMean': 0.5469351906416788, 'flatN': 1354445, 'ratio': 2.36}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "neon/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.4019690972222223"
+  },
+  {
+   "name": "neon/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "1.098599374578273"
+  },
+  {
+   "name": "neon/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [23, 49, 142], 'nonBasePixels': 477336, 'distinctColors': 133, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "neon/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 20, 10], 'nonBasePixels': 460395, 'distinctColors': 5000, 'maxR': 255, 'maxG': 255, 'maxB': 255}"
+  },
+  {
+   "name": "neon/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 5.05080059205535, 'edgeN': 55539, 'flatMean': 0.8698006268766562, 'flatN': 1037480, 'ratio': 5.81}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "white/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.19097586805555555"
+  },
+  {
+   "name": "white/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.1376361455541433"
+  },
+  {
+   "name": "white/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 117739, 'distinctColors': 127, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "white/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 117739, 'distinctColors': 489, 'maxR': 255, 'maxG': 170, 'maxB': 255}"
+  },
+  {
+   "name": "white/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2731909705285003, 'edgeN': 56392, 'flatMean': 0.10460501111914182, 'flatN': 1803587, 'ratio': 12.17}"
+  },
+  {
+   "name": "kitchen JPEG PASS",
+   "ok": true,
+   "detail": "0.2788949540836264"
+  },
+  {
+   "name": "shutter flash+ring animate (normal motion)",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "fx overlays are pointer-events:none DOM, outside canvas",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "capture with fx still PNG MAE=0 / dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0, 3.58]"
+  },
+  {
+   "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
+   "ok": true,
+   "detail": "[10, 11]"
+  },
+  {
+   "name": "calib progress bar advances monotonically to 100%",
+   "ok": true,
+   "detail": "['28.5714%', '42.8571%', '57.1429%', '71.4286%', '85.7143%', '100%']"
+  },
+  {
+   "name": "calib step transition animates (in-next)",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-next', 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "calib back step uses in-prev + bar retreats",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-prev', 'bar': '85.7143%'}"
+  },
+  {
+   "name": "toast:calibration saved",
+   "ok": true,
+   "detail": "已保存校准档「我的眼睛」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "camera PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "toast:flip lens",
+   "ok": true,
+   "detail": "已切换到前置镜头"
+  },
+  {
+   "name": "GET manifest.webmanifest 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET sw.js 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-192.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-maskable-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/apple-touch-icon.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "manifest fields",
+   "ok": true,
+   "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
+  },
+  {
+   "name": "PWA offline cache ready",
+   "ok": true,
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v2.0', 'cached': 14, 'total': 14, 'controlled': True}"
+  },
+  {
+   "name": "service worker activated + controlling page",
+   "ok": true,
+   "detail": "{'active': 'activated', 'scope': 'https://macshi716.github.io/seen-camera-prototype/', 'controller': True}"
+  },
+  {
+   "name": "offline reload served by service worker",
+   "ok": true,
+   "detail": "{'index': True, 'style.css': True, 'pipeline.js': True, 'cards.js': True, 'app.js': True}"
+  },
+  {
+   "name": "offline: navigator.onLine false",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline warm PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline warm JPEG PASS",
+   "ok": true,
+   "detail": "[1.0811048611111111, 0.9530453241324975]"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline backlit PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline backlit JPEG PASS",
+   "ok": true,
+   "detail": "[0.8432069444444444, 0.6424254533376345]"
+  },
+  {
+   "name": "0 console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "0 page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "reduced-motion: media query active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: flash/ring animations off, ring still visible as static state",
+   "ok": true,
+   "detail": "{'mq': True, 'flashAnims': 0, 'ringAnims': 0, 'flashDisplay': 'none', 'ringOpacity': '1', 'ringClass': 'focus-ring fire'}"
+  },
+  {
+   "name": "reduced-motion: capture PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "reduced-motion: bubble still shows value, no transition",
+   "ok": true,
+   "detail": "{'t': '+40', 'show': True, 'tr': '0s'}"
+  },
+  {
+   "name": "reduced-motion: calibration steps switch instantly (0 animations), progress still updates",
+   "ok": true,
+   "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  }
+ ],
+ "summary": {
+  "total": 230,
+  "passed": 230,
+  "failed": []
+ }
+}
