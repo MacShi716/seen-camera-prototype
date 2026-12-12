@@ -91,13 +91,16 @@
     out[0] = 116 * fy - 16; out[1] = 500 * (fx - fy); out[2] = 200 * (fy - fz);
   }
 
-  function compareImages(A, B) {
+  function compareImages(A, B, opts) {
+    var wantMap = !!(opts && opts.map);
     if (A.width !== B.width || A.height !== B.height) throw new Error('尺寸不一致: ' + A.width + 'x' + A.height + ' vs ' + B.width + 'x' + B.height);
     var a = A.data, b = B.data, n = a.length, px = n / 4;
     var sumAbs = 0, sumSq = 0, diffPx = 0, maxAbs = 0;
     var mA = [0, 0, 0], mB = [0, 0, 0];
     var sumLA = 0, sumLB = 0, sumDE = 0, maxDE = 0;
     var la = [0, 0, 0], lb = [0, 0, 0];
+    var deMap = wantMap ? new Float32Array(px) : null;
+    var DEBINS = 3000, deHist = wantMap ? new Uint32Array(DEBINS + 1) : null; // 每格 0.05，用来求分位数
     for (var i = 0; i < n; i += 4) {
       var same = true;
       for (var c = 0; c < 3; c++) {
@@ -109,15 +112,23 @@
       }
       lab(a[i], a[i + 1], a[i + 2], la);
       sumLA += la[0];
-      if (same) { sumLB += la[0]; continue; }
+      if (same) { sumLB += la[0]; if (wantMap) deHist[0]++; continue; }
       diffPx++;
       lab(b[i], b[i + 1], b[i + 2], lb);
       sumLB += lb[0];
       var de = Math.sqrt((la[0] - lb[0]) * (la[0] - lb[0]) + (la[1] - lb[1]) * (la[1] - lb[1]) + (la[2] - lb[2]) * (la[2] - lb[2]));
       sumDE += de; if (de > maxDE) maxDE = de;
+      if (wantMap) { deMap[i >> 2] = de; var bi = Math.floor(de / 0.05); deHist[bi > DEBINS ? DEBINS : bi]++; }
     }
     var mse = sumSq / (px * 3);
+    var p99 = 0;
+    if (wantMap) {
+      var acc = 0, target = px * 0.99;
+      for (var bi2 = 0; bi2 <= DEBINS; bi2++) { acc += deHist[bi2]; if (acc >= target) { p99 = bi2 === 0 ? 0 : (bi2 + 1) * 0.05; break; } }
+      if (p99 > maxDE) p99 = maxDE;
+    }
     return {
+      deMap: deMap, p99: p99,
       width: A.width, height: A.height, pixels: px,
       mae: sumAbs / (px * 3),
       mse: mse,
@@ -128,6 +139,69 @@
       dR: (mB[0] - mA[0]) / px, dG: (mB[1] - mA[1]) / px, dB: (mB[2] - mA[2]) / px,
       dE: sumDE / px, maxDE: maxDE
     };
+  }
+
+
+  // ---------- 直方图 ----------
+  // 输入必须是 renderFrame / renderInto 输出的像素缓冲区。Luma 用 Rec.709 权重在显示值上算。
+  // 高光溢出：任一通道 >= 254 的像素占比；死黑：三个通道都 <= 1 的像素占比。
+  function histogram(img) {
+    var a = img.data, n = a.length, px = n / 4;
+    var hr = new Uint32Array(256), hg = new Uint32Array(256), hb = new Uint32Array(256), hl = new Uint32Array(256);
+    var hi = 0, lo = 0;
+    for (var i = 0; i < n; i += 4) {
+      var r = a[i], g = a[i + 1], b = a[i + 2];
+      hr[r]++; hg[g]++; hb[b]++;
+      hl[(0.2126 * r + 0.7152 * g + 0.0722 * b + 0.5) | 0]++;
+      var mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      if (mx >= 254) hi++;
+      if (mx <= 1) lo++;
+    }
+    return { r: hr, g: hg, b: hb, l: hl, pixels: px, highlightClip: hi / px, shadowClip: lo / px };
+  }
+
+  // ---------- ΔE 热力图 ----------
+  // 色标：0 近黑蓝 → 1 蓝 → 2 青 → 3.5 绿 → 5 黄 → 10 橙 → 15+ 红
+  var HEAT_STOPS = [[0, 8, 8, 28], [1, 30, 70, 200], [2, 0, 190, 200], [3.5, 70, 210, 70], [5, 245, 225, 40], [10, 250, 130, 20], [15, 230, 20, 20]];
+  function heatColor(de, out, o) {
+    var S = HEAT_STOPS, k = S.length - 1;
+    if (de >= S[k][0]) { out[o] = S[k][1]; out[o + 1] = S[k][2]; out[o + 2] = S[k][3]; return; }
+    var j = 0;
+    while (de > S[j + 1][0]) j++;
+    var t = (de - S[j][0]) / (S[j + 1][0] - S[j][0]);
+    out[o] = S[j][1] + (S[j + 1][1] - S[j][1]) * t;
+    out[o + 1] = S[j][2] + (S[j + 1][2] - S[j][2]) * t;
+    out[o + 2] = S[j][3] + (S[j + 1][3] - S[j][3]) * t;
+  }
+  function poolFactor(w, maxW) { return Math.max(1, Math.ceil(w / maxW)); }
+  // 缩小显示时按块取最大值，窄的压缩边缘不会被平均掉
+  function heatImage(deMap, w, h, maxW) {
+    var k = poolFactor(w, maxW), ow = Math.ceil(w / k), oh = Math.ceil(h / k);
+    var img = new ImageData(ow, oh), o = img.data;
+    for (var y = 0; y < oh; y++) for (var x = 0; x < ow; x++) {
+      var m = 0, y1 = Math.min(h, (y + 1) * k), x1 = Math.min(w, (x + 1) * k);
+      for (var yy = y * k; yy < y1; yy++) { var row = yy * w; for (var xx = x * k; xx < x1; xx++) { var v = deMap[row + xx]; if (v > m) m = v; } }
+      var p = (y * ow + x) * 4; heatColor(m, o, p); o[p + 3] = 255;
+    }
+    return { image: img, pool: k };
+  }
+  function ampImage(A, B, gain, maxW) {
+    var w = A.width, h = A.height, k = poolFactor(w, maxW), ow = Math.ceil(w / k), oh = Math.ceil(h / k);
+    var img = new ImageData(ow, oh), o = img.data, a = A.data, b = B.data, nz = 0, mx = 0;
+    for (var y = 0; y < oh; y++) for (var x = 0; x < ow; x++) {
+      var mr = 0, mg = 0, mb = 0, y1 = Math.min(h, (y + 1) * k), x1 = Math.min(w, (x + 1) * k);
+      for (var yy = y * k; yy < y1; yy++) for (var xx = x * k; xx < x1; xx++) {
+        var i = (yy * w + xx) * 4, d;
+        d = a[i] - b[i]; if (d < 0) d = -d; if (d > mr) mr = d;
+        d = a[i + 1] - b[i + 1]; if (d < 0) d = -d; if (d > mg) mg = d;
+        d = a[i + 2] - b[i + 2]; if (d < 0) d = -d; if (d > mb) mb = d;
+      }
+      var p = (y * ow + x) * 4;
+      o[p] = mr * gain; o[p + 1] = mg * gain; o[p + 2] = mb * gain; o[p + 3] = 255;
+      if (mr || mg || mb) nz++;
+      var t = mr > mg ? (mr > mb ? mr : mb) : (mg > mb ? mg : mb); if (t > mx) mx = t;
+    }
+    return { image: img, pool: k, nonZeroCells: nz, maxChannelDiff: mx };
   }
 
   // 判定阈值：PNG 是无损，必须逐位一致；JPEG 95% 允许编码噪声，但要低于人眼可察觉门槛（ΔE≈2.3）
@@ -141,7 +215,8 @@
     return { pass: ok, badge: ok ? 'PASS' : 'WARN', rule: t.label };
   }
 
-  var api = { DEFAULT_PARAMS: DEFAULT_PARAMS, normalizeParams: normalizeParams, renderFrame: renderFrame, renderInto: renderInto, compareImages: compareImages, judge: judge, THRESHOLDS: THRESHOLDS };
+  if (typeof ImageData === 'undefined') { global.ImageData = function (w, h) { this.width = w; this.height = h; this.data = new Uint8ClampedArray(w * h * 4); }; }
+  var api = { DEFAULT_PARAMS: DEFAULT_PARAMS, normalizeParams: normalizeParams, renderFrame: renderFrame, renderInto: renderInto, compareImages: compareImages, histogram: histogram, heatImage: heatImage, ampImage: ampImage, heatColor: heatColor, HEAT_STOPS: HEAT_STOPS, judge: judge, THRESHOLDS: THRESHOLDS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.SeenPipeline = api;
 })(typeof window !== 'undefined' ? window : globalThis);

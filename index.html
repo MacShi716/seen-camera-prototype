@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="description" content="所见相机：人眼校准与所见即所得定帧拍照原型">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="所见相机">
 <title>所见相机 · 人眼校准与定帧原型</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,8 +32,22 @@
     <div class="vf-status" id="vfStatus">准备中…</div>
     <div class="countdown" id="countdown" hidden></div>
     <div class="vf-msg" id="vfMsg" hidden></div>
-    <div class="samples" id="samples"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="focus-ring" id="focusRing" aria-hidden="true"><i></i></div>
+    <div class="vf-tools">
+      <button id="btnInstall" class="mini" hidden>安装</button>
+      <button id="pwaChip" class="mini" aria-live="polite">离线：检查中</button>
+    </div>
+    <div class="samples" id="samples"><button id="btnScene" class="scene-btn" aria-haspopup="dialog">场景 ▾</button></div>
   </main>
+
+  <section class="histo" id="histo" aria-label="实时直方图">
+    <div class="histo-head">
+      <button id="btnHisto" class="histo-toggle" aria-expanded="true">直方图 ▾</button>
+      <span class="histo-stats" id="histoStats">—</span>
+    </div>
+    <canvas id="histoCanvas" width="512" height="88"></canvas>
+  </section>
 
   <section class="controls">
     <div class="preset-row">
@@ -54,14 +76,26 @@
     <h2>定帧 vs 成片</h2>
     <span class="badge" id="badge">…</span>
   </div>
-  <div class="compare" id="compare">
+  <div class="viewtabs" role="tablist" aria-label="结果视图">
+    <button role="tab" data-view="split" class="on">分屏对比</button>
+    <button role="tab" data-view="heat">色偏热力图 ΔE</button>
+    <button role="tab" data-view="amp">差异 ×10</button>
+  </div>
+  <div class="compare" id="compare" data-view="split">
     <canvas id="cmpExport"></canvas>
     <canvas id="cmpPreview"></canvas>
+    <canvas id="cmpHeat"></canvas>
+    <canvas id="cmpAmp"></canvas>
     <div class="cmp-line" id="cmpLine"></div>
     <span class="cmp-tag left">预览定帧</span>
     <span class="cmp-tag right">导出成片(解码)</span>
     <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="分屏位置">
   </div>
+  <div class="legend" id="legend" hidden>
+    <div class="legend-bar"><canvas id="legendBar" width="300" height="14"></canvas>
+      <span style="left:0%">0</span><span style="left:13.33%">2</span><span style="left:33.33%">5</span><span style="left:100%">15+</span></div>
+  </div>
+  <p class="viewnote" id="viewNote"></p>
   <p class="rule" id="rule"></p>
   <table class="metrics" id="metrics"></table>
   <div class="sheet-actions">
@@ -77,8 +111,11 @@
     <h2 id="calibTitle">人眼校准</h2>
     <span class="step" id="calibStep"></span>
   </div>
-  <p class="calib-text" id="calibText"></p>
-  <div id="calibControl"></div>
+  <div class="progress" aria-hidden="true"><i id="calibBar"></i></div>
+  <div id="calibBody">
+    <p class="calib-text" id="calibText"></p>
+    <div id="calibControl"></div>
+  </div>
   <div class="sheet-actions">
     <button class="btn" id="calibPrev">上一步</button>
     <button class="btn primary" id="calibNext">下一步</button>
@@ -106,6 +143,15 @@
   <p class="fine">预设只存在这台设备的浏览器里（localStorage），不上传。</p>
 </section>
 
+<section class="sheet bottom" id="sceneSheet" hidden aria-label="示例场景">
+  <div class="sheet-head">
+    <button class="link" id="sceneClose">关闭</button>
+    <h2>示例场景</h2>
+    <span></span>
+  </div>
+  <div id="sceneList"></div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <details class="about">
@@ -113,11 +159,14 @@
   <p>预览、定帧和成片都调用同一个 <code>renderFrame()</code>：JS 逐像素计算色温、色调、曝光、对比度、饱和度，没有用 CSS 滤镜。实时预览分辨率较低（最长边 720px），定帧和成片是同一份最长边 1920px 的源帧。</p>
   <p>拍完会把成片文件重新解码、和预览定帧逐像素比对，指标是当场算出来的。PNG 应该逐位一致；JPEG 95% 会有很小的压缩误差。</p>
   <p>前置镜头不做镜像，这样预览和成片方向一样。屏幕本身的亮度、色温和环境光都会影响“和肉眼一样”的观感，校准时请固定屏幕亮度，关闭自动亮度和原彩/护眼模式。</p>
+  <p>离线与安装：页面第一次打开后会把全部文件缓存到本机（Service Worker），之后断网也能打开、用示例场景校准和定帧。右上角的标签显示缓存是否已就绪。</p>
+  <p>4 张基准卡是程序按已知光照和反射率画的，不是实拍照片，也不是仪器标定值。</p>
   <p>示例照片来自 Wikimedia Commons（CC0）：NeONBRAND、freestocks.org、Wilfredo Rodríguez、eberhard grossgasteiger、Saral Shots。色卡是程序画的，颜色取近似 ColorChecker 公开值，不是测量标准。</p>
 </details>
 
 <video id="video" playsinline muted hidden></video>
 <script src="pipeline.js"></script>
+<script src="cards.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

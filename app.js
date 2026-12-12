@@ -12,16 +12,21 @@
   var SLIDERS = [
     { key: 'temperature', label: '色温', min: -100, max: 100, step: 1, fmt: function (v) { return (v > 0 ? '+' : '') + v; }, ends: ['冷', '暖'] },
     { key: 'tint', label: '色调', min: -100, max: 100, step: 1, fmt: function (v) { return (v > 0 ? '+' : '') + v; }, ends: ['绿', '品红'] },
-    { key: 'exposure', label: '曝光', min: -2, max: 2, step: 0.05, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(2) + 'EV'; }, ends: ['暗', '亮'] },
+    { key: 'exposure', label: '曝光', min: -2, max: 2, step: 0.05, fmt: function (v) { return (v > 0 ? '+' : '') + v.toFixed(2) + ' EV'; }, ends: ['暗', '亮'] },
     { key: 'contrast', label: '对比度', min: -100, max: 100, step: 1, fmt: function (v) { return (v > 0 ? '+' : '') + v; }, ends: ['柔', '硬'] },
     { key: 'saturation', label: '饱和度', min: -100, max: 100, step: 1, fmt: function (v) { return (v > 0 ? '+' : '') + v; }, ends: ['淡', '浓'] }
   ];
   var SAMPLES = [
-    { id: 'chart', name: '色卡+光影' },
-    { id: 'kitchen', name: '暖光厨房', url: 'img/kitchen.jpg' },
-    { id: 'night', name: '夜景高对比', url: 'img/night.jpg' },
-    { id: 'sunset', name: '日落', url: 'img/sunset.jpg' }
+    { id: 'warm', group: 'card', name: '室内暖光基准卡', desc: '≈2800K 钨丝灯 · 灰阶 / 白纸 / 肤色 / 木头' },
+    { id: 'backlit', group: 'card', name: '逆光人像基准卡', desc: '窗口高光 · 面部中间调 · 灰阶标尺' },
+    { id: 'neon', group: 'card', name: '夜景霓虹基准卡', desc: '霓虹品红 / 青 / 琥珀 · 暗部细节 · 色彩溢出' },
+    { id: 'white', group: 'card', name: '白纸校色基准卡', desc: 'D65 白 · 18% 灰 · 24 色 · 灰阶渐变' },
+    { id: 'chart', group: 'photo', name: '色卡+光影', desc: '程序画的 24 色卡和灰阶条' },
+    { id: 'kitchen', group: 'photo', name: '暖光厨房', url: 'img/kitchen.jpg', desc: 'CC0 照片' },
+    { id: 'night', group: 'photo', name: '夜景高对比', url: 'img/night.jpg', desc: 'CC0 照片' },
+    { id: 'sunset', group: 'photo', name: '日落', url: 'img/sunset.jpg', desc: 'CC0 照片' }
   ];
+  var cardCache = {};
 
   // ---------- 状态 ----------
   var state = loadState();
@@ -33,7 +38,7 @@
   var frozen = false, dirty = true, countdownTimer = null, lastResult = null;
 
   function loadState() {
-    var d = { version: 1, params: BUILTIN[0].params, activePresetId: 'b-standard', presets: [], format: 'png', timer: 0 };
+    var d = { version: 1, params: BUILTIN[0].params, activePresetId: 'b-standard', presets: [], format: 'png', timer: 0, hist: true };
     try {
       var s = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (s && s.version === 1) {
@@ -42,6 +47,7 @@
         d.activePresetId = typeof s.activePresetId === 'string' ? s.activePresetId : null;
         d.format = s.format === 'jpeg' ? 'jpeg' : 'png';
         d.timer = [0, 3, 5].indexOf(s.timer) >= 0 ? s.timer : 0;
+        d.hist = s.hist !== false;
       }
     } catch (e) { /* 损坏的存档直接忽略 */ }
     return d;
@@ -73,11 +79,12 @@
     var box = $('sliders');
     SLIDERS.forEach(function (s) {
       var row = document.createElement('div'); row.className = 'sl';
-      row.innerHTML = '<label for="sl-' + s.key + '">' + s.label + '</label><input type="range" id="sl-' + s.key + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '"><output></output>';
+      row.innerHTML = '<label for="sl-' + s.key + '">' + s.label + '</label><div class="sl-wrap"><input type="range" id="sl-' + s.key + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '"></div><output></output>';
       var input = row.querySelector('input'), out = row.querySelector('output');
       input.addEventListener('input', function () { setParam(s.key, parseFloat(input.value)); });
       input.addEventListener('dblclick', function () { setParam(s.key, 0); });
       sliderEls[s.key] = { input: input, out: out, def: s };
+      attachBubble(input, s.fmt);
       box.appendChild(row);
     });
   }
@@ -148,6 +155,7 @@
   $('btnExportJson').onclick = function () {
     var data = { app: 'seen-camera', version: 1, exportedAt: new Date().toISOString(), activePresetId: state.activePresetId, params: params, presets: state.presets };
     download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'seen-camera-presets.json');
+    toast('已导出 JSON（' + state.presets.length + ' 个自定义预设）');
   };
   $('btnImportJson').onclick = function () { $('jsonInput').click(); };
   $('jsonInput').onchange = function () {
@@ -191,7 +199,7 @@
     var spot = x.createRadialGradient(260, 160, 20, 260, 160, 900); spot.addColorStop(0, 'rgba(255,236,200,0.65)'); spot.addColorStop(1, 'rgba(255,236,200,0)');
     x.fillStyle = spot; x.fillRect(0, 0, W, H);
     // 卡片投影 + 卡片
-    x.fillStyle = 'rgba(0,0,0,0.45)'; x.filter = 'blur(18px)'; x.fillRect(250, 230, 1140, 780); x.filter = 'none';
+    x.save(); x.shadowColor = 'rgba(0,0,0,0.5)'; x.shadowBlur = 30; x.shadowOffsetY = 12; x.fillStyle = '#141414'; x.fillRect(220, 190, 1140, 780); x.restore();
     x.fillStyle = '#141414'; x.fillRect(220, 190, 1140, 780);
     var CC = [[115,82,68],[194,150,130],[98,122,157],[87,108,67],[133,128,177],[103,189,170],[214,126,44],[80,91,166],[193,90,99],[94,60,108],[157,188,64],[224,163,46],[56,61,150],[70,148,73],[175,54,60],[231,199,31],[187,86,149],[8,133,161],[243,243,242],[200,200,200],[160,160,160],[122,122,121],[85,85,85],[52,52,52]];
     var pw = 160, gap = 24, ox = 220 + 48, oy = 190 + 48;
@@ -207,19 +215,37 @@
   }
   function loadSample(id) {
     var s = SAMPLES.filter(function (x) { return x.id === id; })[0] || SAMPLES[0];
-    source.sampleId = s.id;
-    document.querySelectorAll('#samples button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === s.id); });
-    if (!s.url) { useImage(makeChart(), '示例 · ' + s.name, 'sample'); return Promise.resolve(); }
+    source.sampleId = s.id; updateSceneUi();
+    if (s.group === 'card') {
+      var card = SeenCards.list.filter(function (c) { return c.id === s.id; })[0];
+      useImage(cardCache[s.id] || (cardCache[s.id] = card.make()), '示例 · ' + s.name, 'sample'); return Promise.resolve();
+    }
+    if (!s.url) { useImage(cardCache.chart || (cardCache.chart = makeChart()), '示例 · ' + s.name, 'sample'); return Promise.resolve(); }
     return new Promise(function (res) {
       var im = new Image();
       im.onload = function () { useImage(im, '示例 · ' + s.name, 'sample'); res(); };
-      im.onerror = function () { toast('样图加载失败，改用色卡'); useImage(makeChart(), '示例 · 色卡+光影', 'sample'); res(); };
+      im.onerror = function () { toast('样图加载失败，改用色卡'); useImage(cardCache.chart || (cardCache.chart = makeChart()), '示例 · 色卡+光影', 'sample'); res(); };
       im.src = s.url;
     });
   }
+  function currentScene() { return SAMPLES.filter(function (x) { return x.id === source.sampleId; })[0] || SAMPLES[0]; }
+  function updateSceneUi() {
+    $('btnScene').textContent = '场景 · ' + currentScene().name + ' ▾';
+    document.querySelectorAll('#sceneList button').forEach(function (b) { b.classList.toggle('on', b.dataset.id === source.sampleId); });
+  }
   function buildSampleButtons() {
-    var box = $('samples');
-    SAMPLES.forEach(function (s) { var b = document.createElement('button'); b.textContent = s.name; b.dataset.id = s.id; b.onclick = function () { if (!frozen) loadSample(s.id); }; box.appendChild(b); });
+    var box = $('sceneList'), groups = [['card', '真实参考基准卡（程序生成，1600×1200）'], ['photo', '色卡与照片样图']];
+    groups.forEach(function (gp) {
+      var h = document.createElement('h3'); h.textContent = gp[1]; box.appendChild(h);
+      SAMPLES.filter(function (s) { return s.group === gp[0]; }).forEach(function (s) {
+        var b = document.createElement('button'); b.dataset.id = s.id; b.innerHTML = '<span></span><small></small>';
+        b.firstChild.textContent = s.name; b.lastChild.textContent = s.desc;
+        b.onclick = function () { if (frozen) return; $('sceneSheet').hidden = true; loadSample(s.id); };
+        box.appendChild(b);
+      });
+    });
+    $('btnScene').onclick = function () { if (frozen) return; closeSheets(); updateSceneUi(); $('sceneSheet').hidden = false; };
+    $('sceneClose').onclick = function () { $('sceneSheet').hidden = true; };
   }
 
   function stopCamera() {
@@ -257,7 +283,7 @@
         return false;
       });
   }
-  $('btnFlip').onclick = function () { if (source.kind !== 'camera' || frozen) return; facing = facing === 'environment' ? 'user' : 'environment'; $('flipLabel').textContent = facing === 'user' ? '前置' : '后置'; startCamera(); };
+  $('btnFlip').onclick = function () { if (source.kind !== 'camera' || frozen) return; facing = facing === 'environment' ? 'user' : 'environment'; $('flipLabel').textContent = facing === 'user' ? '前置' : '后置'; toast('已切换到' + (facing === 'user' ? '前置' : '后置') + '镜头'); startCamera(); };
   document.querySelectorAll('.sources button').forEach(function (b) {
     b.onclick = function () {
       if (frozen) return;
@@ -293,6 +319,7 @@
     lastMs = performance.now() - t0;
     if (preview.width !== src.width || preview.height !== src.height) { preview.width = src.width; preview.height = src.height; }
     pctx.putImageData(liveOut, 0, 0);
+    drawHist(liveOut);
     status(source.label + ' · 实时预览 ' + src.width + '×' + src.height + ' · ' + lastMs.toFixed(0) + 'ms');
   }
 
@@ -321,7 +348,7 @@
 
   // ---------- 定帧 → 导出 → 解码 → 比对 ----------
   function capture() {
-    frozen = true;
+    frozen = true; shutterFx();
     var lockedParams = P.normalizeParams(params);  // 锁定参数快照
     var lockedSrc;                                   // 锁定同一帧源缓冲
     try {
@@ -334,6 +361,7 @@
     var tRender = performance.now() - t0;
     preview.width = frozenPreview.width; preview.height = frozenPreview.height;
     pctx.putImageData(frozenPreview, 0, 0);
+    drawHist(frozenPreview);
     status('已定帧 ' + frozenPreview.width + '×' + frozenPreview.height + ' · 正在导出并校验…');
 
     var exportImg = P.renderFrame(lockedSrc, lockedParams);       // b) 导出：同一函数、同一源帧、同一参数重新渲染
@@ -350,7 +378,7 @@
           var dctx = dc.getContext('2d', { willReadFrequently: true }); dctx.drawImage(bmp, 0, 0);
           var decoded = dctx.getImageData(0, 0, bmp.width, bmp.height);
           var t2 = performance.now();
-          var m = P.compareImages(frozenPreview, decoded);         // c) 逐像素比对
+          var m = P.compareImages(frozenPreview, decoded, { map: true });         // c) 逐像素比对
           var tCmp = performance.now() - t2;
           var j = P.judge(m, fmt);
           lastResult = { blob: blob, format: fmt, metrics: m, judge: j, reRenderDiffPixels: reRender.diffPixels, params: lockedParams, timing: { render: tRender, encode: tEncode, compare: tCmp }, source: source.label };
@@ -378,14 +406,16 @@
       ['峰值信噪比 PSNR', isFinite(m.psnr) ? m.psnr.toFixed(2) + ' dB' : '∞'],
       ['亮度均值差 ΔL*', n2(m.dL)],
       ['RGB 均值差 ΔR / ΔG / ΔB', n2(m.dR) + ' / ' + n2(m.dG) + ' / ' + n2(m.dB)],
-      ['平均色差 ΔE (CIE76)', m.dE.toFixed(2) + ' <span class="hint">最大 ' + m.maxDE.toFixed(2) + '</span>'],
+      ['平均色差 ΔE (CIE76)', m.dE.toFixed(2)],
+      ['ΔE 99 分位 / 最大', m.p99.toFixed(2) + ' / ' + m.maxDE.toFixed(2)],
       ['有差异的像素', m.diffPixels + ' / ' + m.pixels + ' <span class="hint">最大单通道差 ' + m.maxAbs + '</span>'],
       ['管线复算差异像素', r.reRenderDiffPixels + ' <span class="hint">同源帧同参数再算一遍</span>'],
       ['耗时 渲染/编码/比对', r.timing.render.toFixed(0) + ' / ' + r.timing.encode.toFixed(0) + ' / ' + r.timing.compare.toFixed(0) + ' ms']
     ];
     $('metrics').innerHTML = rows.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('');
     $('metrics').dataset.badge = r.judge.badge;
-    closeSheets(); $('result').hidden = false;
+    buildDiffViews(frozenPreview, decoded, m);
+    closeSheets(); $('result').hidden = false; setView('split');
     status('已定帧 ' + m.width + '×' + m.height + ' · ' + r.judge.badge);
   }
   function setSplit(pct) { $('cmpPreview').style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)'; $('cmpLine').style.left = pct + '%'; }
@@ -420,7 +450,7 @@
   var calib = { active: false, i: 0, backup: null };
   function openCalib() {
     if (frozen) return;
-    closeSheets(); calib.active = true; calib.i = 0; calib.backup = { params: params, id: state.activePresetId };
+    closeSheets(); calib.active = true; calib.i = 0; calib.dir = 'next'; calib.backup = { params: params, id: state.activePresetId };
     $('calib').hidden = false; renderCalib();
     if (source.kind !== 'camera') startCamera();
   }
@@ -434,12 +464,17 @@
     box.innerHTML = '';
     if (s.key) {
       var def = SLIDERS.filter(function (x) { return x.key === s.key; })[0];
-      box.innerHTML = '<div class="calib-slider"><input type="range" id="calibRange" min="' + def.min + '" max="' + def.max + '" step="' + def.step + '" aria-label="' + def.label + '"><output id="calibOut"></output><div class="ends"><span>' + def.ends[0] + '</span><span>' + def.ends[1] + '</span></div></div>';
+      box.innerHTML = '<div class="calib-slider"><div class="sl-wrap"><input type="range" id="calibRange" min="' + def.min + '" max="' + def.max + '" step="' + def.step + '" aria-label="' + def.label + '"></div><output id="calibOut"></output><div class="ends"><span>' + def.ends[0] + '</span><span>' + def.ends[1] + '</span></div></div>';
       $('calibRange').addEventListener('input', function () { setParam(s.key, parseFloat(this.value)); });
+      attachBubble($('calibRange'), def.fmt);
       syncCalibSlider();
     } else if (calib.i === CALIB_STEPS.length - 1) {
       box.innerHTML = '<input class="calib-name" id="calibName" maxlength="20" value="我的眼睛">';
     }
+    $('calibBar').style.width = ((calib.i + 1) / CALIB_STEPS.length * 100) + '%';
+    var body = $('calibBody'); body.classList.remove('in-next', 'in-prev'); void body.offsetWidth;
+    body.classList.add(calib.dir === 'prev' ? 'in-prev' : 'in-next');
+    window.__seenCalib = { step: calib.i + 1, total: CALIB_STEPS.length, bar: $('calibBar').style.width, dir: calib.dir || 'next' };
   }
   function syncCalibSlider() {
     var s = CALIB_STEPS[calib.i], r = $('calibRange'); if (!s || !s.key || !r) return;
@@ -447,9 +482,9 @@
     r.value = params[s.key]; $('calibOut').textContent = def.fmt(params[s.key]);
   }
   $('btnCalib').onclick = openCalib;
-  $('calibPrev').onclick = function () { if (calib.i > 0) { calib.i--; renderCalib(); } };
+  $('calibPrev').onclick = function () { if (calib.i > 0) { calib.i--; calib.dir = 'prev'; renderCalib(); } };
   $('calibNext').onclick = function () {
-    if (calib.i < CALIB_STEPS.length - 1) { calib.i++; renderCalib(); return; }
+    if (calib.i < CALIB_STEPS.length - 1) { calib.i++; calib.dir = 'next'; renderCalib(); return; }
     var p = addPreset($('calibName').value, true);
     if (p) { calib.active = false; $('calib').hidden = true; toast('已保存校准档「' + p.name + '」'); }
   };
@@ -458,12 +493,135 @@
     calib.active = false; $('calib').hidden = true;
     if (calib.backup) applyParams(calib.backup.params, calib.backup.id);
   };
-  function closeSheets() { $('presetSheet').hidden = true; if (calib.active) { calib.active = false; $('calib').hidden = true; } }
+  function closeSheets() { $('presetSheet').hidden = true; $('sceneSheet').hidden = true; if (calib.active) { calib.active = false; $('calib').hidden = true; } }
 
   $('btnTune').onclick = function () { var s = $('sliders'); s.hidden = !s.hidden; this.setAttribute('aria-expanded', String(!s.hidden)); };
 
+  // ---------- 交互反馈：滑块气泡 ----------
+  function attachBubble(input, fmt) {
+    var wrap = input.parentNode, b = document.createElement('span'), t = null;
+    b.className = 'bubble'; b.setAttribute('aria-hidden', 'true'); wrap.appendChild(b);
+    function place() {
+      var min = +input.min, max = +input.max, v = +input.value, thumb = 20, w = input.clientWidth || wrap.clientWidth;
+      b.textContent = fmt(v);
+      b.style.left = (thumb / 2 + (v - min) / (max - min) * (w - thumb)) + 'px';
+    }
+    function show() { place(); b.classList.add('show'); clearTimeout(t); }
+    function hideSoon() { clearTimeout(t); t = setTimeout(function () { b.classList.remove('show'); }, 700); }
+    input.addEventListener('input', function () { show(); hideSoon(); });
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(function (ev) { input.addEventListener(ev, show, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'mouseup', 'change', 'blur'].forEach(function (ev) { input.addEventListener(ev, hideSoon, { passive: true }); });
+  }
+
+  // ---------- 交互反馈：快门闪光 + 定帧环（只加 DOM 叠加层，不碰 canvas） ----------
+  var fx = { shutter: 0 };
+  function shutterFx() {
+    fx.shutter++; window.__seenFx = fx;
+    ['flash', 'focusRing'].forEach(function (id) {
+      var el = $(id); el.classList.remove('fire'); void el.offsetWidth; el.classList.add('fire');
+      setTimeout(function () { el.classList.remove('fire'); }, 800);
+    });
+  }
+
+  // ---------- 实时直方图（读 renderFrame 输出的预览缓冲区） ----------
+  var hctx = $('histoCanvas').getContext('2d');
+  function drawHist(img) {
+    if (!state.hist) return;
+    var H = P.histogram(img), cv = $('histoCanvas'), w = cv.width, h = cv.height;
+    window.__seenHist = { r: H.r, g: H.g, b: H.b, l: H.l, highlightClip: H.highlightClip, shadowClip: H.shadowClip, pixels: H.pixels, draws: ((window.__seenHist && window.__seenHist.draws) || 0) + 1 };
+    hctx.clearRect(0, 0, w, h); hctx.fillStyle = '#000'; hctx.fillRect(0, 0, w, h);
+    var mx = 1, ch = [H.r, H.g, H.b, H.l];
+    ch.forEach(function (c) { for (var i = 1; i < 255; i++) mx = Math.max(mx, Math.sqrt(c[i])); }); // 0 和 255 两端常有尖峰，只截断显示，不影响统计
+    hctx.strokeStyle = 'rgba(255,255,255,.12)'; hctx.lineWidth = 1;
+    for (var q = 1; q < 4; q++) { hctx.beginPath(); hctx.moveTo(q * w / 4 + .5, 0); hctx.lineTo(q * w / 4 + .5, h); hctx.stroke(); }
+    var cols = ['rgba(255,60,60,.55)', 'rgba(60,220,90,.55)', 'rgba(70,120,255,.6)'];
+    hctx.globalCompositeOperation = 'lighter';
+    for (var k = 0; k < 3; k++) {
+      hctx.fillStyle = cols[k]; hctx.beginPath(); hctx.moveTo(0, h);
+      for (var i2 = 0; i2 < 256; i2++) hctx.lineTo(i2 * w / 255, h - Math.min(1, Math.sqrt(ch[k][i2]) / mx) * (h - 2));
+      hctx.lineTo(w, h); hctx.closePath(); hctx.fill();
+    }
+    hctx.globalCompositeOperation = 'source-over'; hctx.strokeStyle = 'rgba(255,255,255,.9)'; hctx.lineWidth = 1.5; hctx.beginPath();
+    for (var i3 = 0; i3 < 256; i3++) { var yy = h - Math.min(1, Math.sqrt(H.l[i3]) / mx) * (h - 2); if (i3) hctx.lineTo(i3 * w / 255, yy); else hctx.moveTo(0, yy); }
+    hctx.stroke();
+    var hi = H.highlightClip * 100, lo = H.shadowClip * 100;
+    $('histoStats').innerHTML = '高光溢出 <b class="' + (hi > 5 ? 'hot' : '') + '">' + hi.toFixed(2) + '%</b> · 死黑 <b class="' + (lo > 20 ? 'hot' : '') + '">' + lo.toFixed(2) + '%</b>';
+    $('histoStats').title = '高光溢出：任一通道 ≥254 的像素占比；死黑：三个通道都 ≤1 的像素占比';
+  }
+  function syncHistoUi() { $('histo').classList.toggle('collapsed', !state.hist); $('btnHisto').setAttribute('aria-expanded', String(state.hist)); $('btnHisto').textContent = state.hist ? '直方图 ▾' : '直方图 ▸'; }
+  $('btnHisto').onclick = function () { state.hist = !state.hist; saveState(); syncHistoUi(); dirty = true; };
+
+  // ---------- 结果视图：分屏 / ΔE 热力图 / 差异 ×10 ----------
+  function buildDiffViews(frozenPreview, decoded, m) {
+    var hm = P.heatImage(m.deMap, m.width, m.height, 900), ch = $('cmpHeat');
+    ch.width = hm.image.width; ch.height = hm.image.height; ch.getContext('2d').putImageData(hm.image, 0, 0);
+    var am = P.ampImage(frozenPreview, decoded, 10, 900), ca = $('cmpAmp');
+    ca.width = am.image.width; ca.height = am.image.height; ca.getContext('2d').putImageData(am.image, 0, 0);
+    var lb = $('legendBar'), lx = lb.getContext('2d'), li = lx.createImageData(lb.width, 1);
+    for (var x = 0; x < lb.width; x++) { P.heatColor(x / (lb.width - 1) * 15, li.data, x * 4); li.data[x * 4 + 3] = 255; }
+    for (var y = 0; y < lb.height; y++) lx.putImageData(li, 0, y);
+    window.__seenDE = { map: m.deMap, w: m.width, h: m.height };
+    var L = window.__seenLast; L.p99 = m.p99; L.deMax = m.maxDE; L.heatPool = hm.pool; L.ampPool = am.pool; L.ampNonZeroCells = am.nonZeroCells; L.ampMaxChannelDiff = am.maxChannelDiff;
+    lastResult.view = { pool: hm.pool, p99: m.p99, max: m.maxDE, ampNonZero: am.nonZeroCells, ampMax: am.maxChannelDiff, diffPixels: m.diffPixels };
+  }
+  function setView(v) {
+    $('compare').dataset.view = v;
+    document.querySelectorAll('.viewtabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
+    $('legend').hidden = v !== 'heat';
+    var r = lastResult && lastResult.view, n = $('viewNote');
+    if (v === 'split') n.textContent = '左右拖动：左边是预览定帧，右边是导出成片重新解码后的画面。';
+    else if (v === 'heat') n.textContent = r ? '逐像素 CIE76 ΔE：99 分位 ' + r.p99.toFixed(2) + '，最大 ' + r.max.toFixed(2) + '；有差异的像素 ' + r.diffPixels + '。' + (r.pool > 1 ? '缩小显示时每 ' + r.pool + '×' + r.pool + ' 块取最大值，窄边缘不会被平均掉。' : '') : '';
+    else n.textContent = r ? 'RGB 绝对差放大 10 倍，全黑 = 零差异（最大单通道差 ' + r.ampMax + '）。' + (r.pool > 1 ? '缩小显示时按块取最大值。' : '') : '';
+    if (r && v === 'amp' && r.pool > 1) n.textContent = n.textContent.replace('按块取最大值', '每 ' + r.pool + '×' + r.pool + ' 块取最大值');
+  }
+  document.querySelectorAll('.viewtabs button').forEach(function (b) { b.onclick = function () { setView(b.dataset.view); }; });
+
+  // ---------- PWA：离线缓存状态与安装 ----------
+  var deferredInstall = null;
+  function setChip(text, cls, title) { var c = $('pwaChip'); c.textContent = text; c.className = 'mini ' + (cls || ''); if (title) c.title = title; }
+  function swStatus(reg) {
+    return new Promise(function (res) {
+      var w = reg.active || reg.waiting || reg.installing; if (!w) return res(null);
+      var ch = new MessageChannel(); ch.port1.onmessage = function (e) { res(e.data); };
+      try { w.postMessage({ type: 'status' }, [ch.port2]); } catch (e) { res(null); }
+      setTimeout(function () { res(null); }, 1500);
+    });
+  }
+  function initPWA() {
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    window.__seenPWA = { state: 'init' };
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) { setChip('离线：不支持', 'warn', '这个浏览器或打开方式不支持离线缓存'); window.__seenPWA = { state: 'unsupported' }; return; }
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadController) toast('已更新到新版本，刷新后生效'); hadController = true; });
+    setChip('离线：缓存中…', 'warn');
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+      return navigator.serviceWorker.ready.then(function () {
+        var tries = 0;
+        (function poll() {
+          swStatus(reg).then(function (st) {
+            if (st && st.total && st.cached >= st.total) {
+              setChip('离线可用 ✓', 'ok', '版本 ' + st.version + ' · 已缓存 ' + st.cached + ' 个文件，断网也能打开');
+              window.__seenPWA = { state: 'ready', version: st.version, cached: st.cached, total: st.total, controlled: !!navigator.serviceWorker.controller };
+            } else if (++tries < 40) setTimeout(poll, 400);
+            else { setChip('离线：未就绪', 'warn'); window.__seenPWA = { state: 'incomplete', status: st }; }
+          });
+        })();
+      });
+    }).catch(function (e) { setChip('离线：注册失败', 'warn', String(e && e.message || e)); window.__seenPWA = { state: 'error', message: String(e && e.message || e) }; });
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; var b = $('btnInstall'); b.hidden = false; b.textContent = '安装'; });
+    window.addEventListener('appinstalled', function () { deferredInstall = null; $('btnInstall').hidden = true; toast('已安装到主屏幕'); });
+    if (ios && !standalone) { var bi = $('btnInstall'); bi.hidden = false; bi.textContent = '添加到主屏幕'; }
+    $('btnInstall').onclick = function () {
+      if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; $('btnInstall').hidden = true; }); }
+      else toast('在 Safari 点底部「分享」，再选「添加到主屏幕」');
+    };
+    $('pwaChip').onclick = function () { toast(window.__seenPWA && window.__seenPWA.state === 'ready' ? '已缓存到本机，断网也能打开' : '正在把文件缓存到本机'); };
+  }
+
   // ---------- 启动 ----------
   buildSliders(); buildSampleButtons(); syncSliders(); syncToggles(); renderPresetSelect();
-  loadSample('chart');
+  syncHistoUi(); loadSample('chart');
   requestAnimationFrame(loop);
+  initPWA();
 })();
