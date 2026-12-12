@@ -3,6 +3,7 @@
  * 不改 pipeline.js，不参与定帧和导出。
  */
 import * as THREE from './vendor/three.module.js';
+import { createGamut } from './gamut3d.js';
 
 const B = window.SeenBridge, O = window.SeenOptics;
 const $ = (id) => document.getElementById(id);
@@ -14,11 +15,12 @@ const MAXP = 8000, TARGET = 6000;
 const st = { mode: 'cloud', lighting: 'dark', locked: false, lockSource: null, lastCapture: null, open: false, frameKind: 'live' };
 const dbg = window.__seenLab = { ready: false, webgl: null, mode: 'cloud', lighting: 'dark', locked: false, cloudVersion: 0, points: 0, centroid: [0, 0, 0], grayDist: 0, cast: '', frames: 0, autoRotate: false, particlesAnimating: false, camera: {}, rays: 0, focusY: 0, sensorUpdates: 0 };
 
+let gm = null, lastMeasure = 0, lastGamutAt = 0;
 let renderer = null, scene, camera, cloud, lens, built = false, failed = false, raf = 0, lastT = 0, lastInteract = 0;
 const reg = []; // [obj, darkMat, clayMat]
 const edgeLines = [], labelSprites = [];
 const orbit = { theta: 0.75, phi: 1.15, dist: 2.9, target: new THREE.Vector3() };
-const DEF = { cloud: { theta: 0.75, phi: 1.15, dist: 2.9, t: [0, 0, 0] }, lens: { theta: -0.42, phi: 1.24, dist: 6.6, t: [0.55, 0, 0] } };
+const DEF = { cloud: { theta: 0.75, phi: 1.15, dist: 2.9, t: [0, 0, 0] }, lens: { theta: -0.42, phi: 1.24, dist: 6.6, t: [0.55, 0, 0] }, gamut_volume: { theta: 0.55, phi: 1.0, dist: 4.9, t: [0, 0.55, 0] }, gamut_checker: { theta: 0.3, phi: 1.2, dist: 6.0, t: [0, 0.85, 0] } };
 
 // ---------- 小工具 ----------
 function textTex(txt, color, bg) {
@@ -53,6 +55,8 @@ function init() {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(40, 1, 0.05, 100);
     buildLights(); buildCloud(); buildLens();
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    gm = createGamut(THREE, { label }); scene.add(gm.root); dbg.gamut = gm.out;
   } catch (e) { return fail('3D 初始化失败：' + (e && e.message || e) + '。拍照和校验不受影响。'); }
   built = true; dbg.ready = true; dbg.webgl = true;
   bindOrbit(canvas); new ResizeObserver(resize).observe($('labStage'));
@@ -231,12 +235,13 @@ function drawFrameTo(c, frame) {
 // ---------- 状态切换 ----------
 function setMode(m, silent) {
   st.mode = m; dbg.mode = m;
-  if (built) { cloud.visible = m === 'cloud'; lens.visible = m === 'lens'; resetView(true); }
+  if (built) { cloud.visible = m === 'cloud'; lens.visible = m === 'lens'; gm.root.visible = m === 'gamut'; resetView(true); applyLighting(); }
+  $('gmSub').hidden = m !== 'gamut'; syncGamutUI();
   document.querySelectorAll('.lab-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
   $('labLock').hidden = m !== 'lens';
-  if (m === 'cloud') updateCloud(B.getFrame()); else $('labStats').textContent = '镜组：前组双凸（n=1.517）· 中组双凹火石（n=1.620，色散校正）· 光圈 · 后组会聚 · 后焦 ' + focusY.toFixed(3) + ' · 3 个视场 × 主光线 + 上下边缘光线（斯涅尔定律追迹）';
+  if (m === 'cloud') updateCloud(B.getFrame()); else if (m === 'gamut') { if (built && gm.st.sub === 'volume') gm.updateFrame(B.getFrame()); gamutStats(); } else $('labStats').textContent = '镜组：前组双凸（n=1.517）· 中组双凹火石（n=1.620，色散校正）· 光圈 · 后组会聚 · 后焦 ' + focusY.toFixed(3) + ' · 3 个视场 × 主光线 + 上下边缘光线（斯涅尔定律追迹）';
   updateStatus();
-  if (!silent) B.toast(m === 'cloud' ? '已切换到 RGB 点云' : '已切换到镜头剖面');
+  if (!silent) B.toast(m === 'cloud' ? '已切换到 RGB 点云' : m === 'lens' ? '已切换到镜头剖面' : '已切换到感知色域与暗房标板');
 }
 function applyLighting() {
   const dark = st.lighting === 'dark'; dbg.lighting = st.lighting;
@@ -252,6 +257,8 @@ function applyLighting() {
   cloudLineMats.forEach((m) => m.color.set(dark ? 0x9a9aa6 : 0x55555c));
   pts.material.size = dark ? 0.026 : 0.02; pts.material.opacity = dark ? 0.95 : 1;
   rayObjs.forEach((t) => { if (!st.locked) t.material.color.set(dark ? t.userData.base : new THREE.Color(t.userData.base).multiplyScalar(0.7)); });
+  gm.applyLighting(dark);
+  if (st.mode === 'gamut' && gm.st.sub === 'checker') { lights.amb.intensity = 0; lights.hemi.intensity = 0; lights.key.intensity = 0; lights.rim.intensity = 0; lights.warm.intensity = 0; if (dark) scene.background = new THREE.Color(0x050506); }
 }
 function setLock(on, source, silent) {
   st.locked = on; st.lockSource = on ? source : null; dbg.locked = on; dbg.lockSource = st.lockSource;
@@ -272,6 +279,12 @@ function updateStatus() {
   const s = $('labStatus'); if (failed) return;
   const src = (B.currentSample() ? (B.samples.find((x) => x.id === B.currentSample()) || {}).name : B.sourceKind() === 'camera' ? '相机' : '上传照片') || '—';
   if (st.mode === 'cloud') { s.textContent = 'RGB 点云 · ' + src + ' · ' + (B.isFrozen() ? '定帧缓冲' : '实时预览缓冲') + (RM.matches ? ' · 已关闭自动旋转' : ''); s.classList.remove('locked'); }
+  else if (st.mode === 'gamut') {
+    const g = gm ? gm.st : { sub: 'volume' };
+    s.textContent = g.sub === 'volume' ? '感知色域体 · ' + src + ' · ' + (B.isFrozen() ? '定帧缓冲' : '实时预览缓冲') + ' · 近似示意模型' + (RM.matches ? ' · 已关闭自动旋转' : '')
+      : '暗房 24 色标板 · 主灯 ' + g.K + 'K · 方位 ' + g.az + '° 俯仰 ' + g.el + '° · 白平衡' + (g.wb ? '校准开' : '关（真实色偏）') + ' · 不自动旋转';
+    s.classList.remove('locked');
+  }
   else {
     let t = st.locked ? '定帧锁定光路（预览 = 成片同源帧缓冲）' + (st.lockSource === '拍照' ? ' · 来自主界面定帧' : ' · 演示锁定') : '实时取景光路（动态）· 传感器显示当前预览';
     if (st.locked && st.lastCapture) { const c = st.lastCapture; t += ' · 最近定帧 ' + (c.format === 'png' ? 'PNG' : 'JPEG95') + ' MAE ' + c.mae.toFixed(2) + ' / ΔE ' + c.dE.toFixed(2) + ' ' + c.badge; }
@@ -283,7 +296,7 @@ function updateStatus() {
 
 // ---------- 视角 ----------
 function resetView(silent) {
-  const d = DEF[st.mode], asp = camera ? camera.aspect : 1.4; orbit.theta = d.theta; orbit.phi = d.phi; orbit.dist = Math.min(12, d.dist * (asp < 1.4 ? 1.4 / asp : 1)); orbit.target.set(d.t[0], d.t[1], d.t[2]);
+  const d = DEF[st.mode === 'gamut' ? 'gamut_' + (gm ? gm.st.sub : 'volume') : st.mode], asp = camera ? camera.aspect : 1.4; orbit.theta = d.theta; orbit.phi = d.phi; orbit.dist = Math.min(12, d.dist * (asp < 1.4 ? (st.mode === 'gamut' ? 1.15 : 1.4) / Math.max(asp, 0.55) : 1)); orbit.target.set(d.t[0], d.t[1], d.t[2]);
   if (!silent) B.toast('已重置视角');
 }
 function applyCam() {
@@ -320,7 +333,7 @@ function resize() {
 function tick(t) {
   raf = requestAnimationFrame(tick);
   const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0; lastT = t;
-  const auto = !RM.matches && performance.now() - lastInteract > 3000;
+  const auto = !RM.matches && performance.now() - lastInteract > 3000 && !(st.mode === 'gamut' && gm.st.sub === 'checker');
   dbg.autoRotate = auto; if (auto) orbit.theta += dt * 0.18;
   const anim = st.mode === 'lens' && !st.locked && !RM.matches;
   dbg.particlesAnimating = anim;
@@ -332,6 +345,52 @@ function tick(t) {
   if (anim) { const k = 0.75 + 0.25 * Math.sin(t / 380); rayObjs.forEach((r) => { r.material.opacity = r.userData.baseOpacity * k; }); }
   else if (!st.locked) rayObjs.forEach((r) => { r.material.opacity = r.userData.baseOpacity; });
   applyCam(); renderer.render(scene, camera); dbg.frames++;
+  if (st.mode === 'gamut' && gm.st.sub === 'checker' && t - lastMeasure > 300) { lastMeasure = t; gm.measure(renderer, scene, camera); gamutStats(); }
+}
+
+// ---------- 第 3 视角：感知色域与暗房标板 ----------
+const rgb = (c) => c ? 'RGB(' + c.join(', ') + ')' : '—';
+const sg = (v) => (v > 0 ? '+' : '') + v;
+function gamutStats() {
+  if (!gm || st.mode !== 'gamut') return; const o = gm.out, el = $('labStats');
+  if (o.sub === 'volume') {
+    const f = o.frame;
+    el.textContent = '面积占比（CIE 1931 xy 马蹄 = 100%）：sRGB ' + o.areas.srgbPct + '% · Display-P3 ' + o.areas.p3Pct + '% ｜ 当前画面 ' + (f.points || 0) + ' 个色度点：落在 sRGB 内 ' + (f.inSrgbPct || 0) + '% · P3 内 ' + (f.inP3Pct || 0) + '% · 贴近 sRGB 边界（高饱和）' + (f.nearEdgePct || 0) + '% · 平均离白点 ' + (f.meanSat || 0);
+  } else {
+    const r = o.readings; if (!r) { el.textContent = '测量中…'; return; }
+    const b = r.before, a = r.after;
+    el.textContent = o.wb && b && a ? '中性白块（第 19 块）校准前 ' + rgb(b.white) + ' → 校准后 ' + rgb(a.white) + ' ｜ 6 级灰条 R−B 偏色 ' + sg(b.grayRB) + ' → ' + sg(a.grayRB) + '，色度差 ' + b.grayChroma + ' → ' + a.grayChroma + '（画布实测）'
+      : b ? '中性白块（第 19 块）' + rgb(b.white) + ' ｜ 6 级灰条 R−B 偏色 ' + sg(b.grayRB) + ' · 色度差 ' + b.grayChroma + '（画布实测，未校准）' : '色卡不在视野内，点「重置视角」';
+  }
+}
+function syncGamutUI() {
+  const sub = gm ? gm.st.sub : 'volume', on = st.mode === 'gamut';
+  document.querySelectorAll('#gmSub button').forEach((b) => b.classList.toggle('on', b.dataset.sub === sub));
+  $('gmVolCtl').hidden = !(on && sub === 'volume'); $('gmChkCtl').hidden = !(on && sub === 'checker');
+  document.querySelector('.lab-quick').hidden = on && sub === 'checker';
+  $('lab').classList.toggle('gm-checker', on && sub === 'checker');
+}
+function setSub(sub, silent) {
+  if (!gm) return; gm.setSub(sub); dbg.gamutSub = sub; resetView(true); applyLighting(); syncGamutUI();
+  if (sub === 'volume') gm.updateFrame(B.getFrame()); else gm.out.readings = null;
+  gamutStats(); updateStatus(); if (built) resize();
+  if (!silent) B.toast(sub === 'volume' ? '感知色域体：底面为真实光谱轨迹，包络为示意' : '暗房 24 色标板：可调主灯色温、角度和白平衡');
+}
+function bindGamutUI() {
+  document.querySelectorAll('#gmSub button').forEach((b) => { b.onclick = () => setSub(b.dataset.sub); });
+  [['gmSrgb', 'srgb', 'sRGB 棱柱'], ['gmP3', 'p3', 'Display-P3 棱柱'], ['gmPts', 'pts', '画面色度点']].forEach(([id, k, nm]) => {
+    $(id).onchange = (e) => { if (gm) gm.set(k, e.target.checked); B.toast((e.target.checked ? '显示 ' : '隐藏 ') + nm); };
+  });
+  const sls = [['gmK', 'K', (v) => v + 'K'], ['gmAz', 'az', (v) => v + '°'], ['gmEl', 'el', (v) => v + '°']];
+  sls.forEach(([id, k, fmt]) => {
+    const inp = $(id); B.attachBubble(inp, fmt);
+    inp.addEventListener('input', () => { const v = parseInt(inp.value, 10); inp.parentNode.nextElementSibling.textContent = fmt(v); lastInteract = performance.now(); if (gm) { gm.set(k, v); updateStatus(); } });
+  });
+  $('gmWb').onclick = () => {
+    if (!gm) return; const on = !gm.st.wb; gm.set('wb', on); const b = $('gmWb'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '白平衡校准：开' : '白平衡校准：关';
+    gm.out.readings = null; updateStatus(); gamutStats();
+    B.toast(on ? '白平衡校准已开：按 ' + gm.st.K + 'K 灯温补偿' : '白平衡校准已关：显示真实色偏');
+  };
 }
 
 // ---------- 快捷调参条 ----------
@@ -367,6 +426,7 @@ window.addEventListener('seen:frame', (e) => {
   const f = e.detail; st.frameKind = f.kind;
   if (!built) return;
   const now = performance.now();
+  if (st.mode === 'gamut' && st.open && gm.st.sub === 'volume') { if (now - lastGamutAt > 120 || f.kind === 'frozen') { lastGamutAt = now; gm.updateFrame(f); gamutStats(); } else { clearTimeout(pend); pend = setTimeout(() => { gm.updateFrame(B.getFrame()); gamutStats(); }, 130); } }
   if (st.mode === 'cloud' && st.open) { if (now - lastCloudAt > 90 || f.kind === 'frozen') { lastCloudAt = now; updateCloud(f); } else { clearTimeout(pend); pend = setTimeout(() => updateCloud(B.getFrame()), 100); } }
   if (!st.locked && (now - lastSensorAt > 250 || f.kind === 'frozen')) { lastSensorAt = now; drawSensor(f); }
   if (st.open) { updateStatus(); syncQuick(); }
@@ -384,6 +444,7 @@ $('labLock').onclick = () => setLock(!st.locked, '演示');
 $('labReset').onclick = () => resetView(false);
 $('labZoomIn').onclick = () => zoom(0.8); $('labZoomOut').onclick = () => zoom(1.25);
 $('labClose').onclick = closeLab;
+bindGamutUI();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.open) closeLab(); });
 
 // 像素统计（只读，测试和自检用）

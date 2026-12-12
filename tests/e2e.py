@@ -184,6 +184,88 @@ def lab_tests(page, pre, R, mobile):
     page.click('#labLock'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
     R['lab'] = L
 
+def gmo(page): return page.evaluate('JSON.parse(JSON.stringify(window.__seenLab.gamut))')
+def gm_set(page, id_, v):
+    page.evaluate("([i,v])=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", [id_, v])
+def gm_wait(page, n=2):
+    n0 = gmo(page)['measures']; page.wait_for_function("(n)=>window.__seenLab.gamut.measures>n && window.__seenLab.gamut.readings && window.__seenLab.gamut.readings.before", arg=n0 + n - 1, timeout=15000); return gmo(page)
+def gm_volume(page):
+    page.click('.lab-tabs button[data-mode=gamut]'); page.wait_for_timeout(300)
+    if gmo(page)['sub'] != 'volume': page.click('#gmSub button[data-sub=volume]')
+    page.wait_for_function("window.__seenLab.gamut.frame && window.__seenLab.gamut.frame.points>0", timeout=15000); page.wait_for_timeout(500)
+def gm_checker(page):
+    page.click('#gmSub button[data-sub=checker]'); page.wait_for_timeout(300); return gm_wait(page)
+
+def gamut_tests(page, pre, R, mobile):
+    G = {}
+    open_lab(page)
+    toast_after(page, '3D mode gamut', lambda: page.click('.lab-tabs button[data-mode=gamut]'), '已切换到感知色域与暗房标板')
+    gm_volume(page)
+    lay = page.evaluate("""(()=>{const r=e=>e.getBoundingClientRect();const tabs=[...document.querySelectorAll('.lab-tabs button,#gmSub button')].map(b=>{const q=r(b);return {t:b.textContent,w:q.width,h:q.height,sw:b.scrollWidth,cw:b.clientWidth,right:q.right}});
+      return {tabs, docOver: document.documentElement.scrollWidth>innerWidth, labOver:[...document.querySelectorAll('#lab *')].filter(e=>{const q=r(e);return q.width&&(q.right>innerWidth+1||q.left<-1)}).length, stageH:r(document.getElementById('labStage')).height}})()""")
+    chk('3rd tab + sub tabs fit without overflow', len(lay['tabs']) == 5 and not lay['docOver'] and lay['labOver'] == 0 and all(t['sw'] <= t['cw'] + 1 for t in lay['tabs']) and lay['stageH'] >= 240, lay)
+    o = gmo(page); px0 = labpx(page); G['areas'] = o['areas']; G['frame_white'] = o['frame']
+    chk('gamut volume renders (not black / not mono)', px0['distinct'] >= 40 and sum(px0['mean']) > 12, [px0['distinct'], [round(x, 1) for x in px0['mean']]])
+    chk('areas vs CIE1931: sRGB ~33.9%, P3 ~46%', abs(o['areas']['srgbPct'] - 33.9) < 0.6 and abs(o['areas']['p3Pct'] - 46.0) < 0.6, o['areas'])
+    chk('frame xyY points sampled from renderFrame buffer, all inside sRGB', o['frame']['points'] >= 1000 and o['frame']['inSrgbPct'] >= 99.0 and o['frame']['inP3Pct'] >= 99.0, o['frame'])
+    stx = page.inner_text('#labStats'); chk('gamut stats bar shows areas + distribution', 'sRGB 33.9%' in stx and 'Display-P3 46%' in stx and '色度点' in stx, stx)
+    page.wait_for_timeout(200); a = labpx(page)
+    toast_after(page, 'toggle sRGB prism off', lambda: page.click('#gmSrgb'), '隐藏 sRGB 棱柱'); page.wait_for_timeout(300); b = labpx(page)
+    toast_after(page, 'toggle P3 prism off', lambda: page.click('#gmP3'), '隐藏 Display-P3 棱柱'); page.wait_for_timeout(300); c = labpx(page)
+    page.click('#gmSrgb'); page.click('#gmP3'); page.wait_for_timeout(300); d = labpx(page); oo = gmo(page)
+    G['prism_pxdiff'] = {'srgb_off': round(pxdiff(a, b), 2), 'p3_off': round(pxdiff(b, c), 2), 'both_on_again': round(pxdiff(c, d), 2)}
+    chk('sRGB prism toggle changes canvas', pxdiff(a, b) > 0.3, G['prism_pxdiff']); chk('P3 prism toggle changes canvas', pxdiff(b, c) > 0.3, G['prism_pxdiff'])
+    chk('prisms back on', oo['srgb'] is True and oo['p3'] is True and pxdiff(c, d) > 0.3, G['prism_pxdiff'])
+    bb = page.locator('#labCanvas').bounding_box(); c0 = lab(page)['cam']
+    page.mouse.move(bb['x'] + bb['width'] * 0.35, bb['y'] + bb['height'] * 0.5); page.mouse.down(); page.mouse.move(bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.45, steps=6); page.mouse.up()
+    page.wait_for_timeout(200); c1 = lab(page)['cam']; chk('gamut volume drag-rotates', abs(c1['theta'] - c0['theta']) > 0.3, [c0, c1])
+    page.click('#labZoomIn'); chk('gamut zoom in', lab(page)['cam']['dist'] < c1['dist'], lab(page)['cam'])
+    toast_after(page, 'gamut reset view', lambda: page.click('#labReset'), '已重置视角')
+    v0 = gmo(page)['frame']['version']; page.select_option('#labScene', 'neon')
+    page.wait_for_function("(v)=>window.__seenLab.gamut.frame.version>v", arg=v0, timeout=10000); page.wait_for_timeout(900); fn = gmo(page)['frame']
+    page.select_option('#labScene', 'warm'); page.wait_for_timeout(1200); fw = gmo(page)['frame']
+    G['frame_neon'] = fn; G['frame_warm'] = fw
+    chk('gamut points follow card switch (neon vs warm distribution differs)', abs(fn['meanSat'] - fw['meanSat']) > 0.005 or abs(fn['meanY'] - fw['meanY']) > 0.02, [fn, fw])
+    v1 = gmo(page)['frame']['version']; lab_slider(page, 'temperature', 60); page.wait_for_function("(v)=>window.__seenLab.gamut.frame.version>v", arg=v1, timeout=10000); page.wait_for_timeout(600)
+    ft = gmo(page)['frame']; lab_slider(page, 'temperature', 0); page.wait_for_timeout(600)
+    chk('gamut points follow main params (temperature +60 shifts chroma)', ft['meanSat'] != fw['meanSat'], [fw['meanSat'], ft['meanSat']])
+    page.screenshot(path=pre + '-13-感知色域体.png')
+    # ---- 暗房 24 色标板 ----
+    toast_after(page, 'sub checker', lambda: page.click('#gmSub button[data-sub=checker]'), '暗房 24 色标板'); o = gm_wait(page)
+    p65 = labpx(page); r65 = o['readings']['before']
+    chk('checker renders (not black / not mono)', p65['distinct'] >= 40 and sum(p65['mean']) > 15, [p65['distinct'], [round(x, 1) for x in p65['mean']]])
+    chk('6500K white patch near neutral (|R-B|<=12, not clipped)', abs(r65['white'][0] - r65['white'][2]) <= 12 and max(r65['white']) < 252 and min(r65['white']) > 150, r65['white'])
+    chk('checker auto-rotate off (stable readings)', lab(page)['auto'] is False, lab(page)['auto'])
+    gm_set(page, 'gmK', 2700); o = gm_wait(page); r27 = o['readings']['before']; p27 = labpx(page)
+    page.screenshot(path=pre + '-14-暗房色卡-2700K-未校准.png')
+    chk('2700K: patches/white warm (R-B > 60, grayRB > 50)', r27['white'][0] - r27['white'][2] > 60 and r27['grayRB'] > 50 and pxdiff(p65, p27) > 2, {'white65': r65['white'], 'white27': r27['white'], 'grayRB': [r65['grayRB'], r27['grayRB']], 'pxdiff': round(pxdiff(p65, p27), 2)})
+    chk('status shows 2700K + WB off', '2700K' in lab(page)['status'] and '白平衡关' in lab(page)['status'], lab(page)['status'])
+    lp0 = o['lampPos']; pa = labpx(page)
+    gm_set(page, 'gmAz', 60); o = gm_wait(page); lp1 = o['lampPos']; pb = labpx(page)
+    gm_set(page, 'gmEl', 72); o = gm_wait(page); lp2 = o['lampPos']; pc = labpx(page)
+    G['lamp'] = {'az-35_el40': lp0, 'az60_el40': lp1, 'az60_el72': lp2, 'pxdiff_az': round(pxdiff(pa, pb), 2), 'pxdiff_el': round(pxdiff(pb, pc), 2)}
+    chk('azimuth moves lamp head + canvas changes', lp1[0] - lp0[0] > 2.0 and pxdiff(pa, pb) > 1, G['lamp'])
+    chk('elevation moves lamp head up + canvas changes', lp2[1] - lp1[1] > 0.6 and pxdiff(pb, pc) > 0.5, G['lamp'])
+    gm_set(page, 'gmAz', -35); gm_set(page, 'gmEl', 40); gm_wait(page)
+    toast_after(page, 'WB on', lambda: page.click('#gmWb'), '白平衡校准已开'); o = gm_wait(page)
+    rb, ra = o['readings']['before'], o['readings']['after']; pw = labpx(page)
+    page.screenshot(path=pre + '-14-暗房色卡-2700K-已校准.png')
+    stx = page.inner_text('#labStats')
+    G['wb2700'] = {'before': {k: rb[k] for k in ('white', 'grayRB', 'grayChroma')}, 'after': {k: ra[k] for k in ('white', 'grayRB', 'grayChroma')}, 'gains': o['gains'], 'stats': stx}
+    chk('WB on: neutral grays converge (|R-B| < 8 and < 15% of before)', abs(ra['grayRB']) < 8 and abs(ra['grayRB']) < 0.15 * rb['grayRB'] and ra['grayChroma'] < 8, G['wb2700'])
+    chk('WB on: white patch neutral (|R-B|<=6)', abs(ra['white'][0] - ra['white'][2]) <= 6, ra['white'])
+    chk('status bar shows before vs after readings', '校准前' in stx and '校准后' in stx and 'RGB(' in stx and '白平衡校准开' in lab(page)['status'], stx)
+    chk('WB on changes canvas', pxdiff(p27, pw) > 2, round(pxdiff(p27, pw), 2))
+    toast_after(page, 'checker clay', lambda: page.click('#labLight'), '已切换到白模'); page.wait_for_timeout(500); pk = labpx(page)
+    chk('checker clay lighting changes canvas', pxdiff(pw, pk) > 5, round(pxdiff(pw, pk), 2))
+    page.click('#labLight'); page.wait_for_timeout(200)
+    page.click('#gmWb'); gm_set(page, 'gmK', 6500); gm_wait(page)
+    G['readings_6500'] = {k: r65[k] for k in ('white', 'grayRB', 'grayChroma')}; G['readings_2700_off'] = {k: r27[k] for k in ('white', 'grayRB', 'grayChroma')}
+    page.click('#gmSub button[data-sub=volume]'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
+    if page.evaluate("document.getElementById('formatLabel').textContent").startswith('JPG'): page.click('#btnFormat')
+    m = capture(page, 'png'); chk('PNG capture after gamut lab MAE=0 dE=0', m['mae'] == 0 and m['dE'] == 0 and m['badge'] == 'PASS', [m['mae'], m['dE']]); page.click('#btnBack')
+    R['gamut'] = G
+
 def run(p, name, vp, mobile, port):
     import socket as _s
     _so = _s.socket(); _so.bind(('127.0.0.1', 0)); port = _so.getsockname()[1]; _so.close()
@@ -282,6 +364,7 @@ def run(p, name, vp, mobile, port):
             page.click('#btnBack'); 
             if sid == 'neon' and fmt == 'png': setslider(page, 'saturation', 0)
     lab_tests(page, pre, R, mobile)
+    gamut_tests(page, pre, R, mobile)
     # 原有示例仍可用
     pick_scene(page, 'kitchen', '暖光厨房'); mk = capture(page); chk('kitchen JPEG PASS', mk['badge'] == 'PASS', mk['mae']); page.click('#btnBack')
     # ---- 快门闪光 / 定帧环 + 定时 ----
@@ -335,7 +418,7 @@ def run(p, name, vp, mobile, port):
     chk('manifest fields', mf.get('start_url') == './' and mf.get('scope') == './' and mf.get('display') == 'standalone' and mf.get('name') == '所见相机' and mf.get('theme_color') and mf.get('background_color') and len(mf['icons']) >= 3, {k: mf.get(k) for k in ('name', 'start_url', 'scope', 'display')})
     page.wait_for_function("window.__seenPWA && window.__seenPWA.state === 'ready'", timeout=30000)
     R['pwa_state'] = page.evaluate('window.__seenPWA'); R['pwa_chip'] = page.evaluate("document.getElementById('pwaChip').textContent")
-    chk('sw version seen-cam-v3.0', R['pwa_state'].get('version') == 'seen-cam-v3.0', R['pwa_state'].get('version'))
+    chk('sw version seen-cam-v3.1', R['pwa_state'].get('version') == 'seen-cam-v3.1', R['pwa_state'].get('version'))
     chk('PWA offline cache ready', R['pwa_state']['state'] == 'ready' and R['pwa_state']['cached'] == R['pwa_state']['total'], R['pwa_state'])
     sw = page.evaluate("navigator.serviceWorker.getRegistration().then(r=>({active:r&&r.active&&r.active.state, scope:r&&r.scope, controller:!!navigator.serviceWorker.controller}))")
     chk('service worker activated + controlling page', sw['active'] == 'activated' and sw['controller'], sw); pwa['sw'] = sw
@@ -373,9 +456,19 @@ def run(p, name, vp, mobile, port):
     po = labpx(page); chk('offline: cloud renders', po['distinct'] >= 30, po['distinct'])
     page.click('.lab-tabs button[data-mode=lens]'); page.wait_for_timeout(600); pl = labpx(page)
     chk('offline: lens cutaway renders', pl['distinct'] >= 60, pl['distinct'])
-    page.screenshot(path=pre + '-12-离线-镜头剖面.png'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
-    R['offline_lab'] = {'points': so['points'], 'cloud_distinct': po['distinct'], 'lens_distinct': pl['distinct'], 'vendor_from_sw': {k: v for k, v in sw_hits.items() if 'three' in k or 'lab3d' in k or 'optics' in k}}
-    chk('offline: three.js + lab3d served by service worker', all(R['offline_lab']['vendor_from_sw'].get(k) for k in ('three.module.js', 'three.core.js', 'lab3d.js')), R['offline_lab']['vendor_from_sw'])
+    page.screenshot(path=pre + '-12-离线-镜头剖面.png')
+    gm_volume(page); pv = labpx(page); fo = gmo(page)['frame']
+    chk('offline: gamut volume renders + frame points', pv['distinct'] >= 40 and fo['points'] >= 1000, [pv['distinct'], fo['points']])
+    page.screenshot(path=pre + '-15-离线-感知色域体.png')
+    o = gm_checker(page); gm_set(page, 'gmK', 2700); o = gm_wait(page); r27 = o['readings']['before']
+    page.click('#gmWb'); o = gm_wait(page); ra = o['readings']['after']
+    chk('offline: checker renders, 2700K warm, WB converges', r27['grayRB'] > 50 and abs(ra['grayRB']) < 8, [r27['grayRB'], ra['grayRB']])
+    page.screenshot(path=pre + '-15-离线-暗房色卡-已校准.png')
+    page.click('#gmWb'); gm_set(page, 'gmK', 6500); gm_wait(page)
+    R['offline_gamut'] = {'volume_distinct': pv['distinct'], 'points': fo['points'], 'grayRB_2700_off': r27['grayRB'], 'grayRB_2700_wb': ra['grayRB']}
+    page.click('#gmSub button[data-sub=volume]'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
+    R['offline_lab'] = {'points': so['points'], 'cloud_distinct': po['distinct'], 'lens_distinct': pl['distinct'], 'vendor_from_sw': {k: v for k, v in sw_hits.items() if 'three' in k or 'lab3d' in k or 'optics' in k or 'gamut3d' in k or 'colorsci' in k}}
+    chk('offline: three.js + lab3d served by service worker', all(R['offline_lab']['vendor_from_sw'].get(k) for k in ('three.module.js', 'three.core.js', 'lab3d.js', 'gamut3d.js', 'colorsci.js')), R['offline_lab']['vendor_from_sw'])
     ctx.set_offline(False)
     R['pwa'] = pwa
     R['console_errors'] = errs; R['page_errors'] = perrs
@@ -415,6 +508,11 @@ def run(p, name, vp, mobile, port):
     pg.wait_for_timeout(400); a2 = lab(pg)
     chk('reduced-motion: light-path pulse/particles off, status kept', a2['anim'] is False and '已关闭光路动画' in a2['status'] and '实时取景光路' in a2['status'], a2['status'])
     pg.click('#labLock'); chk('reduced-motion: lock still works', lab(pg)['locked'] is True)
+    pg.click('#labLock'); gm_volume(pg); pg.wait_for_timeout(3300); ga = lab(pg)
+    chk('reduced-motion: gamut volume no auto-rotate, status notes it', ga['auto'] is False and '已关闭自动旋转' in ga['status'], ga['status'])
+    o = gm_checker(pg); lp0 = o['lampPos']; gm_set(pg, 'gmAz', 50); o = gm_wait(pg)
+    chk('reduced-motion: lamp angle still adjustable', o['lampPos'][0] - lp0[0] > 1.5, [lp0, o['lampPos']])
+    gm_set(pg, 'gmAz', -35); pg.click('#gmSub button[data-sub=volume]')
     pg.screenshot(path=pre + '-9-减少动态-3D镜头.png')
     R['reduced_motion_lab'] = {'auto': a1['auto'], 'anim': a2['anim'], 'status': a2['status']}
     pg.screenshot(path=pre + '-9-减少动态效果.png')

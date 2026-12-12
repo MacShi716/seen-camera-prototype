@@ -206,3 +206,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .lab.clay .lab-lock.on{color:#11803d;border-color:#11803d}
 .lab.clay .lab-status{background:rgba(255,255,255,.85);color:#222}
 .lab.clay .lab-status.locked{background:rgba(200,240,215,.95);color:#0b4d24}
+
+/* v3.1 第 3 视角 */
+.lab-tabs button{white-space:normal;line-height:1.2;font-size:13px}
+.gm-sub{margin:0 0 6px}
+.gm-sub[hidden],.gm-ctl[hidden],.gm-chk[hidden],.lab-quick[hidden]{display:none}
+.gm-ctl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;padding:2px 2px 4px}
+.gm-ctl label{display:flex;align-items:center;gap:5px;min-height:36px}
+.gm-ctl input{width:18px;height:18px;accent-color:var(--accent)}
+.gm-ctl .sw{display:inline-block;width:12px;height:12px;border-radius:2px}
+.gm-ctl .sw.s{border:2px solid #35c8ff;background:rgba(53,200,255,.25)}.gm-ctl .sw.p{border:2px solid #ff4fa0;background:rgba(255,79,160,.25)}
+.gm-chk{display:flex;flex-direction:column;gap:0}
+.gm-chk .sl{grid-template-columns:64px 1fr 56px;padding:0}
+.gm-wb{align-self:flex-start;margin-top:4px;min-height:40px;padding:8px 14px}
+.gm-wb.on{color:var(--ok);border-color:var(--ok)}
+.lab.clay .gm-ctl{color:#222}.lab.clay .gm-wb{background:#fff;color:#222;border-color:#bbb}.lab.clay .gm-wb.on{color:#11803d;border-color:#11803d}
+@media (min-width:900px){.gm-chk{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:center}.gm-wb{margin-top:0;align-self:center}}
