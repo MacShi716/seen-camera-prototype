@@ -1,6 +1,6 @@
 {
  "mobile_390x844": {
-  "base": "http://127.0.0.1:35641/",
+  "base": "http://127.0.0.1:48707/",
   "http": 200,
   "scene_groups": [
    "真实参考基准卡（程序生成，1600×1200）",
@@ -260,7 +260,7 @@
     "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
     "frames": 10,
     "cam": {
-     "theta": 0.867,
+     "theta": 0.813,
      "phi": 1.15,
      "dist": 5.9912
     },
@@ -274,11 +274,11 @@
    },
    "cloud_px": {
     "mean": [
-     7.674153645833333,
-     7.688151041666667,
-     10.708170572916666
+     7.767903645833333,
+     7.732747395833333,
+     10.78857421875
     ],
-    "distinct": 46
+    "distinct": 47
    },
    "exposure": [
     [
@@ -354,11 +354,11 @@
     "status": "实时取景光路（动态）· 传感器显示当前预览",
     "px": {
      "mean": [
-      11.8671875,
-      12.19921875,
-      15.464192708333334
+      12.22509765625,
+      12.48779296875,
+      15.916829427083334
      ],
-     "distinct": 197
+     "distinct": 198
     }
    },
    "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
@@ -374,7 +374,7 @@
    "flashParent": "viewfinder",
    "notCanvasChild": true
   },
-  "timer3_s": 4.05,
+  "timer3_s": 3.86,
   "calib_bars": [
    {
     "anims": 1,
@@ -469,8 +469,8 @@
   },
   "offline_lab": {
    "points": 5963,
-   "cloud_distinct": 39,
-   "lens_distinct": 230,
+   "cloud_distinct": 49,
+   "lens_distinct": 222,
    "vendor_from_sw": {
     "optics.js": true,
     "lab3d.js": true,
@@ -487,7 +487,7 @@
    "icons/apple-touch-icon.png": 200,
    "sw": {
     "active": "activated",
-    "scope": "http://127.0.0.1:35641/",
+    "scope": "http://127.0.0.1:48707/",
     "controller": true
    }
   },
@@ -520,7 +520,7 @@
   }
  },
  "desktop_1280x800": {
-  "base": "http://127.0.0.1:42703/",
+  "base": "http://127.0.0.1:42461/",
   "http": 200,
   "scene_groups": [
    "真实参考基准卡（程序生成，1600×1200）",
@@ -780,7 +780,7 @@
     "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
     "frames": 10,
     "cam": {
-     "theta": 0.825,
+     "theta": 0.837,
      "phi": 1.15,
      "dist": 2.9
     },
@@ -794,11 +794,11 @@
    },
    "cloud_px": {
     "mean": [
-     8.004557291666666,
-     7.926432291666667,
-     10.986165364583334
+     8.0009765625,
+     7.9931640625,
+     11.011881510416666
     ],
-    "distinct": 48
+    "distinct": 46
    },
    "exposure": [
     [
@@ -874,11 +874,11 @@
     "status": "实时取景光路（动态）· 传感器显示当前预览",
     "px": {
      "mean": [
-      13.7734375,
-      14.290690104166666,
-      18.166015625
+      14.203287760416666,
+      14.444986979166666,
+      17.830078125
      ],
-     "distinct": 241
+     "distinct": 261
     }
    },
    "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
@@ -894,7 +894,7 @@
    "flashParent": "viewfinder",
    "notCanvasChild": true
   },
-  "timer3_s": 4.21,
+  "timer3_s": 4.08,
   "calib_bars": [
    {
     "anims": 1,
@@ -989,7 +989,7 @@
   },
   "offline_lab": {
    "points": 5963,
-   "cloud_distinct": 54,
+   "cloud_distinct": 58,
    "lens_distinct": 249,
    "vendor_from_sw": {
     "optics.js": true,
@@ -1007,7 +1007,7 @@
    "icons/apple-touch-icon.png": 200,
    "sw": {
     "active": "activated",
-    "scope": "http://127.0.0.1:42703/",
+    "scope": "http://127.0.0.1:42461/",
     "controller": true
    }
   },
@@ -1418,12 +1418,12 @@
   {
    "name": "3D lab: WebGL renderer ready",
    "ok": true,
-   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.66, 139.09, 138.4], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.867, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.66, 139.09, 138.4], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.813, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
   },
   {
    "name": "3D cloud canvas not black / not single color",
    "ok": true,
-   "detail": "{'mean': [7.674153645833333, 7.688151041666667, 10.708170572916666], 'distinct': 46}"
+   "detail": "{'mean': [7.767903645833333, 7.732747395833333, 10.78857421875], 'distinct': 47}"
   },
   {
    "name": "3D cloud sample count 4k-8k",
@@ -1443,7 +1443,7 @@
   {
    "name": "3D canvas pixels change after exposure",
    "ok": true,
-   "detail": "1.14"
+   "detail": "1.15"
   },
   {
    "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
@@ -1468,7 +1468,7 @@
   {
    "name": "drag rotates the 3D view (theta & phi change)",
    "ok": true,
-   "detail": "[{'theta': 2.3099, 'phi': 1.15, 'dist': 5.9912}, {'theta': 1.4309, 'phi': 1.8054, 'dist': 5.9912}]"
+   "detail": "[{'theta': 2.2079, 'phi': 1.15, 'dist': 5.9912}, {'theta': 1.3289, 'phi': 1.8054, 'dist': 5.9912}]"
   },
   {
    "name": "zoom button + wheel change distance",
@@ -1503,7 +1503,7 @@
   {
    "name": "lens cutaway renders (distinct colors >=60)",
    "ok": true,
-   "detail": "197"
+   "detail": "198"
   },
   {
    "name": "lens: 9 traced rays, none blocked",
@@ -1523,7 +1523,7 @@
   {
    "name": "clay lighting changes canvas (brighter, pixels differ)",
    "ok": true,
-   "detail": "[40, 688, 216.2]"
+   "detail": "[41, 687, 215.7]"
   },
   {
    "name": "toast:3D lock light path",
@@ -1538,7 +1538,7 @@
   {
    "name": "lock changes canvas pixels",
    "ok": true,
-   "detail": "5.02"
+   "detail": "5.14"
   },
   {
    "name": "toast:3D unlock",
@@ -1598,7 +1598,7 @@
   {
    "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
    "ok": true,
-   "detail": "[0, 0, 4.05]"
+   "detail": "[0, 0, 3.86]"
   },
   {
    "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
@@ -1688,7 +1688,7 @@
   {
    "name": "service worker activated + controlling page",
    "ok": true,
-   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:35641/', 'controller': True}"
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:48707/', 'controller': True}"
   },
   {
    "name": "local server really stopped",
@@ -1748,17 +1748,17 @@
   {
    "name": "offline: 3D lab loads from cache (three.js vendor)",
    "ok": true,
-   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.69, 97.39, 94.65], 'grayDist': 6.687, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 9, 'cam': {'theta': 0.828, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.69, 97.39, 94.65], 'grayDist': 6.687, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.849, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
   },
   {
    "name": "offline: cloud renders",
    "ok": true,
-   "detail": "39"
+   "detail": "49"
   },
   {
    "name": "offline: lens cutaway renders",
    "ok": true,
-   "detail": "230"
+   "detail": "222"
   },
   {
    "name": "offline: three.js + lab3d served by service worker",
@@ -2223,12 +2223,12 @@
   {
    "name": "3D lab: WebGL renderer ready",
    "ok": true,
-   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.63, 139.06, 138.37], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.825, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.63, 139.06, 138.37], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.837, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
   },
   {
    "name": "3D cloud canvas not black / not single color",
    "ok": true,
-   "detail": "{'mean': [8.004557291666666, 7.926432291666667, 10.986165364583334], 'distinct': 48}"
+   "detail": "{'mean': [8.0009765625, 7.9931640625, 11.011881510416666], 'distinct': 46}"
   },
   {
    "name": "3D cloud sample count 4k-8k",
@@ -2248,7 +2248,7 @@
   {
    "name": "3D canvas pixels change after exposure",
    "ok": true,
-   "detail": "1.63"
+   "detail": "1.67"
   },
   {
    "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
@@ -2273,7 +2273,7 @@
   {
    "name": "drag rotates the 3D view (theta & phi change)",
    "ok": true,
-   "detail": "[{'theta': 2.0249, 'phi': 1.15, 'dist': 2.9}, {'theta': -0.5521, 'phi': 1.8846, 'dist': 2.9}]"
+   "detail": "[{'theta': 2.082, 'phi': 1.15, 'dist': 2.9}, {'theta': -0.483, 'phi': 1.8846, 'dist': 2.9}]"
   },
   {
    "name": "zoom button + wheel change distance",
@@ -2308,7 +2308,7 @@
   {
    "name": "lens cutaway renders (distinct colors >=60)",
    "ok": true,
-   "detail": "241"
+   "detail": "261"
   },
   {
    "name": "lens: 9 traced rays, none blocked",
@@ -2343,7 +2343,7 @@
   {
    "name": "lock changes canvas pixels",
    "ok": true,
-   "detail": "7.08"
+   "detail": "7.37"
   },
   {
    "name": "toast:3D unlock",
@@ -2403,7 +2403,7 @@
   {
    "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
    "ok": true,
-   "detail": "[0, 0, 4.21]"
+   "detail": "[0, 0, 4.08]"
   },
   {
    "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
@@ -2493,7 +2493,7 @@
   {
    "name": "service worker activated + controlling page",
    "ok": true,
-   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:42703/', 'controller': True}"
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:42461/', 'controller': True}"
   },
   {
    "name": "local server really stopped",
@@ -2553,12 +2553,12 @@
   {
    "name": "offline: 3D lab loads from cache (three.js vendor)",
    "ok": true,
-   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.78, 97.48, 94.74], 'grayDist': 6.685, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.897, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.78, 97.48, 94.74], 'grayDist': 6.685, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.846, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
   },
   {
    "name": "offline: cloud renders",
    "ok": true,
-   "detail": "54"
+   "detail": "58"
   },
   {
    "name": "offline: lens cutaway renders",
