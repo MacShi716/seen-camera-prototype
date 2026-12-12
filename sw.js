@@ -3,9 +3,10 @@
  * 每次发布改 VERSION，激活时清掉旧版本缓存。
  */
 'use strict';
-var VERSION = 'seen-cam-v2.1';
+var VERSION = 'seen-cam-v3.0';
 var ASSETS = [
-  './', 'index.html', 'style.css', 'pipeline.js', 'cards.js', 'app.js', 'manifest.webmanifest',
+  './', 'index.html', 'style.css', 'pipeline.js', 'cards.js', 'optics.js', 'app.js', 'lab3d.js', 'manifest.webmanifest',
+  'vendor/three.module.js', 'vendor/three.core.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'img/kitchen.jpg', 'img/night.jpg', 'img/sunset.jpg'
 ];

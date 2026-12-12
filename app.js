@@ -35,7 +35,7 @@
   var stream = null, facing = 'environment';
   var preview = $('preview'), pctx = preview.getContext('2d', { willReadFrequently: true });
   var work = document.createElement('canvas'), wctx = work.getContext('2d', { willReadFrequently: true });
-  var frozen = false, dirty = true, countdownTimer = null, lastResult = null;
+  var frozen = false, dirty = true, countdownTimer = null, lastResult = null, lastFrame = null, lastCaptureRec = null;
 
   function loadState() {
     var d = { version: 1, params: BUILTIN[0].params, activePresetId: 'b-standard', presets: [], format: 'png', timer: 0, hist: true };
@@ -96,9 +96,10 @@
     var next = Object.assign({}, params); next[key] = v; params = P.normalizeParams(next);
     var act = findPreset(state.activePresetId);
     if (act && !sameParams(act.params, params)) state.activePresetId = null;
-    syncSliders(); renderPresetSelect(); saveState(); dirty = true;
+    syncSliders(); renderPresetSelect(); saveState(); dirty = true; emit('seen:params', params);
   }
-  function applyParams(p, presetId) { params = P.normalizeParams(p); state.activePresetId = presetId || null; syncSliders(); renderPresetSelect(); saveState(); dirty = true; }
+  function applyParams(p, presetId) { params = P.normalizeParams(p); state.activePresetId = presetId || null; syncSliders(); renderPresetSelect(); saveState(); dirty = true; emit('seen:params', params); }
+  function emit(name, detail) { try { window.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) { /* 旁路通知失败不影响拍照 */ } }
 
   // ---------- 预设 ----------
   function renderPresetSelect() {
@@ -320,6 +321,7 @@
     if (preview.width !== src.width || preview.height !== src.height) { preview.width = src.width; preview.height = src.height; }
     pctx.putImageData(liveOut, 0, 0);
     drawHist(liveOut);
+    lastFrame = { image: liveOut, kind: 'live' }; emit('seen:frame', lastFrame);
     status(source.label + ' · 实时预览 ' + src.width + '×' + src.height + ' · ' + lastMs.toFixed(0) + 'ms');
   }
 
@@ -362,6 +364,7 @@
     preview.width = frozenPreview.width; preview.height = frozenPreview.height;
     pctx.putImageData(frozenPreview, 0, 0);
     drawHist(frozenPreview);
+    lastFrame = { image: frozenPreview, kind: 'frozen' }; emit('seen:frame', lastFrame);
     status('已定帧 ' + frozenPreview.width + '×' + frozenPreview.height + ' · 正在导出并校验…');
 
     var exportImg = P.renderFrame(lockedSrc, lockedParams);       // b) 导出：同一函数、同一源帧、同一参数重新渲染
@@ -416,12 +419,14 @@
     $('metrics').dataset.badge = r.judge.badge;
     buildDiffViews(frozenPreview, decoded, m);
     closeSheets(); $('result').hidden = false; setView('split');
+    lastCaptureRec = { info: { format: r.format, mae: m.mae, psnr: m.psnr, dE: m.dE, badge: r.judge.badge, width: m.width, height: m.height, source: r.source }, frame: { image: frozenPreview, kind: 'frozen' } };
+    emit('seen:capture', { format: r.format, mae: m.mae, psnr: m.psnr, dE: m.dE, badge: r.judge.badge, width: m.width, height: m.height, source: r.source });
     status('已定帧 ' + m.width + '×' + m.height + ' · ' + r.judge.badge);
   }
   function setSplit(pct) { $('cmpPreview').style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)'; $('cmpLine').style.left = pct + '%'; }
   $('cmpRange').addEventListener('input', function () { setSplit(+this.value); });
   function resume() {
-    $('result').hidden = true; frozen = false; dirty = true;
+    $('result').hidden = true; frozen = false; dirty = true; emit('seen:resume', null);
     if (source.kind === 'camera' && stream) $('video').play().catch(function () {});
   }
   $('btnBack').onclick = resume; $('btnBack2').onclick = resume;
@@ -618,6 +623,27 @@
     };
     $('pwaChip').onclick = function () { toast(window.__seenPWA && window.__seenPWA.state === 'ready' ? '已缓存到本机，断网也能打开' : '正在把文件缓存到本机'); };
   }
+
+  // ---------- 3D 实验室：只读旁路（读预览缓冲、改参数走同一个 setParam，不碰 pipeline） ----------
+  window.SeenBridge = {
+    getFrame: function () { return lastFrame; },
+    getParams: function () { return Object.assign({}, params); },
+    setParam: function (k, v) { setParam(k, v); },
+    sliders: SLIDERS, samples: SAMPLES,
+    loadSample: function (id) { if (frozen) { toast('先回到取景再换场景'); return false; } loadSample(id); return true; },
+    currentSample: function () { return source.kind === 'sample' ? source.sampleId : null; },
+    sourceKind: function () { return source.kind; },
+    isFrozen: function () { return frozen; },
+    lastCapture: function () { return lastCaptureRec; },
+    toast: toast, attachBubble: attachBubble
+  };
+  var labLoading = null;
+  $('btnLab').onclick = function () {
+    if (frozen) { toast('先回到取景再打开 3D 实验室'); return; }
+    closeSheets();
+    if (!labLoading) labLoading = import('./lab3d.js').catch(function (e) { labLoading = null; throw e; });
+    labLoading.then(function (m) { m.openLab(); }).catch(function (e) { toast('3D 实验室加载失败：' + (e && e.message || e)); });
+  };
 
   // ---------- 启动 ----------
   buildSliders(); buildSampleButtons(); syncSliders(); syncToggles(); renderPresetSelect();

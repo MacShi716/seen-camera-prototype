@@ -1,6 +1,6 @@
 {
  "mobile_390x844": {
-  "base": "http://127.0.0.1:8781/",
+  "base": "http://127.0.0.1:35641/",
   "http": 200,
   "scene_groups": [
    "真实参考基准卡（程序生成，1600×1200）",
@@ -242,6 +242,127 @@
     }
    }
   },
+  "lab": {
+   "open": {
+    "ready": true,
+    "points": 5963,
+    "centroid": [
+     139.66,
+     139.09,
+     138.4
+    ],
+    "grayDist": 3.466,
+    "cast": "接近中性",
+    "v": 2,
+    "mode": "cloud",
+    "lighting": "dark",
+    "locked": true,
+    "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
+    "frames": 10,
+    "cam": {
+     "theta": 0.867,
+     "phi": 1.15,
+     "dist": 5.9912
+    },
+    "auto": true,
+    "anim": false,
+    "webgl": true,
+    "rays": 9,
+    "raysBlocked": 0,
+    "focusY": 2.0216,
+    "fallback": null
+   },
+   "cloud_px": {
+    "mean": [
+     7.674153645833333,
+     7.688151041666667,
+     10.708170572916666
+    ],
+    "distinct": 46
+   },
+   "exposure": [
+    [
+     139.66,
+     139.09,
+     138.4
+    ],
+    [
+     163.48,
+     163.07,
+     162.2
+    ]
+   ],
+   "temperature": [
+    [
+     139.66,
+     139.09,
+     138.4
+    ],
+    [
+     147.09,
+     137.74,
+     128.28
+    ]
+   ],
+   "cards": {
+    "warm": {
+     "centroid": [
+      164.33,
+      115.77,
+      71.22
+     ],
+     "grayDist": 66.204,
+     "cast": "偏暖（R>B）",
+     "points": 5963
+    },
+    "backlit": {
+     "centroid": [
+      101.69,
+      97.39,
+      94.65
+     ],
+     "grayDist": 6.687,
+     "cast": "接近中性",
+     "points": 5963
+    },
+    "neon": {
+     "centroid": [
+      28.52,
+      26.2,
+      35.89
+     ],
+     "grayDist": 18.649,
+     "cast": "偏冷（B>R）",
+     "points": 5963
+    },
+    "white": {
+     "centroid": [
+      139.66,
+      139.09,
+      138.4
+     ],
+     "grayDist": 3.466,
+     "cast": "接近中性",
+     "points": 5963
+    }
+   },
+   "lens_entry_locked_from_capture": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS",
+   "lens": {
+    "rays": 9,
+    "blocked": 0,
+    "focusY": 2.0216,
+    "status": "实时取景光路（动态）· 传感器显示当前预览",
+    "px": {
+     "mean": [
+      11.8671875,
+      12.19921875,
+      15.464192708333334
+     ],
+     "distinct": 197
+    }
+   },
+   "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
   "fx_normal": {
    "flashAnims": 1,
    "ringAnims": 1,
@@ -253,7 +374,7 @@
    "flashParent": "viewfinder",
    "notCanvasChild": true
   },
-  "timer3_s": 3.88,
+  "timer3_s": 4.05,
   "calib_bars": [
    {
     "anims": 1,
@@ -303,18 +424,22 @@
   "flip_disabled_single_camera": true,
   "pwa_state": {
    "state": "ready",
-   "version": "seen-cam-v2.0",
-   "cached": 14,
-   "total": 14,
+   "version": "seen-cam-v3.0",
+   "cached": 18,
+   "total": 18,
    "controlled": true
   },
   "pwa_chip": "离线可用 ✓",
   "offline_sw_hits": {
    "index": true,
-   "style.css": true,
    "pipeline.js": true,
    "cards.js": true,
-   "app.js": true
+   "style.css": true,
+   "optics.js": true,
+   "app.js": true,
+   "lab3d.js": true,
+   "three.module.js": true,
+   "three.core.js": true
   },
   "offline": {
    "warm/png": {
@@ -342,6 +467,17 @@
     "badge": "PASS"
    }
   },
+  "offline_lab": {
+   "points": 5963,
+   "cloud_distinct": 39,
+   "lens_distinct": 230,
+   "vendor_from_sw": {
+    "optics.js": true,
+    "lab3d.js": true,
+    "three.module.js": true,
+    "three.core.js": true
+   }
+  },
   "pwa": {
    "manifest.webmanifest": 200,
    "sw.js": 200,
@@ -351,7 +487,7 @@
    "icons/apple-touch-icon.png": 200,
    "sw": {
     "active": "activated",
-    "scope": "http://127.0.0.1:8781/",
+    "scope": "http://127.0.0.1:35641/",
     "controller": true
    }
   },
@@ -370,11 +506,21 @@
    "bar": "28.5714%",
    "step": 2
   },
+  "reduced_motion_lab": {
+   "auto": false,
+   "anim": false,
+   "status": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
   "reduced_console": [],
-  "reduced_pageerrors": []
+  "reduced_pageerrors": [],
+  "no_webgl": {
+   "fallback": "这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。",
+   "console": [],
+   "pageerrors": []
+  }
  },
  "desktop_1280x800": {
-  "base": "http://127.0.0.1:8782/",
+  "base": "http://127.0.0.1:42703/",
   "http": 200,
   "scene_groups": [
    "真实参考基准卡（程序生成，1600×1200）",
@@ -616,6 +762,127 @@
     }
    }
   },
+  "lab": {
+   "open": {
+    "ready": true,
+    "points": 5963,
+    "centroid": [
+     139.63,
+     139.06,
+     138.37
+    ],
+    "grayDist": 3.466,
+    "cast": "接近中性",
+    "v": 2,
+    "mode": "cloud",
+    "lighting": "dark",
+    "locked": true,
+    "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
+    "frames": 10,
+    "cam": {
+     "theta": 0.825,
+     "phi": 1.15,
+     "dist": 2.9
+    },
+    "auto": true,
+    "anim": false,
+    "webgl": true,
+    "rays": 9,
+    "raysBlocked": 0,
+    "focusY": 2.0216,
+    "fallback": null
+   },
+   "cloud_px": {
+    "mean": [
+     8.004557291666666,
+     7.926432291666667,
+     10.986165364583334
+    ],
+    "distinct": 48
+   },
+   "exposure": [
+    [
+     139.63,
+     139.06,
+     138.37
+    ],
+    [
+     163.38,
+     162.98,
+     162.1
+    ]
+   ],
+   "temperature": [
+    [
+     139.63,
+     139.06,
+     138.37
+    ],
+    [
+     147.04,
+     137.7,
+     128.25
+    ]
+   ],
+   "cards": {
+    "warm": {
+     "centroid": [
+      164.45,
+      115.9,
+      71.36
+     ],
+     "grayDist": 66.191,
+     "cast": "偏暖（R>B）",
+     "points": 5963
+    },
+    "backlit": {
+     "centroid": [
+      101.78,
+      97.48,
+      94.74
+     ],
+     "grayDist": 6.685,
+     "cast": "接近中性",
+     "points": 5963
+    },
+    "neon": {
+     "centroid": [
+      28.55,
+      26.23,
+      35.93
+     ],
+     "grayDist": 18.648,
+     "cast": "偏冷（B>R）",
+     "points": 5963
+    },
+    "white": {
+     "centroid": [
+      139.63,
+      139.06,
+      138.37
+     ],
+     "grayDist": 3.466,
+     "cast": "接近中性",
+     "points": 5963
+    }
+   },
+   "lens_entry_locked_from_capture": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS",
+   "lens": {
+    "rays": 9,
+    "blocked": 0,
+    "focusY": 2.0216,
+    "status": "实时取景光路（动态）· 传感器显示当前预览",
+    "px": {
+     "mean": [
+      13.7734375,
+      14.290690104166666,
+      18.166015625
+     ],
+     "distinct": 241
+    }
+   },
+   "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
   "fx_normal": {
    "flashAnims": 1,
    "ringAnims": 1,
@@ -627,7 +894,7 @@
    "flashParent": "viewfinder",
    "notCanvasChild": true
   },
-  "timer3_s": 3.64,
+  "timer3_s": 4.21,
   "calib_bars": [
    {
     "anims": 1,
@@ -677,18 +944,22 @@
   "flip_disabled_single_camera": true,
   "pwa_state": {
    "state": "ready",
-   "version": "seen-cam-v2.0",
-   "cached": 14,
-   "total": 14,
+   "version": "seen-cam-v3.0",
+   "cached": 18,
+   "total": 18,
    "controlled": true
   },
   "pwa_chip": "离线可用 ✓",
   "offline_sw_hits": {
    "index": true,
-   "style.css": true,
    "pipeline.js": true,
    "cards.js": true,
-   "app.js": true
+   "style.css": true,
+   "optics.js": true,
+   "app.js": true,
+   "lab3d.js": true,
+   "three.module.js": true,
+   "three.core.js": true
   },
   "offline": {
    "warm/png": {
@@ -716,6 +987,17 @@
     "badge": "PASS"
    }
   },
+  "offline_lab": {
+   "points": 5963,
+   "cloud_distinct": 54,
+   "lens_distinct": 249,
+   "vendor_from_sw": {
+    "optics.js": true,
+    "lab3d.js": true,
+    "three.module.js": true,
+    "three.core.js": true
+   }
+  },
   "pwa": {
    "manifest.webmanifest": 200,
    "sw.js": 200,
@@ -725,7 +1007,7 @@
    "icons/apple-touch-icon.png": 200,
    "sw": {
     "active": "activated",
-    "scope": "http://127.0.0.1:8782/",
+    "scope": "http://127.0.0.1:42703/",
     "controller": true
    }
   },
@@ -744,8 +1026,18 @@
    "bar": "28.5714%",
    "step": 2
   },
+  "reduced_motion_lab": {
+   "auto": false,
+   "anim": false,
+   "status": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
   "reduced_console": [],
-  "reduced_pageerrors": []
+  "reduced_pageerrors": [],
+  "no_webgl": {
+   "fallback": "这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。",
+   "console": [],
+   "pageerrors": []
+  }
  },
  "checks": [
   {
@@ -1124,9 +1416,169 @@
    "detail": "{'edgeMean': 1.2581497214617747, 'edgeN': 57471, 'flatMean': 0.10418522484628931, 'flatN': 1802349, 'ratio': 12.08}"
   },
   {
+   "name": "3D lab: WebGL renderer ready",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.66, 139.09, 138.4], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.867, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "3D cloud canvas not black / not single color",
+   "ok": true,
+   "detail": "{'mean': [7.674153645833333, 7.688151041666667, 10.708170572916666], 'distinct': 46}"
+  },
+  {
+   "name": "3D cloud sample count 4k-8k",
+   "ok": true,
+   "detail": "5963"
+  },
+  {
+   "name": "3D cloud follows exposure +1EV (centroid mean up >10)",
+   "ok": true,
+   "detail": "[[139.66, 139.09, 138.4], [163.48, 163.07, 162.2]]"
+  },
+  {
+   "name": "lab slider drives the same main parameter",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "3D canvas pixels change after exposure",
+   "ok": true,
+   "detail": "1.14"
+  },
+  {
+   "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
+   "ok": true,
+   "detail": "[[139.66, 139.09, 138.4], [147.09, 137.74, 128.28]]"
+  },
+  {
+   "name": "3D cloud differs across the 4 cards (min centroid distance >3)",
+   "ok": true,
+   "detail": "69.36"
+  },
+  {
+   "name": "3D canvas pixels differ across cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "warm card cloud reads warm cast",
+   "ok": true,
+   "detail": "{'centroid': [164.33, 115.77, 71.22], 'grayDist': 66.204, 'cast': '偏暖（R>B）', 'points': 5963}"
+  },
+  {
+   "name": "drag rotates the 3D view (theta & phi change)",
+   "ok": true,
+   "detail": "[{'theta': 2.3099, 'phi': 1.15, 'dist': 5.9912}, {'theta': 1.4309, 'phi': 1.8054, 'dist': 5.9912}]"
+  },
+  {
+   "name": "zoom button + wheel change distance",
+   "ok": true,
+   "detail": "[5.9912, 4.793, 6.0931]"
+  },
+  {
+   "name": "toast:3D reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "reset view restores default angle",
+   "ok": true,
+   "detail": "{'theta': 0.75, 'phi': 1.15, 'dist': 5.9912}"
+  },
+  {
+   "name": "toast:3D mode lens",
+   "ok": true,
+   "detail": "已切换到镜头剖面"
+  },
+  {
+   "name": "lens entry shows recorded capture lock from earlier main-UI captures",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "toast:3D unlock (recorded capture)",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "lens cutaway renders (distinct colors >=60)",
+   "ok": true,
+   "detail": "197"
+  },
+  {
+   "name": "lens: 9 traced rays, none blocked",
+   "ok": true,
+   "detail": "[9, 0]"
+  },
+  {
+   "name": "lens live status + flowing particles",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览"
+  },
+  {
+   "name": "toast:3D lighting clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "clay lighting changes canvas (brighter, pixels differ)",
+   "ok": true,
+   "detail": "[40, 688, 216.2]"
+  },
+  {
+   "name": "toast:3D lock light path",
+   "ok": true,
+   "detail": "光路已锁定：预览 = 成片（同一帧缓冲）"
+  },
+  {
+   "name": "lock: status text + state + particles stop",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 演示锁定 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "lock changes canvas pixels",
+   "ok": true,
+   "detail": "5.02"
+  },
+  {
+   "name": "toast:3D unlock",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "unlock returns to live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "toast:3D lighting dark",
+   "ok": true,
+   "detail": "已切换到暗室灯光"
+  },
+  {
+   "name": "toast:3D mode cloud",
+   "ok": true,
+   "detail": "已切换到 RGB 点云"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture while lab loaded MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "real capture syncs lab lock state (status shows MAE/ΔE)",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  {
    "name": "kitchen JPEG PASS",
    "ok": true,
-   "detail": "0.2788949540836264"
+   "detail": "0"
   },
   {
    "name": "shutter flash+ring animate (normal motion)",
@@ -1146,12 +1598,12 @@
   {
    "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
    "ok": true,
-   "detail": "[0, 0, 3.88]"
+   "detail": "[0, 0, 4.05]"
   },
   {
    "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
    "ok": true,
-   "detail": "[10, 11]"
+   "detail": "[11, 12]"
   },
   {
    "name": "calib progress bar advances monotonically to 100%",
@@ -1224,14 +1676,19 @@
    "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
   },
   {
+   "name": "sw version seen-cam-v3.0",
+   "ok": true,
+   "detail": "seen-cam-v3.0"
+  },
+  {
    "name": "PWA offline cache ready",
    "ok": true,
-   "detail": "{'state': 'ready', 'version': 'seen-cam-v2.0', 'cached': 14, 'total': 14, 'controlled': True}"
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v3.0', 'cached': 18, 'total': 18, 'controlled': True}"
   },
   {
    "name": "service worker activated + controlling page",
    "ok": true,
-   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:8781/', 'controller': True}"
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:35641/', 'controller': True}"
   },
   {
    "name": "local server really stopped",
@@ -1241,7 +1698,7 @@
   {
    "name": "offline reload served by service worker",
    "ok": true,
-   "detail": "{'index': True, 'style.css': True, 'pipeline.js': True, 'cards.js': True, 'app.js': True}"
+   "detail": "{'index': True, 'pipeline.js': True, 'cards.js': True, 'style.css': True, 'optics.js': True, 'app.js': True}"
   },
   {
    "name": "offline: navigator.onLine false",
@@ -1289,6 +1746,26 @@
    "detail": "[0.8430857638888889, 0.6422208226272822]"
   },
   {
+   "name": "offline: 3D lab loads from cache (three.js vendor)",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.69, 97.39, 94.65], 'grayDist': 6.687, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 9, 'cam': {'theta': 0.828, 'phi': 1.15, 'dist': 5.9912}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "offline: cloud renders",
+   "ok": true,
+   "detail": "39"
+  },
+  {
+   "name": "offline: lens cutaway renders",
+   "ok": true,
+   "detail": "230"
+  },
+  {
+   "name": "offline: three.js + lab3d served by service worker",
+   "ok": true,
+   "detail": "{'optics.js': True, 'lab3d.js': True, 'three.module.js': True, 'three.core.js': True}"
+  },
+  {
    "name": "0 console errors",
    "ok": true,
    "detail": "[]"
@@ -1324,7 +1801,47 @@
    "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
   },
   {
+   "name": "reduced-motion: 3D auto-rotate off",
+   "ok": true,
+   "detail": "RGB 点云 · 逆光人像基准卡 · 实时预览缓冲 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: manual rotate still works",
+   "ok": true,
+   "detail": "[{'theta': 0.75, 'phi': 1.15, 'dist': 6.0242}, {'theta': -0.138, 'phi': 1.15, 'dist': 6.0242}]"
+  },
+  {
+   "name": "reduced-motion: light-path pulse/particles off, status kept",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  {
+   "name": "reduced-motion: lock still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "no-WebGL: clear text fallback, no crash",
+   "ok": true,
+   "detail": "{'hidden': False, 'text': '这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。', 'display': 'flex'}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "no-WebGL: capture still PNG MAE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "no-WebGL run: 0 console errors / page errors",
    "ok": true,
    "detail": "[[], []]"
   },
@@ -1704,9 +2221,169 @@
    "detail": "{'edgeMean': 1.2731909705285003, 'edgeN': 56392, 'flatMean': 0.10460501111914182, 'flatN': 1803587, 'ratio': 12.17}"
   },
   {
+   "name": "3D lab: WebGL renderer ready",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.63, 139.06, 138.37], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.825, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "3D cloud canvas not black / not single color",
+   "ok": true,
+   "detail": "{'mean': [8.004557291666666, 7.926432291666667, 10.986165364583334], 'distinct': 48}"
+  },
+  {
+   "name": "3D cloud sample count 4k-8k",
+   "ok": true,
+   "detail": "5963"
+  },
+  {
+   "name": "3D cloud follows exposure +1EV (centroid mean up >10)",
+   "ok": true,
+   "detail": "[[139.63, 139.06, 138.37], [163.38, 162.98, 162.1]]"
+  },
+  {
+   "name": "lab slider drives the same main parameter",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "3D canvas pixels change after exposure",
+   "ok": true,
+   "detail": "1.63"
+  },
+  {
+   "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
+   "ok": true,
+   "detail": "[[139.63, 139.06, 138.37], [147.04, 137.7, 128.25]]"
+  },
+  {
+   "name": "3D cloud differs across the 4 cards (min centroid distance >3)",
+   "ok": true,
+   "detail": "69.38"
+  },
+  {
+   "name": "3D canvas pixels differ across cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "warm card cloud reads warm cast",
+   "ok": true,
+   "detail": "{'centroid': [164.45, 115.9, 71.36], 'grayDist': 66.191, 'cast': '偏暖（R>B）', 'points': 5963}"
+  },
+  {
+   "name": "drag rotates the 3D view (theta & phi change)",
+   "ok": true,
+   "detail": "[{'theta': 2.0249, 'phi': 1.15, 'dist': 2.9}, {'theta': -0.5521, 'phi': 1.8846, 'dist': 2.9}]"
+  },
+  {
+   "name": "zoom button + wheel change distance",
+   "ok": true,
+   "detail": "[2.9, 2.32, 3.7493]"
+  },
+  {
+   "name": "toast:3D reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "reset view restores default angle",
+   "ok": true,
+   "detail": "{'theta': 0.75, 'phi': 1.15, 'dist': 2.9}"
+  },
+  {
+   "name": "toast:3D mode lens",
+   "ok": true,
+   "detail": "已切换到镜头剖面"
+  },
+  {
+   "name": "lens entry shows recorded capture lock from earlier main-UI captures",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "toast:3D unlock (recorded capture)",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "lens cutaway renders (distinct colors >=60)",
+   "ok": true,
+   "detail": "241"
+  },
+  {
+   "name": "lens: 9 traced rays, none blocked",
+   "ok": true,
+   "detail": "[9, 0]"
+  },
+  {
+   "name": "lens live status + flowing particles",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览"
+  },
+  {
+   "name": "toast:3D lighting clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "clay lighting changes canvas (brighter, pixels differ)",
+   "ok": true,
+   "detail": "[46, 685, 212.9]"
+  },
+  {
+   "name": "toast:3D lock light path",
+   "ok": true,
+   "detail": "光路已锁定：预览 = 成片（同一帧缓冲）"
+  },
+  {
+   "name": "lock: status text + state + particles stop",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 演示锁定 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "lock changes canvas pixels",
+   "ok": true,
+   "detail": "7.08"
+  },
+  {
+   "name": "toast:3D unlock",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "unlock returns to live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "toast:3D lighting dark",
+   "ok": true,
+   "detail": "已切换到暗室灯光"
+  },
+  {
+   "name": "toast:3D mode cloud",
+   "ok": true,
+   "detail": "已切换到 RGB 点云"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture while lab loaded MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "real capture syncs lab lock state (status shows MAE/ΔE)",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  {
    "name": "kitchen JPEG PASS",
    "ok": true,
-   "detail": "0.2788949540836264"
+   "detail": "0"
   },
   {
    "name": "shutter flash+ring animate (normal motion)",
@@ -1726,12 +2403,12 @@
   {
    "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
    "ok": true,
-   "detail": "[0, 0, 3.64]"
+   "detail": "[0, 0, 4.21]"
   },
   {
    "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
    "ok": true,
-   "detail": "[10, 11]"
+   "detail": "[11, 12]"
   },
   {
    "name": "calib progress bar advances monotonically to 100%",
@@ -1804,14 +2481,19 @@
    "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
   },
   {
+   "name": "sw version seen-cam-v3.0",
+   "ok": true,
+   "detail": "seen-cam-v3.0"
+  },
+  {
    "name": "PWA offline cache ready",
    "ok": true,
-   "detail": "{'state': 'ready', 'version': 'seen-cam-v2.0', 'cached': 14, 'total': 14, 'controlled': True}"
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v3.0', 'cached': 18, 'total': 18, 'controlled': True}"
   },
   {
    "name": "service worker activated + controlling page",
    "ok": true,
-   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:8782/', 'controller': True}"
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:42703/', 'controller': True}"
   },
   {
    "name": "local server really stopped",
@@ -1821,7 +2503,7 @@
   {
    "name": "offline reload served by service worker",
    "ok": true,
-   "detail": "{'index': True, 'style.css': True, 'pipeline.js': True, 'cards.js': True, 'app.js': True}"
+   "detail": "{'index': True, 'pipeline.js': True, 'cards.js': True, 'style.css': True, 'optics.js': True, 'app.js': True}"
   },
   {
    "name": "offline: navigator.onLine false",
@@ -1869,6 +2551,26 @@
    "detail": "[0.8432069444444444, 0.6424254533376345]"
   },
   {
+   "name": "offline: 3D lab loads from cache (three.js vendor)",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.78, 97.48, 94.74], 'grayDist': 6.685, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.897, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "offline: cloud renders",
+   "ok": true,
+   "detail": "54"
+  },
+  {
+   "name": "offline: lens cutaway renders",
+   "ok": true,
+   "detail": "249"
+  },
+  {
+   "name": "offline: three.js + lab3d served by service worker",
+   "ok": true,
+   "detail": "{'optics.js': True, 'lab3d.js': True, 'three.module.js': True, 'three.core.js': True}"
+  },
+  {
    "name": "0 console errors",
    "ok": true,
    "detail": "[]"
@@ -1904,14 +2606,54 @@
    "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
   },
   {
+   "name": "reduced-motion: 3D auto-rotate off",
+   "ok": true,
+   "detail": "RGB 点云 · 逆光人像基准卡 · 实时预览缓冲 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: manual rotate still works",
+   "ok": true,
+   "detail": "[{'theta': 0.75, 'phi': 1.15, 'dist': 2.9}, {'theta': -1.842, 'phi': 1.15, 'dist': 2.9}]"
+  },
+  {
+   "name": "reduced-motion: light-path pulse/particles off, status kept",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  {
+   "name": "reduced-motion: lock still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "no-WebGL: clear text fallback, no crash",
+   "ok": true,
+   "detail": "{'hidden': False, 'text': '这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。', 'display': 'flex'}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "no-WebGL: capture still PNG MAE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "no-WebGL run: 0 console errors / page errors",
    "ok": true,
    "detail": "[[], []]"
   }
  ],
  "summary": {
-  "total": 232,
-  "passed": 232,
+  "total": 322,
+  "passed": 322,
   "failed": []
  }
 }

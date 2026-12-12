@@ -86,7 +86,107 @@ def judge_views(label, m, v):
         e = v['edge']; ratio = e['edgeMean'] / max(e['flatMean'], 1e-6)
         chk(label + ' JPEG hot spots on edges (edge/flat dE >= 2)', e['edgeN'] > 100 and ratio >= 2.0, {**e, 'ratio': round(ratio, 2)})
 
+
+LAB_JS = "(()=>{const d=window.__seenLab;return {ready:d.ready,points:d.points,centroid:d.centroid,grayDist:d.grayDist,cast:d.cast,v:d.cloudVersion,mode:d.mode,lighting:d.lighting,locked:d.locked,status:d.status,frames:d.frames,cam:d.camera,auto:d.autoRotate,anim:d.particlesAnimating,webgl:d.webgl,rays:d.rays,raysBlocked:d.raysBlocked,focusY:d.focusY,fallback:d.fallback||null}})()"
+def lab(page): return page.evaluate(LAB_JS)
+def labpx(page): return page.evaluate("window.__seenLab.pixelStats()")
+def pxdiff(a, b): g1, g2 = a['grid'], b['grid']; return sum(abs(x - y) for x, y in zip(g1, g2)) / len(g1)
+def open_lab(page):
+    page.click('#btnLab'); page.wait_for_selector('#lab:not([hidden])')
+    page.wait_for_function("window.__seenLab && window.__seenLab.ready", timeout=30000)
+    page.wait_for_function("window.__seenLab.webgl===false || window.__seenLab.frames>3", timeout=30000)
+def lab_slider(page, key, v):
+    page.evaluate("([k,v])=>{const e=document.getElementById('lab-sl-'+k);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}", [key, v])
+def wait_cloud(page, v0, t=8000):
+    page.wait_for_function("(v)=>window.__seenLab.cloudVersion>v", arg=v0, timeout=t); page.wait_for_timeout(250)
+
+def lab_tests(page, pre, R, mobile):
+    L = {}
+    open_lab(page)
+    s0 = lab(page); L['open'] = s0
+    chk('3D lab: WebGL renderer ready', s0['webgl'] is True and s0['ready'], s0)
+    page.wait_for_timeout(500)
+    p0 = labpx(page); L['cloud_px'] = {'mean': p0['mean'], 'distinct': p0['distinct']}
+    chk('3D cloud canvas not black / not single color', p0['distinct'] >= 30 and sum(p0['mean']) > 15, L['cloud_px'])
+    chk('3D cloud sample count 4k-8k', 4000 <= s0['points'] <= 8000, s0['points'])
+    # 曝光联动
+    v = lab(page)['v']; lab_slider(page, 'exposure', 1.0); wait_cloud(page, v)
+    s1 = lab(page); p1 = labpx(page)
+    main_exp = page.evaluate("+document.getElementById('sl-exposure').value")
+    chk('3D cloud follows exposure +1EV (centroid mean up >10)', sum(s1['centroid']) / 3 - sum(s0['centroid']) / 3 > 10, [s0['centroid'], s1['centroid']])
+    chk('lab slider drives the same main parameter', abs(main_exp - 1.0) < 1e-9, main_exp)
+    chk('3D canvas pixels change after exposure', pxdiff(p0, p1) > 0.5, round(pxdiff(p0, p1), 2))
+    v = s1['v']; lab_slider(page, 'exposure', 0); wait_cloud(page, v)
+    s2 = lab(page); v = s2['v']; lab_slider(page, 'temperature', 60); wait_cloud(page, v); s3 = lab(page)
+    chk('3D cloud follows color temp +60 (centroid R-B up >10)', (s3['centroid'][0] - s3['centroid'][2]) - (s2['centroid'][0] - s2['centroid'][2]) > 10, [s2['centroid'], s3['centroid']])
+    v = s3['v']; lab_slider(page, 'temperature', 0); wait_cloud(page, v)
+    L['exposure'] = [s0['centroid'], s1['centroid']]; L['temperature'] = [s2['centroid'], s3['centroid']]
+    # 4 张基准卡切换
+    cents = {}; pxs = {}
+    for sid, nm in CARDS:
+        v = lab(page)['v']; page.select_option('#labScene', sid); wait_cloud(page, v)
+        page.wait_for_function("(n)=>window.__seenLab.status.includes(n)", arg=nm, timeout=8000)
+        s = lab(page); cents[sid] = {'centroid': s['centroid'], 'grayDist': s['grayDist'], 'cast': s['cast'], 'points': s['points']}; pxs[sid] = labpx(page)
+        if sid == 'warm': page.screenshot(path=pre + '-10-3D点云-暖光卡.png')
+        if sid == 'neon': page.screenshot(path=pre + '-10-3D点云-霓虹卡.png')
+    L['cards'] = cents
+    ids = [c[0] for c in CARDS]
+    dmin = min(math.dist(cents[a]['centroid'], cents[b]['centroid']) for i, a in enumerate(ids) for b in ids[i + 1:])
+    chk('3D cloud differs across the 4 cards (min centroid distance >3)', dmin > 3, round(dmin, 2))
+    chk('3D canvas pixels differ across cards', min(pxdiff(pxs[a], pxs[b]) for i, a in enumerate(ids) for b in ids[i + 1:]) > 0.5)
+    chk('warm card cloud reads warm cast', cents['warm']['cast'].startswith('偏暖'), cents['warm'])
+    # 旋转 / 缩放 / 重置
+    bb = page.locator('#labCanvas').bounding_box(); c0 = lab(page)['cam']
+    page.mouse.move(bb['x'] + bb['width'] * 0.4, bb['y'] + bb['height'] * 0.5); page.mouse.down()
+    page.mouse.move(bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.35, steps=8); page.mouse.up()
+    c1 = lab(page)['cam']
+    chk('drag rotates the 3D view (theta & phi change)', abs(c1['theta'] - c0['theta']) > 0.3 and abs(c1['phi'] - c0['phi']) > 0.05, [c0, c1])
+    d0 = lab(page)['cam']['dist']; page.click('#labZoomIn'); d1 = lab(page)['cam']['dist']
+    page.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); page.mouse.wheel(0, 400); page.wait_for_timeout(100); d2 = lab(page)['cam']['dist']
+    chk('zoom button + wheel change distance', d1 < d0 and d2 > d1, [d0, d1, d2])
+    toast_after(page, '3D reset view', lambda: page.click('#labReset'), '已重置视角')
+    c2 = lab(page)['cam']; chk('reset view restores default angle', abs(c2['phi'] - 1.15) < 0.01 and abs(c2['theta'] - 0.75) < 0.2, c2)
+    # 镜头剖面
+    toast_after(page, '3D mode lens', lambda: page.click('.lab-tabs button[data-mode=lens]'), '已切换到镜头剖面')
+    page.wait_for_timeout(300)
+    pre_lock = lab(page); L['lens_entry_locked_from_capture'] = pre_lock['status']
+    chk('lens entry shows recorded capture lock from earlier main-UI captures', pre_lock['locked'] and '来自主界面定帧' in pre_lock['status'], pre_lock['status'])
+    toast_after(page, '3D unlock (recorded capture)', lambda: page.click('#labLock'), '已解除锁定')
+    page.wait_for_timeout(700)
+    sl = lab(page); pd = labpx(page); L['lens'] = {'rays': sl['rays'], 'blocked': sl['raysBlocked'], 'focusY': sl['focusY'], 'status': sl['status'], 'px': {'mean': pd['mean'], 'distinct': pd['distinct']}}
+    chk('lens cutaway renders (distinct colors >=60)', pd['distinct'] >= 60, pd['distinct'])
+    chk('lens: 9 traced rays, none blocked', sl['rays'] == 9 and sl['raysBlocked'] == 0, [sl['rays'], sl['raysBlocked']])
+    chk('lens live status + flowing particles', '实时取景光路' in sl['status'] and sl['anim'] is True, sl['status'])
+    page.screenshot(path=pre + '-11-镜头剖面-暗室.png')
+    toast_after(page, '3D lighting clay', lambda: page.click('#labLight'), '已切换到白模')
+    page.wait_for_timeout(400); pc = labpx(page); sc = lab(page)
+    chk('clay lighting changes canvas (brighter, pixels differ)', sum(pc['mean']) > sum(pd['mean']) + 60 and pxdiff(pd, pc) > 20 and sc['lighting'] == 'clay', [round(sum(pd['mean'])), round(sum(pc['mean'])), round(pxdiff(pd, pc), 1)])
+    page.screenshot(path=pre + '-11-镜头剖面-白模.png')
+    toast_after(page, '3D lock light path', lambda: page.click('#labLock'), '光路已锁定')
+    page.wait_for_timeout(400); sk = lab(page); pk = labpx(page)
+    chk('lock: status text + state + particles stop', '定帧锁定光路' in sk['status'] and sk['locked'] and sk['anim'] is False and page.evaluate("document.getElementById('labLock').textContent") == '解除锁定', sk['status'])
+    chk('lock changes canvas pixels', pxdiff(pc, pk) > 0.5, round(pxdiff(pc, pk), 2))
+    page.screenshot(path=pre + '-11-镜头剖面-白模-锁定.png')
+    toast_after(page, '3D unlock', lambda: page.click('#labLock'), '已解除锁定')
+    chk('unlock returns to live', lab(page)['locked'] is False and '实时取景光路' in lab(page)['status'])
+    toast_after(page, '3D lighting dark', lambda: page.click('#labLight'), '已切换到暗室')
+    toast_after(page, '3D mode cloud', lambda: page.click('.lab-tabs button[data-mode=cloud]'), '已切换到 RGB 点云')
+    page.click('#labClose'); page.wait_for_selector('#lab', state='hidden')
+    # 主界面真实定帧 → 实验室同步锁定态
+    cur = page.evaluate("document.getElementById('formatLabel').textContent")
+    if cur.startswith('JPG'): page.click('#btnFormat')
+    m = capture(page, 'png'); chk('PNG capture while lab loaded MAE=0 dE=0', m['mae'] == 0 and m['dE'] == 0 and m['badge'] == 'PASS', [m['mae'], m['dE']])
+    page.click('#btnBack')
+    open_lab(page); page.click('.lab-tabs button[data-mode=lens]'); page.wait_for_timeout(500)
+    sx = lab(page); L['capture_sync'] = sx['status']
+    chk('real capture syncs lab lock state (status shows MAE/ΔE)', sx['locked'] and '来自主界面定帧' in sx['status'] and 'MAE 0.00' in sx['status'] and 'ΔE 0.00' in sx['status'], sx['status'])
+    page.screenshot(path=pre + '-11-镜头剖面-主界面定帧锁定.png')
+    page.click('#labLock'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
+    R['lab'] = L
+
 def run(p, name, vp, mobile, port):
+    import socket as _s
+    _so = _s.socket(); _so.bind(('127.0.0.1', 0)); port = _so.getsockname()[1]; _so.close()
     srv = None
     if LOCAL:
         srv = subprocess.Popen(['python3', '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -181,10 +281,11 @@ def run(p, name, vp, mobile, port):
             R['cards'].setdefault(sid, {})[fmt] = {'mae': m['mae'], 'psnr': m['psnr'], 'dE': m['dE'], 'p99': m['p99'], 'deMax': m['deMax'], 'dL': m['dL'], 'diffPixels': m['diffPixels'], 'badge': m['badge'], 'size': [m['width'], m['height']], 'bytes': m['bytes'], 'edge': v['edge'], 'heatDistinct': v['heat']['distinctColors'], 'ampNonZeroCells': m['ampNonZeroCells'], 'ampMax': m['ampMaxChannelDiff']}
             page.click('#btnBack'); 
             if sid == 'neon' and fmt == 'png': setslider(page, 'saturation', 0)
+    lab_tests(page, pre, R, mobile)
     # 原有示例仍可用
     pick_scene(page, 'kitchen', '暖光厨房'); mk = capture(page); chk('kitchen JPEG PASS', mk['badge'] == 'PASS', mk['mae']); page.click('#btnBack')
     # ---- 快门闪光 / 定帧环 + 定时 ----
-    page.click('#btnFormat')  # 回 PNG
+    if page.evaluate("document.getElementById('formatLabel').textContent").startswith('JPG'): page.click('#btnFormat')  # 回 PNG
     pick_scene(page, 'white', '白纸校色基准卡')
     fxs = page.evaluate("""() => { const n0 = (window.__seenFx||{shutter:0}).shutter; document.getElementById('shutter').click();
        const f = document.getElementById('flash'), r = document.getElementById('focusRing');
@@ -234,6 +335,7 @@ def run(p, name, vp, mobile, port):
     chk('manifest fields', mf.get('start_url') == './' and mf.get('scope') == './' and mf.get('display') == 'standalone' and mf.get('name') == '所见相机' and mf.get('theme_color') and mf.get('background_color') and len(mf['icons']) >= 3, {k: mf.get(k) for k in ('name', 'start_url', 'scope', 'display')})
     page.wait_for_function("window.__seenPWA && window.__seenPWA.state === 'ready'", timeout=30000)
     R['pwa_state'] = page.evaluate('window.__seenPWA'); R['pwa_chip'] = page.evaluate("document.getElementById('pwaChip').textContent")
+    chk('sw version seen-cam-v3.0', R['pwa_state'].get('version') == 'seen-cam-v3.0', R['pwa_state'].get('version'))
     chk('PWA offline cache ready', R['pwa_state']['state'] == 'ready' and R['pwa_state']['cached'] == R['pwa_state']['total'], R['pwa_state'])
     sw = page.evaluate("navigator.serviceWorker.getRegistration().then(r=>({active:r&&r.active&&r.active.state, scope:r&&r.scope, controller:!!navigator.serviceWorker.controller}))")
     chk('service worker activated + controlling page', sw['active'] == 'activated' and sw['controller'], sw); pwa['sw'] = sw
@@ -266,6 +368,14 @@ def run(p, name, vp, mobile, port):
             else: chk('offline %s JPEG PASS' % sid, m['badge'] == 'PASS' and 0 < m['mae'] <= 2, [m['mae'], m['dE']])
             page.click('#btnBack')
     page.screenshot(path=pre + '-8-离线取景.png')
+    open_lab(page); so = lab(page)
+    chk('offline: 3D lab loads from cache (three.js vendor)', so['webgl'] is True and so['points'] >= 4000, so)
+    po = labpx(page); chk('offline: cloud renders', po['distinct'] >= 30, po['distinct'])
+    page.click('.lab-tabs button[data-mode=lens]'); page.wait_for_timeout(600); pl = labpx(page)
+    chk('offline: lens cutaway renders', pl['distinct'] >= 60, pl['distinct'])
+    page.screenshot(path=pre + '-12-离线-镜头剖面.png'); page.click('.lab-tabs button[data-mode=cloud]'); page.click('#labClose')
+    R['offline_lab'] = {'points': so['points'], 'cloud_distinct': po['distinct'], 'lens_distinct': pl['distinct'], 'vendor_from_sw': {k: v for k, v in sw_hits.items() if 'three' in k or 'lab3d' in k or 'optics' in k}}
+    chk('offline: three.js + lab3d served by service worker', all(R['offline_lab']['vendor_from_sw'].get(k) for k in ('three.module.js', 'three.core.js', 'lab3d.js')), R['offline_lab']['vendor_from_sw'])
     ctx.set_offline(False)
     R['pwa'] = pwa
     R['console_errors'] = errs; R['page_errors'] = perrs
@@ -275,6 +385,7 @@ def run(p, name, vp, mobile, port):
     b2 = p.chromium.launch(); c2 = b2.new_context(viewport=vp, reduced_motion='reduce', is_mobile=mobile, has_touch=mobile)
     if LOCAL: srv = subprocess.Popen(['python3', '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     pg = c2.new_page(); e2, pe2 = [], []
+    pg.on('dialog', lambda d: d.accept())
     pg.on('console', lambda m: e2.append(m.text) if m.type == 'error' else None); pg.on('pageerror', lambda e: pe2.append(str(e)))
     pg.goto(BASE, wait_until='load'); wait_live(pg)
     pick_scene(pg, 'backlit', '逆光人像基准卡')
@@ -293,10 +404,35 @@ def run(p, name, vp, mobile, port):
     ca = pg.evaluate("() => { document.getElementById('calibNext').click(); return { anims: document.getElementById('calibBody').getAnimations().length, bar: window.__seenCalib.bar, step: window.__seenCalib.step }; }")
     chk('reduced-motion: calibration steps switch instantly (0 animations), progress still updates', ca['anims'] == 0 and ca['bar'].startswith('28.57') and ca['step'] == 2, ca)
     R['reduced_motion_calib'] = ca
+    pg.click('#calibClose')
+    open_lab(pg); pg.wait_for_timeout(3500)
+    a1 = lab(pg); chk('reduced-motion: 3D auto-rotate off', a1['auto'] is False and '已关闭自动旋转' in a1['status'], a1['status'])
+    bb = pg.locator('#labCanvas').bounding_box(); c0 = lab(pg)['cam']
+    pg.mouse.move(bb['x'] + bb['width'] * 0.4, bb['y'] + bb['height'] * 0.5); pg.mouse.down(); pg.mouse.move(bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.5, steps=6); pg.mouse.up()
+    chk('reduced-motion: manual rotate still works', abs(lab(pg)['cam']['theta'] - c0['theta']) > 0.3, [c0, lab(pg)['cam']])
+    pg.click('.lab-tabs button[data-mode=lens]'); pg.wait_for_timeout(300)
+    if lab(pg)['locked']: pg.click('#labLock')
+    pg.wait_for_timeout(400); a2 = lab(pg)
+    chk('reduced-motion: light-path pulse/particles off, status kept', a2['anim'] is False and '已关闭光路动画' in a2['status'] and '实时取景光路' in a2['status'], a2['status'])
+    pg.click('#labLock'); chk('reduced-motion: lock still works', lab(pg)['locked'] is True)
+    pg.screenshot(path=pre + '-9-减少动态-3D镜头.png')
+    R['reduced_motion_lab'] = {'auto': a1['auto'], 'anim': a2['anim'], 'status': a2['status']}
     pg.screenshot(path=pre + '-9-减少动态效果.png')
     chk('reduced-motion run: 0 console errors / page errors', not e2 and not pe2, [e2, pe2])
     R['reduced_console'] = e2; R['reduced_pageerrors'] = pe2
     b2.close()
+    # ---- 没有 WebGL 时的降级 ----
+    b3 = p.chromium.launch(args=['--disable-webgl', '--disable-webgl2', '--disable-3d-apis']); c3 = b3.new_context(viewport=vp, is_mobile=mobile, has_touch=mobile)
+    pg3 = c3.new_page(); e3, pe3 = [], []
+    pg3.on('console', lambda m: e3.append(m.text) if m.type == 'error' else None); pg3.on('pageerror', lambda e: pe3.append(str(e)))
+    pg3.goto(BASE, wait_until='load'); wait_live(pg3); open_lab(pg3)
+    f3 = lab(pg3); vis = pg3.evaluate("(()=>{const f=document.getElementById('labFallback');return {hidden:f.hidden,text:f.textContent,display:getComputedStyle(f).display}})()")
+    chk('no-WebGL: clear text fallback, no crash', f3['webgl'] is False and not vis['hidden'] and 'WebGL' in vis['text'] and vis['display'] != 'none', vis)
+    pg3.click('#labClose'); m3 = capture(pg3, 'png')
+    chk('no-WebGL: capture still PNG MAE=0', m3['mae'] == 0 and m3['dE'] == 0, [m3['mae'], m3['dE']])
+    chk('no-WebGL run: 0 console errors / page errors', not e3 and not pe3, [e3, pe3])
+    R['no_webgl'] = {'fallback': vis['text'], 'console': e3, 'pageerrors': pe3}
+    b3.close()
     if LOCAL and srv: srv.terminate()
     return R
 

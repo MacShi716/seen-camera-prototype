@@ -19,6 +19,7 @@
 <div id="app">
   <header class="topbar">
     <div class="brand">所见相机 <span class="tag">原型</span></div>
+    <button id="btnLab" class="lab-btn" aria-haspopup="dialog">3D 实验室</button>
     <nav class="sources" role="tablist" aria-label="画面来源">
       <button data-src="camera" role="tab">相机</button>
       <button data-src="sample" role="tab" class="on">示例</button>
@@ -152,6 +153,34 @@
   <div id="sceneList"></div>
 </section>
 
+<section class="lab" id="lab" hidden aria-label="3D 色彩与光学实验室">
+  <div class="lab-head">
+    <button class="link" id="labClose">‹ 返回</button>
+    <h2>3D 色彩与光学</h2>
+    <button class="chip" id="labLight" aria-pressed="false">暗室</button>
+  </div>
+  <div class="viewtabs lab-tabs" role="tablist">
+    <button role="tab" data-mode="cloud" class="on">RGB 点云</button>
+    <button role="tab" data-mode="lens">镜头剖面</button>
+  </div>
+  <div class="lab-stage" id="labStage">
+    <canvas id="labCanvas" aria-label="3D 画布"></canvas>
+    <div class="lab-status" id="labStatus">加载中…</div>
+    <div class="lab-fallback" id="labFallback" hidden></div>
+    <div class="lab-ctrl">
+      <button class="mini" id="labZoomOut" aria-label="缩小">−</button>
+      <button class="mini" id="labZoomIn" aria-label="放大">＋</button>
+      <button class="mini" id="labReset">重置视角</button>
+    </div>
+    <button class="mini lab-lock" id="labLock" hidden>锁定光路</button>
+  </div>
+  <p class="lab-stats" id="labStats">—</p>
+  <div class="lab-quick">
+    <select id="labScene" aria-label="场景"></select>
+    <div class="lab-sl" id="labSliders"></div>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <details class="about">
@@ -160,6 +189,7 @@
   <p>拍完会把成片文件重新解码、和预览定帧逐像素比对，指标是当场算出来的。PNG 应该逐位一致；JPEG 95% 会有很小的压缩误差。</p>
   <p>前置镜头不做镜像，这样预览和成片方向一样。屏幕本身的亮度、色温和环境光都会影响“和肉眼一样”的观感，校准时请固定屏幕亮度，关闭自动亮度和原彩/护眼模式。</p>
   <p>离线与安装：页面第一次打开后会把全部文件缓存到本机（Service Worker），之后断网也能打开、用示例场景校准和定帧。右上角的标签显示缓存是否已就绪。</p>
+  <p>3D 实验室：RGB 点云直接从当前预览缓冲抽样（X=R、Y=G、Z=B）；镜头剖面是程序建模的示意镜组，光线按球面折射（斯涅尔定律）追迹，不是某款真实镜头的参数。three.js（MIT）本地托管。</p>
   <p>4 张基准卡是程序按已知光照和反射率画的，不是实拍照片，也不是仪器标定值。</p>
   <p>示例照片来自 Wikimedia Commons（CC0）：NeONBRAND、freestocks.org、Wilfredo Rodríguez、eberhard grossgasteiger、Saral Shots。色卡是程序画的，颜色取近似 ColorChecker 公开值，不是测量标准。</p>
 </details>
@@ -167,6 +197,7 @@
 <video id="video" playsinline muted hidden></video>
 <script src="pipeline.js"></script>
 <script src="cards.js"></script>
+<script src="optics.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
