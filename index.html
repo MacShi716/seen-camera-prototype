@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>所见相机 · 人眼校准与定帧原型</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">所见相机 <span class="tag">原型</span></div>
+    <nav class="sources" role="tablist" aria-label="画面来源">
+      <button data-src="camera" role="tab">相机</button>
+      <button data-src="sample" role="tab" class="on">示例</button>
+      <button data-src="upload" role="tab">上传</button>
+    </nav>
+    <input id="fileInput" type="file" accept="image/*" hidden>
+  </header>
+
+  <main class="viewfinder" id="viewfinder">
+    <canvas id="preview" aria-label="取景预览"></canvas>
+    <div class="vf-status" id="vfStatus">准备中…</div>
+    <div class="countdown" id="countdown" hidden></div>
+    <div class="vf-msg" id="vfMsg" hidden></div>
+    <div class="samples" id="samples"></div>
+  </main>
+
+  <section class="controls">
+    <div class="preset-row">
+      <label class="sr" for="presetSelect">预设</label>
+      <select id="presetSelect" aria-label="预设"></select>
+      <button id="btnPresets" class="chip">管理</button>
+      <button id="btnCalib" class="chip accent">人眼校准</button>
+      <button id="btnTune" class="chip" aria-expanded="false">调色</button>
+    </div>
+    <div class="sliders" id="sliders" hidden></div>
+  </section>
+
+  <footer class="shutterbar">
+    <button id="btnTimer" class="round" aria-label="定时">定时<br><b id="timerLabel">关</b></button>
+    <button id="btnFormat" class="round" aria-label="导出格式">格式<br><b id="formatLabel">PNG</b></button>
+    <button id="shutter" class="shutter" aria-label="定帧拍照"><span></span></button>
+    <button id="btnFlip" class="round" aria-label="切换镜头" disabled>镜头<br><b id="flipLabel">后置</b></button>
+    <button id="btnReset" class="round" aria-label="还原默认参数">还原<br><b>默认</b></button>
+  </footer>
+</div>
+
+<!-- 定帧结果 -->
+<section class="sheet full" id="result" hidden aria-label="定帧结果">
+  <div class="sheet-head">
+    <button class="link" id="btnBack">‹ 继续拍</button>
+    <h2>定帧 vs 成片</h2>
+    <span class="badge" id="badge">…</span>
+  </div>
+  <div class="compare" id="compare">
+    <canvas id="cmpExport"></canvas>
+    <canvas id="cmpPreview"></canvas>
+    <div class="cmp-line" id="cmpLine"></div>
+    <span class="cmp-tag left">预览定帧</span>
+    <span class="cmp-tag right">导出成片(解码)</span>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="分屏位置">
+  </div>
+  <p class="rule" id="rule"></p>
+  <table class="metrics" id="metrics"></table>
+  <div class="sheet-actions">
+    <button class="btn primary" id="btnSave">保存成片</button>
+    <button class="btn" id="btnBack2">继续拍</button>
+  </div>
+</section>
+
+<!-- 人眼校准 -->
+<section class="sheet bottom" id="calib" hidden aria-label="人眼校准">
+  <div class="sheet-head">
+    <button class="link" id="calibClose">关闭</button>
+    <h2 id="calibTitle">人眼校准</h2>
+    <span class="step" id="calibStep"></span>
+  </div>
+  <p class="calib-text" id="calibText"></p>
+  <div id="calibControl"></div>
+  <div class="sheet-actions">
+    <button class="btn" id="calibPrev">上一步</button>
+    <button class="btn primary" id="calibNext">下一步</button>
+  </div>
+</section>
+
+<!-- 预设管理 -->
+<section class="sheet bottom" id="presetSheet" hidden aria-label="预设管理">
+  <div class="sheet-head">
+    <button class="link" id="presetClose">关闭</button>
+    <h2>预设</h2>
+    <span></span>
+  </div>
+  <ul class="preset-list" id="presetList"></ul>
+  <div class="new-preset">
+    <input id="newPresetName" maxlength="20" placeholder="新预设名字">
+    <button class="btn primary" id="btnNewPreset">按当前参数新建</button>
+  </div>
+  <div class="sheet-actions wrap">
+    <button class="btn" id="btnExportJson">导出 JSON</button>
+    <button class="btn" id="btnImportJson">导入 JSON</button>
+    <button class="btn danger" id="btnClearCustom">清空自定义</button>
+    <input id="jsonInput" type="file" accept="application/json,.json" hidden>
+  </div>
+  <p class="fine">预设只存在这台设备的浏览器里（localStorage），不上传。</p>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<details class="about">
+  <summary>关于这个原型</summary>
+  <p>预览、定帧和成片都调用同一个 <code>renderFrame()</code>：JS 逐像素计算色温、色调、曝光、对比度、饱和度，没有用 CSS 滤镜。实时预览分辨率较低（最长边 720px），定帧和成片是同一份最长边 1920px 的源帧。</p>
+  <p>拍完会把成片文件重新解码、和预览定帧逐像素比对，指标是当场算出来的。PNG 应该逐位一致；JPEG 95% 会有很小的压缩误差。</p>
+  <p>前置镜头不做镜像，这样预览和成片方向一样。屏幕本身的亮度、色温和环境光都会影响“和肉眼一样”的观感，校准时请固定屏幕亮度，关闭自动亮度和原彩/护眼模式。</p>
+  <p>示例照片来自 Wikimedia Commons（CC0）：NeONBRAND、freestocks.org、Wilfredo Rodríguez、eberhard grossgasteiger、Saral Shots。色卡是程序画的，颜色取近似 ColorChecker 公开值，不是测量标准。</p>
+</details>
+
+<video id="video" playsinline muted hidden></video>
+<script src="pipeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
