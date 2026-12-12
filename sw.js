@@ -3,7 +3,7 @@
  * 每次发布改 VERSION，激活时清掉旧版本缓存。
  */
 'use strict';
-var VERSION = 'seen-cam-v2.0';
+var VERSION = 'seen-cam-v2.1';
 var ASSETS = [
   './', 'index.html', 'style.css', 'pipeline.js', 'cards.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
