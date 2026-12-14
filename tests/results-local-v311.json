@@ -1,0 +1,3259 @@
+{
+ "mobile_390x844": {
+  "base": "http://127.0.0.1:55865/",
+  "http": 200,
+  "scene_groups": [
+   "真实参考基准卡（程序生成，1600×1200）",
+   "色卡与照片样图"
+  ],
+  "scene_buttons": [
+   "warm",
+   "backlit",
+   "neon",
+   "white",
+   "chart",
+   "kitchen",
+   "night",
+   "sunset"
+  ],
+  "hist": {
+   "lumaMean": [
+    122.97,
+    160.54
+   ],
+   "RminusB": [
+    93.14,
+    78.05
+   ],
+   "clip": [
+    0.07617798353909465,
+    0.4240715020576132
+   ],
+   "stats": [
+    "高光溢出 7.62% · 死黑 0.00%",
+    "高光溢出 42.41% · 死黑 0.00%"
+   ]
+  },
+  "restore": {
+   "sel": "测试预设",
+   "t": 25,
+   "e": 0.3,
+   "c": 12
+  },
+  "cards": {
+   "warm": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 3050432,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 46995,
+      "flatMean": 0,
+      "flatN": 1223033
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.0782083333333334,
+     "psnr": 43.67252020212543,
+     "dE": 0.9497363321568719,
+     "p99": 5.95,
+     "deMax": 21.630648265606098,
+     "dL": -0.0077178237366837266,
+     "diffPixels": 1831061,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 317826,
+     "edge": {
+      "edgeMean": 4.040477919186007,
+      "edgeN": 46995,
+      "flatMean": 0.8074659214232354,
+      "flatN": 1223033
+     },
+     "heatDistinct": 130,
+     "ampNonZeroCells": 479739,
+     "ampMax": 33
+    }
+   },
+   "backlit": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2697878,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 44871,
+      "flatMean": 0,
+      "flatN": 1353454
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.8430857638888889,
+     "psnr": 46.51311424549054,
+     "dE": 0.6422208226272822,
+     "p99": 2.2,
+     "deMax": 11.54133230995864,
+     "dL": -0.006187512344176582,
+     "diffPixels": 1520393,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 278726,
+     "edge": {
+      "edgeMean": 1.277449733652368,
+      "edgeN": 44871,
+      "flatMean": 0.5466745173382247,
+      "flatN": 1353454
+     },
+     "heatDistinct": 118,
+     "ampNonZeroCells": 460807,
+     "ampMax": 17
+    }
+   },
+   "neon": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2714221,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 55049,
+      "flatMean": 0,
+      "flatN": 1040983
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.4019699652777777,
+     "psnr": 39.442718421841995,
+     "dE": 1.0986738949902315,
+     "p99": 10.100000000000001,
+     "deMax": 36.447087635431856,
+     "dL": -0.01949003665005833,
+     "diffPixels": 1766831,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 419517,
+     "edge": {
+      "edgeMean": 4.987100126800938,
+      "edgeN": 56433,
+      "flatMean": 0.8700151843658968,
+      "flatN": 1036439
+     },
+     "heatDistinct": 133,
+     "ampNonZeroCells": 478938,
+     "ampMax": 66
+    }
+   },
+   "white": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 204643,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 57471,
+      "flatMean": 0,
+      "flatN": 1802349
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.1907689236111111,
+     "psnr": 48.33639248420756,
+     "dE": 0.13750678533350638,
+     "p99": 1.55,
+     "deMax": 29.510392745014077,
+     "dL": 0.0020031307532235587,
+     "diffPixels": 273472,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 151922,
+     "edge": {
+      "edgeMean": 1.2581497214617747,
+      "edgeN": 57471,
+      "flatMean": 0.10418522484628931,
+      "flatN": 1802349
+     },
+     "heatDistinct": 127,
+     "ampNonZeroCells": 117570,
+     "ampMax": 71
+    }
+   }
+  },
+  "lab": {
+   "open": {
+    "ready": true,
+    "points": 5963,
+    "centroid": [
+     139.66,
+     139.09,
+     138.4
+    ],
+    "grayDist": 3.466,
+    "cast": "接近中性",
+    "v": 2,
+    "mode": "cloud",
+    "lighting": "dark",
+    "locked": true,
+    "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
+    "frames": 6,
+    "cam": {
+     "theta": 0.78,
+     "phi": 1.15,
+     "dist": 5.8596
+    },
+    "auto": true,
+    "anim": false,
+    "webgl": true,
+    "rays": 9,
+    "raysBlocked": 0,
+    "focusY": 2.0216,
+    "fallback": null
+   },
+   "cloud_px": {
+    "mean": [
+     7.605631510416667,
+     7.574869791666667,
+     10.573404947916666
+    ],
+    "distinct": 35
+   },
+   "exposure": [
+    [
+     139.66,
+     139.09,
+     138.4
+    ],
+    [
+     163.48,
+     163.07,
+     162.2
+    ]
+   ],
+   "temperature": [
+    [
+     139.66,
+     139.09,
+     138.4
+    ],
+    [
+     147.09,
+     137.74,
+     128.28
+    ]
+   ],
+   "cards": {
+    "warm": {
+     "centroid": [
+      164.33,
+      115.77,
+      71.22
+     ],
+     "grayDist": 66.204,
+     "cast": "偏暖（R>B）",
+     "points": 5963
+    },
+    "backlit": {
+     "centroid": [
+      101.69,
+      97.39,
+      94.65
+     ],
+     "grayDist": 6.687,
+     "cast": "接近中性",
+     "points": 5963
+    },
+    "neon": {
+     "centroid": [
+      28.52,
+      26.2,
+      35.89
+     ],
+     "grayDist": 18.649,
+     "cast": "偏冷（B>R）",
+     "points": 5963
+    },
+    "white": {
+     "centroid": [
+      139.66,
+      139.09,
+      138.4
+     ],
+     "grayDist": 3.466,
+     "cast": "接近中性",
+     "points": 5963
+    }
+   },
+   "lens_entry_locked_from_capture": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS",
+   "lens": {
+    "rays": 9,
+    "blocked": 0,
+    "focusY": 2.0216,
+    "status": "实时取景光路（动态）· 传感器显示当前预览",
+    "px": {
+     "mean": [
+      12.201171875,
+      12.534830729166666,
+      15.8818359375
+     ],
+     "distinct": 228
+    }
+   },
+   "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  "gamut": {
+   "areas": {
+    "locus": 0.3305,
+    "srgbPct": 33.9,
+    "p3Pct": 46
+   },
+   "frame_white": {
+    "points": 3981,
+    "darkSkipped": 34,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 2.1,
+    "meanSat": 0.0061,
+    "meanY": 0.404,
+    "version": 2
+   },
+   "prism_pxdiff": {
+    "srgb_off": 6.17,
+    "p3_off": 4.93,
+    "both_on_again": 5.9
+   },
+   "frame_neon": {
+    "points": 1997,
+    "darkSkipped": 2018,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 38.9,
+    "meanSat": 0.0986,
+    "meanY": 0.072,
+    "version": 3
+   },
+   "frame_warm": {
+    "points": 3994,
+    "darkSkipped": 21,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 33.2,
+    "meanSat": 0.1513,
+    "meanY": 0.282,
+    "version": 4
+   },
+   "lamp": {
+    "az-35_el40": [
+     -1.186,
+     2.686,
+     1.694
+    ],
+    "az60_el40": [
+     1.791,
+     2.686,
+     1.034
+    ],
+    "az60_el72": [
+     0.723,
+     3.518,
+     0.417
+    ],
+    "pxdiff_az": 5.64,
+    "pxdiff_el": 5.17
+   },
+   "wb2700": {
+    "before": {
+     "white": [
+      199,
+      134,
+      67
+     ],
+     "grayRB": 92.2,
+     "grayChroma": 92.2
+    },
+    "after": {
+     "white": [
+      148,
+      148,
+      148
+     ],
+     "grayRB": 4.2,
+     "grayChroma": 4.2
+    },
+    "gains": [
+     0.4173,
+     1,
+     4.1729
+    ],
+    "stats": "中性白块（第 19 块）校准前 RGB(199, 134, 67) → 校准后 RGB(148, 148, 148) ｜ 6 级灰条 R−B 偏色 +92.2 → +4.2，色度差 92.2 → 4.2（画布实测）"
+   },
+   "readings_6500": {
+    "white": [
+     200,
+     195,
+     198
+    ],
+    "grayRB": 0.8,
+    "grayChroma": 3.7
+   },
+   "readings_2700_off": {
+    "white": [
+     200,
+     135,
+     68
+    ],
+    "grayRB": 92.2,
+    "grayChroma": 92.2
+   }
+  },
+  "fx_normal": {
+   "flashAnims": 1,
+   "ringAnims": 1,
+   "n": 1,
+   "overlayPointerEvents": [
+    "none",
+    "none"
+   ],
+   "flashParent": "viewfinder",
+   "notCanvasChild": true
+  },
+  "timer3_s": 3.58,
+  "calib_bars": [
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "28.5714%",
+    "step": 2
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "42.8571%",
+    "step": 3
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "57.1429%",
+    "step": 4
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "71.4286%",
+    "step": 5
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "85.7143%",
+    "step": 6
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "100%",
+    "step": 7
+   }
+  ],
+  "camera_png": {
+   "mae": 0,
+   "dE": 0,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "flip_disabled_single_camera": true,
+  "pwa_state": {
+   "state": "ready",
+   "version": "seen-cam-v3.1.1",
+   "cached": 20,
+   "total": 20,
+   "controlled": true
+  },
+  "pwa_chip": "离线可用 ✓",
+  "offline_sw_hits": {
+   "index": true,
+   "pipeline.js": true,
+   "cards.js": true,
+   "optics.js": true,
+   "colorsci.js": true,
+   "app.js": true,
+   "style.css": true,
+   "lab3d.js": true,
+   "three.module.js": true,
+   "gamut3d.js": true,
+   "three.core.js": true
+  },
+  "offline": {
+   "warm/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "warm/jpeg": {
+    "mae": 1.0782083333333334,
+    "psnr": 43.67252020212543,
+    "dE": 0.9497363321568719,
+    "badge": "PASS"
+   },
+   "backlit/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "backlit/jpeg": {
+    "mae": 0.8430857638888889,
+    "psnr": 46.51311424549054,
+    "dE": 0.6422208226272822,
+    "badge": "PASS"
+   }
+  },
+  "offline_gamut": {
+   "volume_distinct": 323,
+   "points": 3882,
+   "grayRB_2700_off": 92.2,
+   "grayRB_2700_wb": 4.2
+  },
+  "offline_lab": {
+   "points": 5963,
+   "cloud_distinct": 45,
+   "lens_distinct": 220,
+   "vendor_from_sw": {
+    "optics.js": true,
+    "colorsci.js": true,
+    "lab3d.js": true,
+    "three.module.js": true,
+    "gamut3d.js": true,
+    "three.core.js": true
+   }
+  },
+  "pwa": {
+   "manifest.webmanifest": 200,
+   "sw.js": 200,
+   "icons/icon-192.png": 200,
+   "icons/icon-512.png": 200,
+   "icons/icon-maskable-512.png": 200,
+   "icons/apple-touch-icon.png": 200,
+   "sw": {
+    "active": "activated",
+    "scope": "http://127.0.0.1:55865/",
+    "controller": true
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "reduced_motion": {
+   "mq": true,
+   "flashAnims": 0,
+   "ringAnims": 0,
+   "flashDisplay": "none",
+   "ringOpacity": "1",
+   "ringClass": "focus-ring fire"
+  },
+  "reduced_motion_calib": {
+   "anims": 0,
+   "bar": "28.5714%",
+   "step": 2
+  },
+  "reduced_motion_lab": {
+   "auto": false,
+   "anim": false,
+   "status": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  "reduced_console": [],
+  "reduced_pageerrors": [],
+  "no_webgl": {
+   "fallback": "这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。",
+   "console": [],
+   "pageerrors": []
+  }
+ },
+ "desktop_1280x800": {
+  "base": "http://127.0.0.1:43833/",
+  "http": 200,
+  "scene_groups": [
+   "真实参考基准卡（程序生成，1600×1200）",
+   "色卡与照片样图"
+  ],
+  "scene_buttons": [
+   "warm",
+   "backlit",
+   "neon",
+   "white",
+   "chart",
+   "kitchen",
+   "night",
+   "sunset"
+  ],
+  "hist": {
+   "lumaMean": [
+    123.02,
+    160.56
+   ],
+   "RminusB": [
+    93.13,
+    78.05
+   ],
+   "clip": [
+    0.07677211934156379,
+    0.42448559670781894
+   ],
+   "stats": [
+    "高光溢出 7.68% · 死黑 0.00%",
+    "高光溢出 42.45% · 死黑 0.00%"
+   ]
+  },
+  "restore": {
+   "sel": "测试预设",
+   "t": 25,
+   "e": 0.3,
+   "c": 12
+  },
+  "cards": {
+   "warm": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 3047981,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 45955,
+      "flatMean": 0,
+      "flatN": 1224206
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.0811048611111111,
+     "psnr": 43.62368788298225,
+     "dE": 0.9530453241324975,
+     "p99": 6.050000000000001,
+     "deMax": 21.630648265606098,
+     "dL": -0.008204655022886698,
+     "diffPixels": 1831130,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 320552,
+     "edge": {
+      "edgeMean": 4.1467213049830915,
+      "edgeN": 45955,
+      "flatMean": 0.8110009552175805,
+      "flatN": 1224206
+     },
+     "heatDistinct": 130,
+     "ampNonZeroCells": 479739,
+     "ampMax": 33
+    }
+   },
+   "backlit": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2694860,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 43927,
+      "flatMean": 0,
+      "flatN": 1354445
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.8432069444444444,
+     "psnr": 46.50939511652346,
+     "dE": 0.6424254533376345,
+     "p99": 2.2,
+     "deMax": 11.54133230995864,
+     "dL": -0.006409392701357319,
+     "diffPixels": 1520454,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 279619,
+     "edge": {
+      "edgeMean": 1.2919734900343505,
+      "edgeN": 43927,
+      "flatMean": 0.5469351906416788,
+      "flatN": 1354445
+     },
+     "heatDistinct": 118,
+     "ampNonZeroCells": 460813,
+     "ampMax": 17
+    }
+   },
+   "neon": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 2712649,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 54160,
+      "flatMean": 0,
+      "flatN": 1042026
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 1.4019690972222223,
+     "psnr": 39.4423827890314,
+     "dE": 1.098599374578273,
+     "p99": 10.100000000000001,
+     "deMax": 36.447087635431856,
+     "dL": -0.019539226377228047,
+     "diffPixels": 1766546,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 421456,
+     "edge": {
+      "edgeMean": 5.05080059205535,
+      "edgeN": 55539,
+      "flatMean": 0.8698006268766562,
+      "flatN": 1037480
+     },
+     "heatDistinct": 133,
+     "ampNonZeroCells": 478925,
+     "ampMax": 66
+    }
+   },
+   "white": {
+    "png": {
+     "mae": 0,
+     "psnr": Infinity,
+     "dE": 0,
+     "p99": 0,
+     "deMax": 0,
+     "dL": 0,
+     "diffPixels": 0,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 204817,
+     "edge": {
+      "edgeMean": 0,
+      "edgeN": 56392,
+      "flatMean": 0,
+      "flatN": 1803587
+     },
+     "heatDistinct": 1,
+     "ampNonZeroCells": 0,
+     "ampMax": 0
+    },
+    "jpeg": {
+     "mae": 0.19097586805555555,
+     "psnr": 48.331550789909556,
+     "dE": 0.1376361455541433,
+     "p99": 1.55,
+     "deMax": 29.510392745014077,
+     "dL": 0.0018263034021757107,
+     "diffPixels": 273587,
+     "badge": "PASS",
+     "size": [
+      1600,
+      1200
+     ],
+     "bytes": 153773,
+     "edge": {
+      "edgeMean": 1.2731909705285003,
+      "edgeN": 56392,
+      "flatMean": 0.10460501111914182,
+      "flatN": 1803587
+     },
+     "heatDistinct": 127,
+     "ampNonZeroCells": 117739,
+     "ampMax": 71
+    }
+   }
+  },
+  "lab": {
+   "open": {
+    "ready": true,
+    "points": 5963,
+    "centroid": [
+     139.63,
+     139.06,
+     138.37
+    ],
+    "grayDist": 3.466,
+    "cast": "接近中性",
+    "v": 2,
+    "mode": "cloud",
+    "lighting": "dark",
+    "locked": true,
+    "status": "RGB 点云 · 白纸校色基准卡 · 实时预览缓冲",
+    "frames": 10,
+    "cam": {
+     "theta": 0.834,
+     "phi": 1.15,
+     "dist": 2.9
+    },
+    "auto": true,
+    "anim": false,
+    "webgl": true,
+    "rays": 9,
+    "raysBlocked": 0,
+    "focusY": 2.0216,
+    "fallback": null
+   },
+   "cloud_px": {
+    "mean": [
+     8.0361328125,
+     8.0068359375,
+     11.033528645833334
+    ],
+    "distinct": 49
+   },
+   "exposure": [
+    [
+     139.63,
+     139.06,
+     138.37
+    ],
+    [
+     163.38,
+     162.98,
+     162.1
+    ]
+   ],
+   "temperature": [
+    [
+     139.63,
+     139.06,
+     138.37
+    ],
+    [
+     147.04,
+     137.7,
+     128.25
+    ]
+   ],
+   "cards": {
+    "warm": {
+     "centroid": [
+      164.45,
+      115.9,
+      71.36
+     ],
+     "grayDist": 66.191,
+     "cast": "偏暖（R>B）",
+     "points": 5963
+    },
+    "backlit": {
+     "centroid": [
+      101.78,
+      97.48,
+      94.74
+     ],
+     "grayDist": 6.685,
+     "cast": "接近中性",
+     "points": 5963
+    },
+    "neon": {
+     "centroid": [
+      28.55,
+      26.23,
+      35.93
+     ],
+     "grayDist": 18.648,
+     "cast": "偏冷（B>R）",
+     "points": 5963
+    },
+    "white": {
+     "centroid": [
+      139.63,
+      139.06,
+      138.37
+     ],
+     "grayDist": 3.466,
+     "cast": "接近中性",
+     "points": 5963
+    }
+   },
+   "lens_entry_locked_from_capture": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS",
+   "lens": {
+    "rays": 9,
+    "blocked": 0,
+    "focusY": 2.0216,
+    "status": "实时取景光路（动态）· 传感器显示当前预览",
+    "px": {
+     "mean": [
+      14.314453125,
+      14.874348958333334,
+      18.272298177083332
+     ],
+     "distinct": 265
+    }
+   },
+   "capture_sync": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  "gamut": {
+   "areas": {
+    "locus": 0.3305,
+    "srgbPct": 33.9,
+    "p3Pct": 46
+   },
+   "frame_white": {
+    "points": 3980,
+    "darkSkipped": 35,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 2.1,
+    "meanSat": 0.0061,
+    "meanY": 0.405,
+    "version": 2
+   },
+   "prism_pxdiff": {
+    "srgb_off": 4.47,
+    "p3_off": 3.68,
+    "both_on_again": 4.95
+   },
+   "frame_neon": {
+    "points": 1996,
+    "darkSkipped": 2019,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 38.9,
+    "meanSat": 0.0986,
+    "meanY": 0.071,
+    "version": 3
+   },
+   "frame_warm": {
+    "points": 3994,
+    "darkSkipped": 21,
+    "inSrgbPct": 100,
+    "inP3Pct": 100,
+    "nearEdgePct": 33.2,
+    "meanSat": 0.1513,
+    "meanY": 0.282,
+    "version": 4
+   },
+   "lamp": {
+    "az-35_el40": [
+     -1.186,
+     2.686,
+     1.694
+    ],
+    "az60_el40": [
+     1.791,
+     2.686,
+     1.034
+    ],
+    "az60_el72": [
+     0.723,
+     3.518,
+     0.417
+    ],
+    "pxdiff_az": 4.28,
+    "pxdiff_el": 3.45
+   },
+   "wb2700": {
+    "before": {
+     "white": [
+      201,
+      135,
+      68
+     ],
+     "grayRB": 92.3,
+     "grayChroma": 92.3
+    },
+    "after": {
+     "white": [
+      149,
+      149,
+      149
+     ],
+     "grayRB": 4.2,
+     "grayChroma": 4.2
+    },
+    "gains": [
+     0.4173,
+     1,
+     4.1729
+    ],
+    "stats": "中性白块（第 19 块）校准前 RGB(201, 135, 68) → 校准后 RGB(149, 149, 149) ｜ 6 级灰条 R−B 偏色 +92.3 → +4.2，色度差 92.3 → 4.2（画布实测）"
+   },
+   "readings_6500": {
+    "white": [
+     201,
+     195,
+     199
+    ],
+    "grayRB": 1,
+    "grayChroma": 4
+   },
+   "readings_2700_off": {
+    "white": [
+     201,
+     135,
+     68
+    ],
+    "grayRB": 92.3,
+    "grayChroma": 92.3
+   }
+  },
+  "fx_normal": {
+   "flashAnims": 1,
+   "ringAnims": 1,
+   "n": 1,
+   "overlayPointerEvents": [
+    "none",
+    "none"
+   ],
+   "flashParent": "viewfinder",
+   "notCanvasChild": true
+  },
+  "timer3_s": 3.7,
+  "calib_bars": [
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "28.5714%",
+    "step": 2
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "42.8571%",
+    "step": 3
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "57.1429%",
+    "step": 4
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "71.4286%",
+    "step": 5
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "85.7143%",
+    "step": 6
+   },
+   {
+    "anims": 1,
+    "cls": "in-next",
+    "bar": "100%",
+    "step": 7
+   }
+  ],
+  "camera_png": {
+   "mae": 0,
+   "dE": 0,
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "flip_disabled_single_camera": true,
+  "pwa_state": {
+   "state": "ready",
+   "version": "seen-cam-v3.1.1",
+   "cached": 20,
+   "total": 20,
+   "controlled": true
+  },
+  "pwa_chip": "离线可用 ✓",
+  "offline_sw_hits": {
+   "index": true,
+   "pipeline.js": true,
+   "cards.js": true,
+   "optics.js": true,
+   "colorsci.js": true,
+   "app.js": true,
+   "style.css": true,
+   "lab3d.js": true,
+   "three.module.js": true,
+   "gamut3d.js": true,
+   "three.core.js": true
+  },
+  "offline": {
+   "warm/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "warm/jpeg": {
+    "mae": 1.0811048611111111,
+    "psnr": 43.62368788298225,
+    "dE": 0.9530453241324975,
+    "badge": "PASS"
+   },
+   "backlit/png": {
+    "mae": 0,
+    "psnr": Infinity,
+    "dE": 0,
+    "badge": "PASS"
+   },
+   "backlit/jpeg": {
+    "mae": 0.8432069444444444,
+    "psnr": 46.50939511652346,
+    "dE": 0.6424254533376345,
+    "badge": "PASS"
+   }
+  },
+  "offline_gamut": {
+   "volume_distinct": 400,
+   "points": 3879,
+   "grayRB_2700_off": 92.3,
+   "grayRB_2700_wb": 4.2
+  },
+  "offline_lab": {
+   "points": 5963,
+   "cloud_distinct": 52,
+   "lens_distinct": 236,
+   "vendor_from_sw": {
+    "optics.js": true,
+    "colorsci.js": true,
+    "lab3d.js": true,
+    "three.module.js": true,
+    "gamut3d.js": true,
+    "three.core.js": true
+   }
+  },
+  "pwa": {
+   "manifest.webmanifest": 200,
+   "sw.js": 200,
+   "icons/icon-192.png": 200,
+   "icons/icon-512.png": 200,
+   "icons/icon-maskable-512.png": 200,
+   "icons/apple-touch-icon.png": 200,
+   "sw": {
+    "active": "activated",
+    "scope": "http://127.0.0.1:43833/",
+    "controller": true
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "reduced_motion": {
+   "mq": true,
+   "flashAnims": 0,
+   "ringAnims": 0,
+   "flashDisplay": "none",
+   "ringOpacity": "1",
+   "ringClass": "focus-ring fire"
+  },
+  "reduced_motion_calib": {
+   "anims": 0,
+   "bar": "28.5714%",
+   "step": 2
+  },
+  "reduced_motion_lab": {
+   "auto": false,
+   "anim": false,
+   "status": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  "reduced_console": [],
+  "reduced_pageerrors": [],
+  "no_webgl": {
+   "fallback": "这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。",
+   "console": [],
+   "pageerrors": []
+  }
+ },
+ "checks": [
+  {
+   "name": "http 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "scene selector lists 4 cards + 4 originals",
+   "ok": true,
+   "detail": "['warm', 'backlit', 'neon', 'white', 'chart', 'kitchen', 'night', 'sunset']"
+  },
+  {
+   "name": "histogram drawn + sums == pixels",
+   "ok": true,
+   "detail": "{'draws': 2, 'px': 388800}"
+  },
+  {
+   "name": "histogram canvas has content",
+   "ok": true,
+   "detail": "16726"
+  },
+  {
+   "name": "histogram follows exposure +1EV (luma mean up >8)",
+   "ok": true,
+   "detail": "[123.0, 160.5]"
+  },
+  {
+   "name": "histogram highlight clip % changes",
+   "ok": true,
+   "detail": "[0.07617798353909465, 0.4240715020576132]"
+  },
+  {
+   "name": "histogram follows color temp (R-B mean shifts >10)",
+   "ok": true,
+   "detail": "[93.1, 78.0]"
+  },
+  {
+   "name": "histogram collapses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slider bubble shows +25 while dragging",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True, 'left': '138.75px'}"
+  },
+  {
+   "name": "exposure bubble +0.30 EV",
+   "ok": true,
+   "detail": "{'t': '+0.30 EV', 'show': True}"
+  },
+  {
+   "name": "bubble fades out after release",
+   "ok": true,
+   "detail": "{'show': False, 'op': '0'}"
+  },
+  {
+   "name": "bubble visible during real pointer drag",
+   "ok": true,
+   "detail": "{'t': '+26', 'show': True}"
+  },
+  {
+   "name": "toast:preset create",
+   "ok": true,
+   "detail": "已保存预设「测试预设」"
+  },
+  {
+   "name": "preset restored after reload",
+   "ok": true,
+   "detail": "{'sel': '测试预设', 't': 25, 'e': 0.3, 'c': 12}"
+  },
+  {
+   "name": "toast:preset overwrite",
+   "ok": true,
+   "detail": "已用当前参数覆盖「测试预设」"
+  },
+  {
+   "name": "toast:json export",
+   "ok": true,
+   "detail": "已导出 JSON（1 个自定义预设）"
+  },
+  {
+   "name": "toast:json import",
+   "ok": true,
+   "detail": "已导入 1 个预设"
+  },
+  {
+   "name": "toast:preset delete",
+   "ok": true,
+   "detail": "已删除"
+  },
+  {
+   "name": "toast:reset default",
+   "ok": true,
+   "detail": "已还原为「肉眼标准」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "warm/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "warm/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "warm/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "backlit/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "backlit/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "backlit/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "neon/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "neon/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "neon/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "white/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "white/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "white/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "warm/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.0782083333333334"
+  },
+  {
+   "name": "warm/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.9497363321568719"
+  },
+  {
+   "name": "warm/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [21, 46, 133], 'nonBasePixels': 477618, 'distinctColors': 130, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "warm/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [20, 10, 10], 'nonBasePixels': 451749, 'distinctColors': 1809, 'maxR': 255, 'maxG': 120, 'maxB': 255}"
+  },
+  {
+   "name": "warm/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.040477919186007, 'edgeN': 46995, 'flatMean': 0.8074659214232354, 'flatN': 1223033, 'ratio': 5.0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "backlit/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.8430857638888889"
+  },
+  {
+   "name": "backlit/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.6422208226272822"
+  },
+  {
+   "name": "backlit/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [19, 39, 113], 'nonBasePixels': 477789, 'distinctColors': 118, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "backlit/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 10, 10], 'nonBasePixels': 337436, 'distinctColors': 634, 'maxR': 150, 'maxG': 100, 'maxB': 170}"
+  },
+  {
+   "name": "backlit/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.277449733652368, 'edgeN': 44871, 'flatMean': 0.5466745173382247, 'flatN': 1353454, 'ratio': 2.34}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "neon/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.4019699652777777"
+  },
+  {
+   "name": "neon/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "1.0986738949902315"
+  },
+  {
+   "name": "neon/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [23, 49, 142], 'nonBasePixels': 477340, 'distinctColors': 133, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "neon/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 20, 10], 'nonBasePixels': 460347, 'distinctColors': 5000, 'maxR': 255, 'maxG': 255, 'maxB': 255}"
+  },
+  {
+   "name": "neon/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.987100126800938, 'edgeN': 56433, 'flatMean': 0.8700151843658968, 'flatN': 1036439, 'ratio': 5.73}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "white/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.1907689236111111"
+  },
+  {
+   "name": "white/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.13750678533350638"
+  },
+  {
+   "name": "white/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 117570, 'distinctColors': 127, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "white/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 117570, 'distinctColors': 486, 'maxR': 255, 'maxG': 170, 'maxB': 255}"
+  },
+  {
+   "name": "white/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2581497214617747, 'edgeN': 57471, 'flatMean': 0.10418522484628931, 'flatN': 1802349, 'ratio': 12.08}"
+  },
+  {
+   "name": "3D lab: WebGL renderer ready",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.66, 139.09, 138.4], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 6, 'cam': {'theta': 0.78, 'phi': 1.15, 'dist': 5.8596}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "3D cloud canvas not black / not single color",
+   "ok": true,
+   "detail": "{'mean': [7.605631510416667, 7.574869791666667, 10.573404947916666], 'distinct': 35}"
+  },
+  {
+   "name": "3D cloud sample count 4k-8k",
+   "ok": true,
+   "detail": "5963"
+  },
+  {
+   "name": "3D cloud follows exposure +1EV (centroid mean up >10)",
+   "ok": true,
+   "detail": "[[139.66, 139.09, 138.4], [163.48, 163.07, 162.2]]"
+  },
+  {
+   "name": "lab slider drives the same main parameter",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "3D canvas pixels change after exposure",
+   "ok": true,
+   "detail": "0.73"
+  },
+  {
+   "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
+   "ok": true,
+   "detail": "[[139.66, 139.09, 138.4], [147.09, 137.74, 128.28]]"
+  },
+  {
+   "name": "3D cloud differs across the 4 cards (min centroid distance >3)",
+   "ok": true,
+   "detail": "69.36"
+  },
+  {
+   "name": "3D canvas pixels differ across cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "warm card cloud reads warm cast",
+   "ok": true,
+   "detail": "{'centroid': [164.33, 115.77, 71.22], 'grayDist': 66.204, 'cast': '偏暖（R>B）', 'points': 5963}"
+  },
+  {
+   "name": "drag rotates the 3D view (theta & phi change)",
+   "ok": true,
+   "detail": "[{'theta': 1.401, 'phi': 1.15, 'dist': 5.8596}, {'theta': 0.516, 'phi': 1.7905, 'dist': 5.8596}]"
+  },
+  {
+   "name": "zoom button + wheel change distance",
+   "ok": true,
+   "detail": "[5.8596, 4.6877, 5.9592]"
+  },
+  {
+   "name": "toast:3D reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "reset view restores default angle",
+   "ok": true,
+   "detail": "{'theta': 0.75, 'phi': 1.15, 'dist': 5.8596}"
+  },
+  {
+   "name": "toast:3D mode lens",
+   "ok": true,
+   "detail": "已切换到镜头剖面"
+  },
+  {
+   "name": "lens entry shows recorded capture lock from earlier main-UI captures",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "toast:3D unlock (recorded capture)",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "lens cutaway renders (distinct colors >=60)",
+   "ok": true,
+   "detail": "228"
+  },
+  {
+   "name": "lens: 9 traced rays, none blocked",
+   "ok": true,
+   "detail": "[9, 0]"
+  },
+  {
+   "name": "lens live status + flowing particles",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览"
+  },
+  {
+   "name": "toast:3D lighting clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "clay lighting changes canvas (brighter, pixels differ)",
+   "ok": true,
+   "detail": "[41, 688, 215.8]"
+  },
+  {
+   "name": "toast:3D lock light path",
+   "ok": true,
+   "detail": "光路已锁定：预览 = 成片（同一帧缓冲）"
+  },
+  {
+   "name": "lock: status text + state + particles stop",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 演示锁定 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "lock changes canvas pixels",
+   "ok": true,
+   "detail": "5.47"
+  },
+  {
+   "name": "toast:3D unlock",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "unlock returns to live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "toast:3D lighting dark",
+   "ok": true,
+   "detail": "已切换到暗室灯光"
+  },
+  {
+   "name": "toast:3D mode cloud",
+   "ok": true,
+   "detail": "已切换到 RGB 点云"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture while lab loaded MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "real capture syncs lab lock state (status shows MAE/ΔE)",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  {
+   "name": "toast:3D mode gamut",
+   "ok": true,
+   "detail": "已切换到感知色域与暗房标板"
+  },
+  {
+   "name": "3rd tab + sub tabs fit without overflow",
+   "ok": true,
+   "detail": "{'tabs': [{'t': 'RGB 点云', 'w': 118.65625, 'h': 47.1875, 'sw': 119, 'cw': 119, 'right': 131.65625}, {'t': '镜头剖面', 'w': 118.671875, 'h': 47.1875, 'sw': 119, 'cw': 119, 'right': 254.328125}, {'t': '感知色域与暗房标板', 'w': 118.671875, 'h': 47.1875, 'sw': 119, 'cw': 119, 'right': 377}, {'t': '感知色域体', 'w': 180, 'h': 34.84375, 'sw': 180, 'cw': 180, 'right': 193}, {'t': '暗房 24 色标板', 'w': 180, 'h': 34.84375, 'sw': 180, 'cw': 180, 'right': 377}], 'docOver': False, 'labOver': 0, 'stageH': 385.546875}"
+  },
+  {
+   "name": "gamut volume renders (not black / not mono)",
+   "ok": true,
+   "detail": "[452, [27.4, 25.5, 33.4]]"
+  },
+  {
+   "name": "areas vs CIE1931: sRGB ~33.9%, P3 ~46%",
+   "ok": true,
+   "detail": "{'locus': 0.3305, 'srgbPct': 33.9, 'p3Pct': 46}"
+  },
+  {
+   "name": "frame xyY points sampled from renderFrame buffer, all inside sRGB",
+   "ok": true,
+   "detail": "{'points': 3981, 'darkSkipped': 34, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 2.1, 'meanSat': 0.0061, 'meanY': 0.404, 'version': 2}"
+  },
+  {
+   "name": "gamut stats bar shows areas + distribution",
+   "ok": true,
+   "detail": "面积占比（CIE 1931 xy 马蹄 = 100%）：sRGB 33.9% · Display-P3 46% ｜ 当前画面 3981 个色度点：落在 sRGB 内 100% · P3 内 100% · 贴近 sRGB 边界（高饱和）2.1% · 平均离白点 0.0061"
+  },
+  {
+   "name": "toast:toggle sRGB prism off",
+   "ok": true,
+   "detail": "隐藏 sRGB 棱柱"
+  },
+  {
+   "name": "toast:toggle P3 prism off",
+   "ok": true,
+   "detail": "隐藏 Display-P3 棱柱"
+  },
+  {
+   "name": "sRGB prism toggle changes canvas",
+   "ok": true,
+   "detail": "{'srgb_off': 6.17, 'p3_off': 4.93, 'both_on_again': 5.9}"
+  },
+  {
+   "name": "P3 prism toggle changes canvas",
+   "ok": true,
+   "detail": "{'srgb_off': 6.17, 'p3_off': 4.93, 'both_on_again': 5.9}"
+  },
+  {
+   "name": "prisms back on",
+   "ok": true,
+   "detail": "{'srgb_off': 6.17, 'p3_off': 4.93, 'both_on_again': 5.9}"
+  },
+  {
+   "name": "gamut volume drag-rotates",
+   "ok": true,
+   "detail": "[{'theta': 1.009, 'phi': 1, 'dist': 5.8787}, {'theta': -0.024, 'phi': 1.1542, 'dist': 5.8787}]"
+  },
+  {
+   "name": "gamut zoom in",
+   "ok": true,
+   "detail": "{'theta': -0.024, 'phi': 1.1542, 'dist': 4.7029}"
+  },
+  {
+   "name": "toast:gamut reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "gamut points follow card switch (neon vs warm distribution differs)",
+   "ok": true,
+   "detail": "[{'points': 1997, 'darkSkipped': 2018, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 38.9, 'meanSat': 0.0986, 'meanY': 0.072, 'version': 3}, {'points': 3994, 'darkSkipped': 21, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 33.2, 'meanSat': 0.1513, 'meanY': 0.282, 'version': 4}]"
+  },
+  {
+   "name": "gamut points follow main params (temperature +60 shifts chroma)",
+   "ok": true,
+   "detail": "[0.1513, 0.1673]"
+  },
+  {
+   "name": "toast:sub checker",
+   "ok": true,
+   "detail": "暗房 24 色标板：可调主灯色温、角度和白平衡"
+  },
+  {
+   "name": "checker renders (not black / not mono)",
+   "ok": true,
+   "detail": "[182, [24.2, 22.3, 23.4]]"
+  },
+  {
+   "name": "6500K white patch near neutral (|R-B|<=12, not clipped)",
+   "ok": true,
+   "detail": "[200, 195, 198]"
+  },
+  {
+   "name": "checker auto-rotate off (stable readings)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "2700K: patches/white warm (R-B > 60, grayRB > 50)",
+   "ok": true,
+   "detail": "{'white65': [200, 195, 198], 'white27': [200, 135, 68], 'grayRB': [0.8, 92.2], 'pxdiff': 8.49}"
+  },
+  {
+   "name": "status shows 2700K + WB off",
+   "ok": true,
+   "detail": "暗房 24 色标板 · 主灯 2700K · 方位 -35° 俯仰 40° · 白平衡关（真实色偏） · 不自动旋转"
+  },
+  {
+   "name": "azimuth moves lamp head + canvas changes",
+   "ok": true,
+   "detail": "{'az-35_el40': [-1.186, 2.686, 1.694], 'az60_el40': [1.791, 2.686, 1.034], 'az60_el72': [0.723, 3.518, 0.417], 'pxdiff_az': 5.64, 'pxdiff_el': 5.17}"
+  },
+  {
+   "name": "elevation moves lamp head up + canvas changes",
+   "ok": true,
+   "detail": "{'az-35_el40': [-1.186, 2.686, 1.694], 'az60_el40': [1.791, 2.686, 1.034], 'az60_el72': [0.723, 3.518, 0.417], 'pxdiff_az': 5.64, 'pxdiff_el': 5.17}"
+  },
+  {
+   "name": "toast:WB on",
+   "ok": true,
+   "detail": "白平衡校准已开：按 2700K 灯温补偿"
+  },
+  {
+   "name": "WB on: neutral grays converge (|R-B| < 8 and < 15% of before)",
+   "ok": true,
+   "detail": "{'before': {'white': [199, 134, 67], 'grayRB': 92.2, 'grayChroma': 92.2}, 'after': {'white': [148, 148, 148], 'grayRB': 4.2, 'grayChroma': 4.2}, 'gains': [0.4173, 1, 4.1729], 'stats': '中性白块（第 19 块）校准前 RGB(199, 134, 67) → 校准后 RGB(148, 148, 148) ｜ 6 级灰条 R−B 偏色 +92.2 → +4.2，色度差 92.2 → 4.2（画布实测）'}"
+  },
+  {
+   "name": "WB on: white patch neutral (|R-B|<=6)",
+   "ok": true,
+   "detail": "[148, 148, 148]"
+  },
+  {
+   "name": "status bar shows before vs after readings",
+   "ok": true,
+   "detail": "中性白块（第 19 块）校准前 RGB(199, 134, 67) → 校准后 RGB(148, 148, 148) ｜ 6 级灰条 R−B 偏色 +92.2 → +4.2，色度差 92.2 → 4.2（画布实测）"
+  },
+  {
+   "name": "WB on changes canvas",
+   "ok": true,
+   "detail": "6.62"
+  },
+  {
+   "name": "toast:checker clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "checker clay lighting changes canvas",
+   "ok": true,
+   "detail": "64.17"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture after gamut lab MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "kitchen JPEG PASS",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "shutter flash+ring animate (normal motion)",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "fx overlays are pointer-events:none DOM, outside canvas",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "capture with fx still PNG MAE=0 / dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0, 3.58]"
+  },
+  {
+   "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
+   "ok": true,
+   "detail": "[12, 13]"
+  },
+  {
+   "name": "calib progress bar advances monotonically to 100%",
+   "ok": true,
+   "detail": "['28.5714%', '42.8571%', '57.1429%', '71.4286%', '85.7143%', '100%']"
+  },
+  {
+   "name": "calib step transition animates (in-next)",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-next', 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "calib back step uses in-prev + bar retreats",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-prev', 'bar': '85.7143%'}"
+  },
+  {
+   "name": "toast:calibration saved",
+   "ok": true,
+   "detail": "已保存校准档「我的眼睛」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "camera PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "toast:flip lens",
+   "ok": true,
+   "detail": "已切换到前置镜头"
+  },
+  {
+   "name": "GET manifest.webmanifest 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET sw.js 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-192.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-maskable-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/apple-touch-icon.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "manifest fields",
+   "ok": true,
+   "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
+  },
+  {
+   "name": "sw version seen-cam-v3.1.1",
+   "ok": true,
+   "detail": "seen-cam-v3.1.1"
+  },
+  {
+   "name": "PWA offline cache ready",
+   "ok": true,
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v3.1.1', 'cached': 20, 'total': 20, 'controlled': True}"
+  },
+  {
+   "name": "service worker activated + controlling page",
+   "ok": true,
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:55865/', 'controller': True}"
+  },
+  {
+   "name": "local server really stopped",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline reload served by service worker",
+   "ok": true,
+   "detail": "{'index': True, 'pipeline.js': True, 'cards.js': True, 'optics.js': True, 'colorsci.js': True, 'app.js': True, 'style.css': True}"
+  },
+  {
+   "name": "offline: navigator.onLine false",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline warm PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline warm JPEG PASS",
+   "ok": true,
+   "detail": "[1.0782083333333334, 0.9497363321568719]"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline backlit PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline backlit JPEG PASS",
+   "ok": true,
+   "detail": "[0.8430857638888889, 0.6422208226272822]"
+  },
+  {
+   "name": "offline: 3D lab loads from cache (three.js vendor)",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.69, 97.39, 94.65], 'grayDist': 6.687, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 8, 'cam': {'theta': 0.813, 'phi': 1.15, 'dist': 5.8596}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "offline: cloud renders",
+   "ok": true,
+   "detail": "45"
+  },
+  {
+   "name": "offline: lens cutaway renders",
+   "ok": true,
+   "detail": "220"
+  },
+  {
+   "name": "offline: gamut volume renders + frame points",
+   "ok": true,
+   "detail": "[323, 3882]"
+  },
+  {
+   "name": "offline: checker renders, 2700K warm, WB converges",
+   "ok": true,
+   "detail": "[92.2, 4.2]"
+  },
+  {
+   "name": "offline: three.js + lab3d served by service worker",
+   "ok": true,
+   "detail": "{'optics.js': True, 'colorsci.js': True, 'lab3d.js': True, 'three.module.js': True, 'gamut3d.js': True, 'three.core.js': True}"
+  },
+  {
+   "name": "0 console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "0 page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "reduced-motion: media query active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: flash/ring animations off, ring still visible as static state",
+   "ok": true,
+   "detail": "{'mq': True, 'flashAnims': 0, 'ringAnims': 0, 'flashDisplay': 'none', 'ringOpacity': '1', 'ringClass': 'focus-ring fire'}"
+  },
+  {
+   "name": "reduced-motion: capture PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "reduced-motion: bubble still shows value, no transition",
+   "ok": true,
+   "detail": "{'t': '+40', 'show': True, 'tr': '0s'}"
+  },
+  {
+   "name": "reduced-motion: calibration steps switch instantly (0 animations), progress still updates",
+   "ok": true,
+   "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "reduced-motion: 3D auto-rotate off",
+   "ok": true,
+   "detail": "RGB 点云 · 逆光人像基准卡 · 实时预览缓冲 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: manual rotate still works",
+   "ok": true,
+   "detail": "[{'theta': 0.75, 'phi': 1.15, 'dist': 5.8925}, {'theta': -0.138, 'phi': 1.15, 'dist': 5.8925}]"
+  },
+  {
+   "name": "reduced-motion: light-path pulse/particles off, status kept",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  {
+   "name": "reduced-motion: lock still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: gamut volume no auto-rotate, status notes it",
+   "ok": true,
+   "detail": "感知色域体 · 逆光人像基准卡 · 实时预览缓冲 · 近似示意模型 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: lamp angle still adjustable",
+   "ok": true,
+   "detail": "[[-1.186, 2.686, 1.694], [1.584, 2.686, 1.329]]"
+  },
+  {
+   "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "no-WebGL: clear text fallback, no crash",
+   "ok": true,
+   "detail": "{'hidden': False, 'text': '这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。', 'display': 'flex'}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "no-WebGL: capture still PNG MAE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "no-WebGL run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "http 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "scene selector lists 4 cards + 4 originals",
+   "ok": true,
+   "detail": "['warm', 'backlit', 'neon', 'white', 'chart', 'kitchen', 'night', 'sunset']"
+  },
+  {
+   "name": "histogram drawn + sums == pixels",
+   "ok": true,
+   "detail": "{'draws': 2, 'px': 388800}"
+  },
+  {
+   "name": "histogram canvas has content",
+   "ok": true,
+   "detail": "16662"
+  },
+  {
+   "name": "histogram follows exposure +1EV (luma mean up >8)",
+   "ok": true,
+   "detail": "[123.0, 160.6]"
+  },
+  {
+   "name": "histogram highlight clip % changes",
+   "ok": true,
+   "detail": "[0.07677211934156379, 0.42448559670781894]"
+  },
+  {
+   "name": "histogram follows color temp (R-B mean shifts >10)",
+   "ok": true,
+   "detail": "[93.1, 78.0]"
+  },
+  {
+   "name": "histogram collapses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slider bubble shows +25 while dragging",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True, 'left': '345px'}"
+  },
+  {
+   "name": "exposure bubble +0.30 EV",
+   "ok": true,
+   "detail": "{'t': '+0.30 EV', 'show': True}"
+  },
+  {
+   "name": "bubble fades out after release",
+   "ok": true,
+   "detail": "{'show': False, 'op': '0'}"
+  },
+  {
+   "name": "bubble visible during real pointer drag",
+   "ok": true,
+   "detail": "{'t': '+25', 'show': True}"
+  },
+  {
+   "name": "toast:preset create",
+   "ok": true,
+   "detail": "已保存预设「测试预设」"
+  },
+  {
+   "name": "preset restored after reload",
+   "ok": true,
+   "detail": "{'sel': '测试预设', 't': 25, 'e': 0.3, 'c': 12}"
+  },
+  {
+   "name": "toast:preset overwrite",
+   "ok": true,
+   "detail": "已用当前参数覆盖「测试预设」"
+  },
+  {
+   "name": "toast:json export",
+   "ok": true,
+   "detail": "已导出 JSON（1 个自定义预设）"
+  },
+  {
+   "name": "toast:json import",
+   "ok": true,
+   "detail": "已导入 1 个预设"
+  },
+  {
+   "name": "toast:preset delete",
+   "ok": true,
+   "detail": "已删除"
+  },
+  {
+   "name": "toast:reset default",
+   "ok": true,
+   "detail": "已还原为「肉眼标准」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "warm/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "warm/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "warm/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "warm/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "backlit/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "backlit/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "backlit/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "backlit/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "neon/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "neon/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "neon/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "neon/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "white/png PNG MAE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG dE=0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "white/png PNG PSNR=inf",
+   "ok": true,
+   "detail": "inf"
+  },
+  {
+   "name": "white/png PNG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/png PNG heat all-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 8, 'maxG': 8, 'maxB': 28}"
+  },
+  {
+   "name": "white/png PNG amp all-black",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 0, 'distinctColors': 1, 'maxR': 0, 'maxG': 0, 'maxB': 0}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "warm/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "warm/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.0811048611111111"
+  },
+  {
+   "name": "warm/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.9530453241324975"
+  },
+  {
+   "name": "warm/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [21, 46, 133], 'nonBasePixels': 477623, 'distinctColors': 130, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "warm/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [20, 10, 10], 'nonBasePixels': 451777, 'distinctColors': 1857, 'maxR': 255, 'maxG': 120, 'maxB': 255}"
+  },
+  {
+   "name": "warm/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 4.1467213049830915, 'edgeN': 45955, 'flatMean': 0.8110009552175805, 'flatN': 1224206, 'ratio': 5.11}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "backlit/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "backlit/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.8432069444444444"
+  },
+  {
+   "name": "backlit/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.6424254533376345"
+  },
+  {
+   "name": "backlit/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [19, 39, 113], 'nonBasePixels': 477793, 'distinctColors': 118, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "backlit/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 10, 10], 'nonBasePixels': 337440, 'distinctColors': 633, 'maxR': 150, 'maxG': 90, 'maxB': 170}"
+  },
+  {
+   "name": "backlit/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2919734900343505, 'edgeN': 43927, 'flatMean': 0.5469351906416788, 'flatN': 1354445, 'ratio': 2.36}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "neon/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "neon/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "1.4019690972222223"
+  },
+  {
+   "name": "neon/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "1.098599374578273"
+  },
+  {
+   "name": "neon/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [23, 49, 142], 'nonBasePixels': 477336, 'distinctColors': 133, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "neon/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [10, 20, 10], 'nonBasePixels': 460395, 'distinctColors': 5000, 'maxR': 255, 'maxG': 255, 'maxB': 255}"
+  },
+  {
+   "name": "neon/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 5.05080059205535, 'edgeN': 55539, 'flatMean': 0.8698006268766562, 'flatN': 1037480, 'ratio': 5.81}"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "white/jpeg JPEG PASS",
+   "ok": true,
+   "detail": "PASS"
+  },
+  {
+   "name": "white/jpeg JPEG MAE<=2",
+   "ok": true,
+   "detail": "0.19097586805555555"
+  },
+  {
+   "name": "white/jpeg JPEG dE<=2",
+   "ok": true,
+   "detail": "0.1376361455541433"
+  },
+  {
+   "name": "white/jpeg JPEG heat non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [8, 8, 28], 'nonBasePixels': 117739, 'distinctColors': 127, 'maxR': 250, 'maxG': 225, 'maxB': 200}"
+  },
+  {
+   "name": "white/jpeg JPEG amp non-zero",
+   "ok": true,
+   "detail": "{'w': 800, 'h': 600, 'base': [0, 0, 0], 'nonBasePixels': 117739, 'distinctColors': 489, 'maxR': 255, 'maxG': 170, 'maxB': 255}"
+  },
+  {
+   "name": "white/jpeg JPEG hot spots on edges (edge/flat dE >= 2)",
+   "ok": true,
+   "detail": "{'edgeMean': 1.2731909705285003, 'edgeN': 56392, 'flatMean': 0.10460501111914182, 'flatN': 1803587, 'ratio': 12.17}"
+  },
+  {
+   "name": "3D lab: WebGL renderer ready",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [139.63, 139.06, 138.37], 'grayDist': 3.466, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 白纸校色基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.834, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "3D cloud canvas not black / not single color",
+   "ok": true,
+   "detail": "{'mean': [8.0361328125, 8.0068359375, 11.033528645833334], 'distinct': 49}"
+  },
+  {
+   "name": "3D cloud sample count 4k-8k",
+   "ok": true,
+   "detail": "5963"
+  },
+  {
+   "name": "3D cloud follows exposure +1EV (centroid mean up >10)",
+   "ok": true,
+   "detail": "[[139.63, 139.06, 138.37], [163.38, 162.98, 162.1]]"
+  },
+  {
+   "name": "lab slider drives the same main parameter",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "3D canvas pixels change after exposure",
+   "ok": true,
+   "detail": "1.81"
+  },
+  {
+   "name": "3D cloud follows color temp +60 (centroid R-B up >10)",
+   "ok": true,
+   "detail": "[[139.63, 139.06, 138.37], [147.04, 137.7, 128.25]]"
+  },
+  {
+   "name": "3D cloud differs across the 4 cards (min centroid distance >3)",
+   "ok": true,
+   "detail": "69.38"
+  },
+  {
+   "name": "3D canvas pixels differ across cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "warm card cloud reads warm cast",
+   "ok": true,
+   "detail": "{'centroid': [164.45, 115.9, 71.36], 'grayDist': 66.191, 'cast': '偏暖（R>B）', 'points': 5963}"
+  },
+  {
+   "name": "drag rotates the 3D view (theta & phi change)",
+   "ok": true,
+   "detail": "[{'theta': 1.4879, 'phi': 1.15, 'dist': 2.9}, {'theta': -1.0981, 'phi': 1.8885, 'dist': 2.9}]"
+  },
+  {
+   "name": "zoom button + wheel change distance",
+   "ok": true,
+   "detail": "[2.9, 2.32, 3.7493]"
+  },
+  {
+   "name": "toast:3D reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "reset view restores default angle",
+   "ok": true,
+   "detail": "{'theta': 0.75, 'phi': 1.15, 'dist': 2.9}"
+  },
+  {
+   "name": "toast:3D mode lens",
+   "ok": true,
+   "detail": "已切换到镜头剖面"
+  },
+  {
+   "name": "lens entry shows recorded capture lock from earlier main-UI captures",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "toast:3D unlock (recorded capture)",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "lens cutaway renders (distinct colors >=60)",
+   "ok": true,
+   "detail": "265"
+  },
+  {
+   "name": "lens: 9 traced rays, none blocked",
+   "ok": true,
+   "detail": "[9, 0]"
+  },
+  {
+   "name": "lens live status + flowing particles",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览"
+  },
+  {
+   "name": "toast:3D lighting clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "clay lighting changes canvas (brighter, pixels differ)",
+   "ok": true,
+   "detail": "[47, 684, 212.4]"
+  },
+  {
+   "name": "toast:3D lock light path",
+   "ok": true,
+   "detail": "光路已锁定：预览 = 成片（同一帧缓冲）"
+  },
+  {
+   "name": "lock: status text + state + particles stop",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 演示锁定 · 最近定帧 JPEG95 MAE 0.19 / ΔE 0.14 PASS"
+  },
+  {
+   "name": "lock changes canvas pixels",
+   "ok": true,
+   "detail": "7.68"
+  },
+  {
+   "name": "toast:3D unlock",
+   "ok": true,
+   "detail": "已解除锁定，回到实时取景光路"
+  },
+  {
+   "name": "unlock returns to live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "toast:3D lighting dark",
+   "ok": true,
+   "detail": "已切换到暗室灯光"
+  },
+  {
+   "name": "toast:3D mode cloud",
+   "ok": true,
+   "detail": "已切换到 RGB 点云"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture while lab loaded MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "real capture syncs lab lock state (status shows MAE/ΔE)",
+   "ok": true,
+   "detail": "定帧锁定光路（预览 = 成片同源帧缓冲） · 来自主界面定帧 · 最近定帧 PNG MAE 0.00 / ΔE 0.00 PASS"
+  },
+  {
+   "name": "toast:3D mode gamut",
+   "ok": true,
+   "detail": "已切换到感知色域与暗房标板"
+  },
+  {
+   "name": "3rd tab + sub tabs fit without overflow",
+   "ok": true,
+   "detail": "{'tabs': [{'t': 'RGB 点云', 'w': 355.328125, 'h': 31.59375, 'sw': 355, 'cw': 355, 'right': 458.328125}, {'t': '镜头剖面', 'w': 355.34375, 'h': 31.59375, 'sw': 355, 'cw': 355, 'right': 817.671875}, {'t': '感知色域与暗房标板', 'w': 355.328125, 'h': 31.59375, 'sw': 355, 'cw': 355, 'right': 1177}, {'t': '感知色域体', 'w': 535, 'h': 34.84375, 'sw': 535, 'cw': 535, 'right': 638}, {'t': '暗房 24 色标板', 'w': 535, 'h': 34.84375, 'sw': 535, 'cw': 535, 'right': 1177}], 'docOver': False, 'labOver': 0, 'stageH': 526.5625}"
+  },
+  {
+   "name": "gamut volume renders (not black / not mono)",
+   "ok": true,
+   "detail": "[393, [21.5, 19.9, 26.4]]"
+  },
+  {
+   "name": "areas vs CIE1931: sRGB ~33.9%, P3 ~46%",
+   "ok": true,
+   "detail": "{'locus': 0.3305, 'srgbPct': 33.9, 'p3Pct': 46}"
+  },
+  {
+   "name": "frame xyY points sampled from renderFrame buffer, all inside sRGB",
+   "ok": true,
+   "detail": "{'points': 3980, 'darkSkipped': 35, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 2.1, 'meanSat': 0.0061, 'meanY': 0.405, 'version': 2}"
+  },
+  {
+   "name": "gamut stats bar shows areas + distribution",
+   "ok": true,
+   "detail": "面积占比（CIE 1931 xy 马蹄 = 100%）：sRGB 33.9% · Display-P3 46% ｜ 当前画面 3980 个色度点：落在 sRGB 内 100% · P3 内 100% · 贴近 sRGB 边界（高饱和）2.1% · 平均离白点 0.0061"
+  },
+  {
+   "name": "toast:toggle sRGB prism off",
+   "ok": true,
+   "detail": "隐藏 sRGB 棱柱"
+  },
+  {
+   "name": "toast:toggle P3 prism off",
+   "ok": true,
+   "detail": "隐藏 Display-P3 棱柱"
+  },
+  {
+   "name": "sRGB prism toggle changes canvas",
+   "ok": true,
+   "detail": "{'srgb_off': 4.47, 'p3_off': 3.68, 'both_on_again': 4.95}"
+  },
+  {
+   "name": "P3 prism toggle changes canvas",
+   "ok": true,
+   "detail": "{'srgb_off': 4.47, 'p3_off': 3.68, 'both_on_again': 4.95}"
+  },
+  {
+   "name": "prisms back on",
+   "ok": true,
+   "detail": "{'srgb_off': 4.47, 'p3_off': 3.68, 'both_on_again': 4.95}"
+  },
+  {
+   "name": "gamut volume drag-rotates",
+   "ok": true,
+   "detail": "[{'theta': 1.138, 'phi': 1, 'dist': 4.9}, {'theta': -1.88, 'phi': 1.2106, 'dist': 4.9}]"
+  },
+  {
+   "name": "gamut zoom in",
+   "ok": true,
+   "detail": "{'theta': -1.88, 'phi': 1.2106, 'dist': 3.92}"
+  },
+  {
+   "name": "toast:gamut reset view",
+   "ok": true,
+   "detail": "已重置视角"
+  },
+  {
+   "name": "gamut points follow card switch (neon vs warm distribution differs)",
+   "ok": true,
+   "detail": "[{'points': 1996, 'darkSkipped': 2019, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 38.9, 'meanSat': 0.0986, 'meanY': 0.071, 'version': 3}, {'points': 3994, 'darkSkipped': 21, 'inSrgbPct': 100, 'inP3Pct': 100, 'nearEdgePct': 33.2, 'meanSat': 0.1513, 'meanY': 0.282, 'version': 4}]"
+  },
+  {
+   "name": "gamut points follow main params (temperature +60 shifts chroma)",
+   "ok": true,
+   "detail": "[0.1513, 0.1673]"
+  },
+  {
+   "name": "toast:sub checker",
+   "ok": true,
+   "detail": "暗房 24 色标板：可调主灯色温、角度和白平衡"
+  },
+  {
+   "name": "checker renders (not black / not mono)",
+   "ok": true,
+   "detail": "[161, [17.7, 16.6, 17.7]]"
+  },
+  {
+   "name": "6500K white patch near neutral (|R-B|<=12, not clipped)",
+   "ok": true,
+   "detail": "[201, 195, 199]"
+  },
+  {
+   "name": "checker auto-rotate off (stable readings)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "2700K: patches/white warm (R-B > 60, grayRB > 50)",
+   "ok": true,
+   "detail": "{'white65': [201, 195, 199], 'white27': [201, 135, 68], 'grayRB': [1, 92.3], 'pxdiff': 5.91}"
+  },
+  {
+   "name": "status shows 2700K + WB off",
+   "ok": true,
+   "detail": "暗房 24 色标板 · 主灯 2700K · 方位 -35° 俯仰 40° · 白平衡关（真实色偏） · 不自动旋转"
+  },
+  {
+   "name": "azimuth moves lamp head + canvas changes",
+   "ok": true,
+   "detail": "{'az-35_el40': [-1.186, 2.686, 1.694], 'az60_el40': [1.791, 2.686, 1.034], 'az60_el72': [0.723, 3.518, 0.417], 'pxdiff_az': 4.28, 'pxdiff_el': 3.45}"
+  },
+  {
+   "name": "elevation moves lamp head up + canvas changes",
+   "ok": true,
+   "detail": "{'az-35_el40': [-1.186, 2.686, 1.694], 'az60_el40': [1.791, 2.686, 1.034], 'az60_el72': [0.723, 3.518, 0.417], 'pxdiff_az': 4.28, 'pxdiff_el': 3.45}"
+  },
+  {
+   "name": "toast:WB on",
+   "ok": true,
+   "detail": "白平衡校准已开：按 2700K 灯温补偿"
+  },
+  {
+   "name": "WB on: neutral grays converge (|R-B| < 8 and < 15% of before)",
+   "ok": true,
+   "detail": "{'before': {'white': [201, 135, 68], 'grayRB': 92.3, 'grayChroma': 92.3}, 'after': {'white': [149, 149, 149], 'grayRB': 4.2, 'grayChroma': 4.2}, 'gains': [0.4173, 1, 4.1729], 'stats': '中性白块（第 19 块）校准前 RGB(201, 135, 68) → 校准后 RGB(149, 149, 149) ｜ 6 级灰条 R−B 偏色 +92.3 → +4.2，色度差 92.3 → 4.2（画布实测）'}"
+  },
+  {
+   "name": "WB on: white patch neutral (|R-B|<=6)",
+   "ok": true,
+   "detail": "[149, 149, 149]"
+  },
+  {
+   "name": "status bar shows before vs after readings",
+   "ok": true,
+   "detail": "中性白块（第 19 块）校准前 RGB(201, 135, 68) → 校准后 RGB(149, 149, 149) ｜ 6 级灰条 R−B 偏色 +92.3 → +4.2，色度差 92.3 → 4.2（画布实测）"
+  },
+  {
+   "name": "WB on changes canvas",
+   "ok": true,
+   "detail": "3.99"
+  },
+  {
+   "name": "toast:checker clay",
+   "ok": true,
+   "detail": "已切换到白模（工作室白）"
+  },
+  {
+   "name": "checker clay lighting changes canvas",
+   "ok": true,
+   "detail": "102.61"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "PNG capture after gamut lab MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "kitchen JPEG PASS",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "shutter flash+ring animate (normal motion)",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "fx overlays are pointer-events:none DOM, outside canvas",
+   "ok": true,
+   "detail": "{'flashAnims': 1, 'ringAnims': 1, 'n': 1, 'overlayPointerEvents': ['none', 'none'], 'flashParent': 'viewfinder', 'notCanvasChild': True}"
+  },
+  {
+   "name": "capture with fx still PNG MAE=0 / dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "timer 3s capture PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0, 3.7]"
+  },
+  {
+   "name": "shutter fx fires when countdown ends (fx count +1 after countdown start)",
+   "ok": true,
+   "detail": "[12, 13]"
+  },
+  {
+   "name": "calib progress bar advances monotonically to 100%",
+   "ok": true,
+   "detail": "['28.5714%', '42.8571%', '57.1429%', '71.4286%', '85.7143%', '100%']"
+  },
+  {
+   "name": "calib step transition animates (in-next)",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-next', 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "calib back step uses in-prev + bar retreats",
+   "ok": true,
+   "detail": "{'anims': 1, 'cls': 'in-prev', 'bar': '85.7143%'}"
+  },
+  {
+   "name": "toast:calibration saved",
+   "ok": true,
+   "detail": "已保存校准档「我的眼睛」"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "camera PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "toast:flip lens",
+   "ok": true,
+   "detail": "已切换到前置镜头"
+  },
+  {
+   "name": "GET manifest.webmanifest 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET sw.js 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-192.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/icon-maskable-512.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "GET icons/apple-touch-icon.png 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "manifest fields",
+   "ok": true,
+   "detail": "{'name': '所见相机', 'start_url': './', 'scope': './', 'display': 'standalone'}"
+  },
+  {
+   "name": "sw version seen-cam-v3.1.1",
+   "ok": true,
+   "detail": "seen-cam-v3.1.1"
+  },
+  {
+   "name": "PWA offline cache ready",
+   "ok": true,
+   "detail": "{'state': 'ready', 'version': 'seen-cam-v3.1.1', 'cached': 20, 'total': 20, 'controlled': True}"
+  },
+  {
+   "name": "service worker activated + controlling page",
+   "ok": true,
+   "detail": "{'active': 'activated', 'scope': 'http://127.0.0.1:43833/', 'controller': True}"
+  },
+  {
+   "name": "local server really stopped",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "offline reload served by service worker",
+   "ok": true,
+   "detail": "{'index': True, 'pipeline.js': True, 'cards.js': True, 'optics.js': True, 'colorsci.js': True, 'app.js': True, 'style.css': True}"
+  },
+  {
+   "name": "offline: navigator.onLine false",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline warm PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline warm JPEG PASS",
+   "ok": true,
+   "detail": "[1.0811048611111111, 0.9530453241324975]"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "offline backlit PNG MAE=0 dE=0 PASS",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "format jpeg",
+   "ok": true,
+   "detail": "jpeg"
+  },
+  {
+   "name": "offline backlit JPEG PASS",
+   "ok": true,
+   "detail": "[0.8432069444444444, 0.6424254533376345]"
+  },
+  {
+   "name": "offline: 3D lab loads from cache (three.js vendor)",
+   "ok": true,
+   "detail": "{'ready': True, 'points': 5963, 'centroid': [101.78, 97.48, 94.74], 'grayDist': 6.685, 'cast': '接近中性', 'v': 2, 'mode': 'cloud', 'lighting': 'dark', 'locked': True, 'status': 'RGB 点云 · 逆光人像基准卡 · 实时预览缓冲', 'frames': 10, 'cam': {'theta': 0.84, 'phi': 1.15, 'dist': 2.9}, 'auto': True, 'anim': False, 'webgl': True, 'rays': 9, 'raysBlocked': 0, 'focusY': 2.0216, 'fallback': None}"
+  },
+  {
+   "name": "offline: cloud renders",
+   "ok": true,
+   "detail": "52"
+  },
+  {
+   "name": "offline: lens cutaway renders",
+   "ok": true,
+   "detail": "236"
+  },
+  {
+   "name": "offline: gamut volume renders + frame points",
+   "ok": true,
+   "detail": "[400, 3879]"
+  },
+  {
+   "name": "offline: checker renders, 2700K warm, WB converges",
+   "ok": true,
+   "detail": "[92.3, 4.2]"
+  },
+  {
+   "name": "offline: three.js + lab3d served by service worker",
+   "ok": true,
+   "detail": "{'optics.js': True, 'colorsci.js': True, 'lab3d.js': True, 'three.module.js': True, 'gamut3d.js': True, 'three.core.js': True}"
+  },
+  {
+   "name": "0 console errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "0 page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "reduced-motion: media query active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: flash/ring animations off, ring still visible as static state",
+   "ok": true,
+   "detail": "{'mq': True, 'flashAnims': 0, 'ringAnims': 0, 'flashDisplay': 'none', 'ringOpacity': '1', 'ringClass': 'focus-ring fire'}"
+  },
+  {
+   "name": "reduced-motion: capture PNG MAE=0 dE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "reduced-motion: bubble still shows value, no transition",
+   "ok": true,
+   "detail": "{'t': '+40', 'show': True, 'tr': '0s'}"
+  },
+  {
+   "name": "reduced-motion: calibration steps switch instantly (0 animations), progress still updates",
+   "ok": true,
+   "detail": "{'anims': 0, 'bar': '28.5714%', 'step': 2}"
+  },
+  {
+   "name": "reduced-motion: 3D auto-rotate off",
+   "ok": true,
+   "detail": "RGB 点云 · 逆光人像基准卡 · 实时预览缓冲 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: manual rotate still works",
+   "ok": true,
+   "detail": "[{'theta': 0.75, 'phi': 1.15, 'dist': 2.9}, {'theta': -1.842, 'phi': 1.15, 'dist': 2.9}]"
+  },
+  {
+   "name": "reduced-motion: light-path pulse/particles off, status kept",
+   "ok": true,
+   "detail": "实时取景光路（动态）· 传感器显示当前预览 · 已关闭光路动画"
+  },
+  {
+   "name": "reduced-motion: lock still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced-motion: gamut volume no auto-rotate, status notes it",
+   "ok": true,
+   "detail": "感知色域体 · 逆光人像基准卡 · 实时预览缓冲 · 近似示意模型 · 已关闭自动旋转"
+  },
+  {
+   "name": "reduced-motion: lamp angle still adjustable",
+   "ok": true,
+   "detail": "[[-1.186, 2.686, 1.694], [1.584, 2.686, 1.329]]"
+  },
+  {
+   "name": "reduced-motion run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "name": "no-WebGL: clear text fallback, no crash",
+   "ok": true,
+   "detail": "{'hidden': False, 'text': '这个浏览器或设备没有可用的 WebGL2，3D 实验室无法显示。拍照、校准和一致性校验不受影响。', 'display': 'flex'}"
+  },
+  {
+   "name": "format png",
+   "ok": true,
+   "detail": "png"
+  },
+  {
+   "name": "no-WebGL: capture still PNG MAE=0",
+   "ok": true,
+   "detail": "[0, 0]"
+  },
+  {
+   "name": "no-WebGL run: 0 console errors / page errors",
+   "ok": true,
+   "detail": "[[], []]"
+  }
+ ],
+ "summary": {
+  "total": 396,
+  "passed": 396,
+  "failed": []
+ }
+}

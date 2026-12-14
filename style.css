@@ -85,7 +85,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .toast{position:fixed;left:50%;bottom:calc(120px + var(--sab));transform:translateX(-50%);background:rgba(40,40,44,.95);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:88%}
 .toast.show{opacity:1}
 .about{max-width:720px;margin:0 auto;padding:8px 14px 30px;color:var(--dim);font-size:13px}
-.about summary{cursor:pointer}
+.about summary{cursor:pointer;box-sizing:border-box;min-height:44px;padding:12px 0;line-height:20px}
 @media (min-width:900px){#app{height:calc(100vh - 40px)}}
 
 /* ===== 第二轮：场景选择 / 直方图 / 结果视图 / 交互反馈 / PWA ===== */
@@ -222,3 +222,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .gm-wb.on{color:var(--ok);border-color:var(--ok)}
 .lab.clay .gm-ctl{color:#222}.lab.clay .gm-wb{background:#fff;color:#222;border-color:#bbb}.lab.clay .gm-wb.on{color:#11803d;border-color:#11803d}
 @media (min-width:900px){.gm-chk{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:center}.gm-wb{margin-top:0;align-self:center}}
+
+/* v3.1.1 QA: tap targets >= 24px (slider labels) */
+.sl label{min-height:24px;display:flex;align-items:center}
+.gm-ctl label input[type=checkbox]{height:24px;margin-top:0;margin-bottom:0}

@@ -141,11 +141,11 @@ def lab_tests(page, pre, R, mobile):
     page.mouse.move(bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.35, steps=8); page.mouse.up()
     c1 = lab(page)['cam']
     chk('drag rotates the 3D view (theta & phi change)', abs(c1['theta'] - c0['theta']) > 0.3 and abs(c1['phi'] - c0['phi']) > 0.05, [c0, c1])
-    d0 = lab(page)['cam']['dist']; page.click('#labZoomIn'); d1 = lab(page)['cam']['dist']
-    page.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); page.mouse.wheel(0, 400); page.wait_for_timeout(100); d2 = lab(page)['cam']['dist']
+    d0 = lab(page)['cam']['dist']; page.click('#labZoomIn'); page.wait_for_timeout(300); d1 = lab(page)['cam']['dist']
+    page.mouse.move(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); page.mouse.wheel(0, 400); page.wait_for_timeout(300); d2 = lab(page)['cam']['dist']
     chk('zoom button + wheel change distance', d1 < d0 and d2 > d1, [d0, d1, d2])
     toast_after(page, '3D reset view', lambda: page.click('#labReset'), '已重置视角')
-    c2 = lab(page)['cam']; chk('reset view restores default angle', abs(c2['phi'] - 1.15) < 0.01 and abs(c2['theta'] - 0.75) < 0.2, c2)
+    page.wait_for_timeout(300); c2 = lab(page)['cam']; chk('reset view restores default angle', abs(c2['phi'] - 1.15) < 0.01 and abs(c2['theta'] - 0.75) < 0.2, c2)
     # 镜头剖面
     toast_after(page, '3D mode lens', lambda: page.click('.lab-tabs button[data-mode=lens]'), '已切换到镜头剖面')
     page.wait_for_timeout(300)
@@ -219,7 +219,7 @@ def gamut_tests(page, pre, R, mobile):
     bb = page.locator('#labCanvas').bounding_box(); c0 = lab(page)['cam']
     page.mouse.move(bb['x'] + bb['width'] * 0.35, bb['y'] + bb['height'] * 0.5); page.mouse.down(); page.mouse.move(bb['x'] + bb['width'] * 0.7, bb['y'] + bb['height'] * 0.45, steps=6); page.mouse.up()
     page.wait_for_timeout(200); c1 = lab(page)['cam']; chk('gamut volume drag-rotates', abs(c1['theta'] - c0['theta']) > 0.3, [c0, c1])
-    page.click('#labZoomIn'); chk('gamut zoom in', lab(page)['cam']['dist'] < c1['dist'], lab(page)['cam'])
+    page.click('#labZoomIn'); page.wait_for_timeout(300); chk('gamut zoom in', lab(page)['cam']['dist'] < c1['dist'], lab(page)['cam'])
     toast_after(page, 'gamut reset view', lambda: page.click('#labReset'), '已重置视角')
     v0 = gmo(page)['frame']['version']; page.select_option('#labScene', 'neon')
     page.wait_for_function("(v)=>window.__seenLab.gamut.frame.version>v", arg=v0, timeout=10000); page.wait_for_timeout(900); fn = gmo(page)['frame']
@@ -418,7 +418,7 @@ def run(p, name, vp, mobile, port):
     chk('manifest fields', mf.get('start_url') == './' and mf.get('scope') == './' and mf.get('display') == 'standalone' and mf.get('name') == '所见相机' and mf.get('theme_color') and mf.get('background_color') and len(mf['icons']) >= 3, {k: mf.get(k) for k in ('name', 'start_url', 'scope', 'display')})
     page.wait_for_function("window.__seenPWA && window.__seenPWA.state === 'ready'", timeout=30000)
     R['pwa_state'] = page.evaluate('window.__seenPWA'); R['pwa_chip'] = page.evaluate("document.getElementById('pwaChip').textContent")
-    chk('sw version seen-cam-v3.1', R['pwa_state'].get('version') == 'seen-cam-v3.1', R['pwa_state'].get('version'))
+    chk('sw version seen-cam-v3.1.1', R['pwa_state'].get('version') == 'seen-cam-v3.1.1', R['pwa_state'].get('version'))
     chk('PWA offline cache ready', R['pwa_state']['state'] == 'ready' and R['pwa_state']['cached'] == R['pwa_state']['total'], R['pwa_state'])
     sw = page.evaluate("navigator.serviceWorker.getRegistration().then(r=>({active:r&&r.active&&r.active.state, scope:r&&r.scope, controller:!!navigator.serviceWorker.controller}))")
     chk('service worker activated + controlling page', sw['active'] == 'activated' and sw['controller'], sw); pwa['sw'] = sw
